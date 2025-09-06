@@ -15,3 +15,5 @@
 [7. Eve's minishell](https://github.com/EvAvKein/hive_minishell)
 
 [8. Danny's minishell](https://github.com/hyun-1324/minishell)
+
+[9. Lily's minishell](https://github.com/novth17/42-minishell)
