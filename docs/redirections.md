@@ -11,7 +11,50 @@ Both stderr and stdout get printed on the terminal, but when redirecting, `>` wi
 - `tr 'e' 'X' < ./a.out` doesn't make sense since it reads the program file instead of running it
 - `echo < out` does nothing, `cat < out` is the same as `cat out`
 
+## heredoc `<<`
 
+Kinda like `<`, but it will be like a file. It will keep taking input until the first word comes again. It's not exactly like a file, because it will substitute varibles, so anything that starts with a `$` will become something else. The first word after the `<<` is called a *delimiter*.
+
+```bash
+cat << delimiter
+one
+two
+three
+delimiter
+```
+If the delimiter is in single or double quotes, there's no expansion.
+
+`<<-` is like `<<`, but it will remove tabs. We don't need to implement this.
+
+We can send the output using heredoc like this:
+
+```bash
+cat << delimiter > file
+one
+two
+three
+delimiter
+```
+
+we can also pipe with heredoc:
+
+```bash
+cat << delimiter | command
+one
+two
+three
+delimiter
+```
+
+and we can even output that to a file
+
+```bash
+cat << delimiter | command > file
+one
+two
+three
+delimiter
+```
 
 # edge cases
 
