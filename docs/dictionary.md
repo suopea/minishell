@@ -11,3 +11,8 @@
 - **operator** `| > < >> <<`
 - **token** a word or an operator
 - **word** a token that is not an operator
+
+
+# not needed for our project but still maybe good to know
+
+- **control operator** `|| && & ; ;; ;& ;;& | |& ( )`

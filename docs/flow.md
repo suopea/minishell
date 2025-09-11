@@ -40,6 +40,13 @@ a token is:
     - one or more characters separated by whitespace (space, tab, newline)
     - a pair of quotes and what's inside them
 
+### examples
+
+- `echo hello > file` &rarr echo, hello, >, file
+- `echo hello >file` &rarr echo, hello, >, file
+- `echo hello>file` &rarr echo, hello, >, file
+- `export name=value` &rarr export, name=value
+
 # from the bash reference manual
 
 ## order of operation
@@ -66,4 +73,10 @@ a token is:
 
 After the expansions, all unquoted `\ ' "` that didn't result from the expansions are removed
 
+# parameters / variables
+
+- "a **variable** is a *parameter* denoted by a *name*"
+- to give the value `value` to variable called `name`, run `export name=value`
+- if a value is not given, the value will be "the null string"
+- the quotes get removed from the value
 
