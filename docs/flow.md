@@ -37,15 +37,21 @@
 a token is:
 - an operator `< > << >> |`
 - a word
-    - one or more characters separated by whitespace (space, tab, newline)
+    - one or more characters separated by unquoted whitespace (space, tab, newline)
     - a pair of quotes and what's inside them
 
 ### examples
 
-- `echo hello > file` &rarr echo, hello, >, file
-- `echo hello >file` &rarr echo, hello, >, file
-- `echo hello>file` &rarr echo, hello, >, file
-- `export name=value` &rarr export, name=value
+- `echo hello > file` --> echo, hello, >, file
+- `echo hello >file` --> echo, hello, >, file
+- `echo hello>file` --> echo, hello, >, file
+- `export name=value` --> export, name=value
+- `echo $a$b` --> echo, $a$b
+- `echo hi ""` --> echo, hi, ""
+- `echo hi""` --> echo, hi""
+- `echo "  hi "` --> echo, "  hi "
+
+
 
 # from the bash reference manual
 

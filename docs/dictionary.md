@@ -11,8 +11,13 @@
 - **operator** `| > < >> <<`
 - **token** a word or an operator
 - **word** a token that is not an operator
+- **command**
+- **
 
 
 # not needed for our project but still maybe good to know
 
 - **control operator** `|| && & ; ;; ;& ;;& | |& ( )`
+- **pipeline** many commands separated by `|` or `|&`
+- **list** many commands separated by `; & && ||`
+- **compound command** loops, conditional or grouped commands
