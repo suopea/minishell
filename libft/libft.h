@@ -54,5 +54,6 @@ int		ft_isdigit(int c);
 int		print_base(long long i, char *base);
 int		print_pointer(unsigned long long i);
 int		ft_printf(const char *str, ...);
+int		ft_strcmp(const char *s1, const char *s2);
 
 #endif
