@@ -10,18 +10,10 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-
-// use standard library functions instead of libft ft_functions
-//		(lets figure libft out later)
-//
-// don't worry about checking malloc failures
-
-// to go to line number 42 in gdb, type "b 42" and then "c" 
-// (you need to start the program first)
-// b means Breakpoint and c means Continue
-
-#include <bits/pthreadtypes.h>
 #include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+
 typedef enum	e_type
 {
 	NO_TYPE,
@@ -55,10 +47,97 @@ void	clear_all_tokens(void);
 void	clear_array_of_strings(char **array);
 void	free_and_null(void *ptr);
 
+
+void	print_tokens(t_token *list)
+{
+	int i = 0;
+	int string = 0;
+	if (!list)
+	{
+		printf("no tokens\n");
+		return ;
+	}
+	while (list)
+	{
+		printf("Token number %i:\ntype: %i\nargc: %i\n", i, list->type, list->argc);
+		if (list->argc > 0)
+		{
+			printf("argv: ");
+			while (list->argv[string])
+			{
+				printf("'%s' ", list->argv[string]);
+				string++;
+			}
+		}
+		list = list->next;
+		i++;
+		printf("\n\n");
+	}
+	printf("\n\n");
+}
+
 int	main(void)
 {
-		
+	printf("adding one token...\n\n");
+	t_token	*token = append_token(2);
+	token->argv[0] = strdup("one");
+	token->argv[1] = strdup("two");
+	print_tokens(get_data()->tokens);
+
+	if (get_data()->tokens == get_last_token())
+		printf("get_last_token works with only one token");
+	else
+		printf("there is a problem with get_last_token with only one token in the list");
+
+	printf("adding another one...\n\n");
+	token = append_token(2);
+	token->argv[0] = strdup("three");
+	token->argv[1] = strdup("four");
+	print_tokens(get_data()->tokens);
+
+	printf("adding another one... (there should be three after this)\n\n");
+	token = append_token(2);
+	token->argv[0] = strdup("five");
+	token->argv[1] = strdup("six");
+	print_tokens(get_data()->tokens);
+
+	printf("removing the first one...\n\n");
+	delete_token(get_data()->tokens);
+	print_tokens(get_data()->tokens);
+
+	printf("removing the last one from list of two...\n\n");
+	delete_token(get_last_token());
+	print_tokens(get_data()->tokens);
+
+	printf("removing the lonely token...\n\n");
+	delete_token(get_data()->tokens);
 	
+	printf("adding three tokens...\n\n");
+	token = append_token(2);
+	token->argv[0] = strdup("the");
+	token->argv[1] = strdup("first");
+	token = append_token(2);
+	token->argv[0] = strdup("the");
+	token->argv[1] = strdup("second");
+	token = append_token(2);
+	token->argv[0] = strdup("the");
+	token->argv[1] = strdup("third");
+	print_tokens(get_data()->tokens);
+
+	printf("adding a token as the third one...\n");
+	printf("(the inserted token should be between the second and third token)\n\n");
+	token = insert_token(get_data()->tokens->next->next, 3);
+	token->argv[0] = strdup("the");
+	token->argv[1] = strdup("inserted");
+	token->argv[2] = strdup("token");
+	print_tokens(get_data()->tokens);
+
+	printf("deleting all tokens...\n\n");
+	clear_all_tokens();
+	print_tokens(get_data()->tokens);
+	printf("heyyyy at least you didn't segfault! (:\n\n");
+
+
 }
 
 t_data	*get_data(void)
@@ -67,6 +146,34 @@ t_data	*get_data(void)
 
 	return (&data);
 }
+
+
+
+
+// use standard library functions instead of libft ft_functions
+//		(lets figure libft out later)
+//
+// don't worry about checking malloc failures
+//
+// my tests probably have mistakes! I can't test them before you write your functions
+
+
+// to go to line number 42 in gdb:
+//	
+//	start
+//	b 42
+//	c
+//
+// (you need to start the program first)
+// b means Breakpoint and c means Continue
+//
+//
+// to go to the function insert_token:
+//
+//	start
+//	b insert_token
+//	c
+
 
 
 
@@ -125,7 +232,10 @@ t_token	*insert_token(t_token *next_to_me, int argc)
  *	- think about what happens if the token to be deleted is
  *		- the only one on the list
  *		- not the only one, but the last one
- *		- not the only one, but the first one (you need to change the pointer in t_data) */
+ *		- not the only one, but the first one (you need to change the pointer in t_data) 
+ *	- you need to free both the contents of the token and the token itself
+ *	- use the clear_array_of_strings that you will make */
+
 
 void	delete_token(t_token *token)
 {
