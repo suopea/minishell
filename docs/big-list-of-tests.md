@@ -99,4 +99,37 @@ when tokenizing, the rules are different depending on if you are inside quotes o
 - `echo hello >file1 <file2 >file3
 
 
-ask johannes
+# johannes
+
+- `<< EOF <<|`, `<<EOF <<EOF2 <<|` give syntax error but still let you complete the `EOF`
+- pipe has a character limit, heredoc doesn't (insert many characters with ctrl + option + numbers)
+- a variable that has a value shows both in env and export but one without shows only in export
+- be aware of `$_` even though you don't need to implement it
+- running just `""` is command not found but `$MISSING` does nothing (and doesn't crash)
+- `cd ""` does nothing, `cd "" ""` is too many arguments, `cd """"` does nothing, but! `cd $MISSING` is the same as `cd`
+- `cd ////`
+- `yes "echo blaa" | bash | head -n 10`, when head finishes, the pipe closes, resulting in sigpipe (but there was something in this that we don't need to worry about)
+- `<<"EOF"` is the same as `<<""EOF` (stuff doesn't get expanded)
+- `>file | <file | >file` sometimes gives problems sometimes not, depending on what order things happen to get done each time
+
+```bash
+export a=blaa two="blaa blaa"  # multiple assignments on one command
+<$two                          # (ambiguous redirect more words than one)
+ls | <two | ls
+ls | $nothing | ls             # ambiguous redirect but still ls runs
+ls | < | ls                    # syntax error, ls does not run
+
+export empty=
+<$empty                        # (ambiguous redirect less words than one)
+```
+
+- `echo $+` returns `$+`
+- `$` vs `$$EMPTY`
+- if the error code is not 0 and exit exits, it won't change the error code even if for example you give too many arguments, but if it's 0 then it does change the code on an error of the exit command (this makes sense in a way, that it thinks that the error code before the exit is more important than the error code of the exit)
+- what happens when you try to do stuff with a file with `chmod 000` permissions
+    - `<file`
+    - `>file`
+    - `ls | >file`
+    - `ls | <file`
+    - `ls | <file >file`
+    - the error codes for these are wonky, but you probably shouldn't replicate them but instead do what would make sense
