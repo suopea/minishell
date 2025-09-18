@@ -177,10 +177,13 @@ t_data	*get_data(void)
 
 
 
-/*	allocate a new token (new node)
- *	we don't put it into a linked list, only create a token/node
- *	we don't give any strings to it yet
- *	allocate argv (but not the strings themselves, only the array of strings)    */
+/*	
+allocate a new token (new node)
+we don't put it into a linked list, only create a token/node
+we don't give any strings to it yet
+allocate argv (but not the strings themselves, only the array of strings) 
+create_token will be used by append_token and insert_token   
+*/
 
 t_token *create_token(int argc)
 {
@@ -188,13 +191,13 @@ t_token *create_token(int argc)
 	// set the type to NO_TYPE
 	// set argc to the input
 
-	// allocate argv using argc ( you can figure it out! I believe in you :3 )
+
+	// allocate argv using argc ( you can figure it out! I believe in you :333 )
 	// allocate +1 for the null terminator
 	// argc is the number of strings to be stored in argv
 
 	// return the new token
 }
-
 
 
 /* create a token and put it in the end of the linked list */
@@ -208,6 +211,50 @@ t_token	*append_token(int argc)
 	// return the new token
 }
 
+
+
+/* you can test now! */
+
+
+
+/* get and return the last token of the linked list in t_data */
+
+t_token	*get_last_token(void)
+{
+	// get the list of tokens using get_data
+	// loop the list until the next is null
+	// return the token
+}
+
+
+
+/* you can test now! */
+
+
+
+/*	- remove the token from the linked list
+ *	- we practised this! you can do it!
+ *	- think about what happens if the token to be deleted is
+ *		- the only one on the list
+ *		- not the only one, but the last one
+ *		- not the only one, but the first one (you need to change the pointer in t_data) 
+ *	- you need to free both the contents of the token and the token itself
+ *	- use the clear_array_of_strings that you will make */
+
+
+void	delete_token(t_token *token)
+{
+	// get the list of tokens using get_data
+	t_token *the_tokens = get_data()->tokens;
+	// loop the list until the next one is the same as the input
+	// store the token to be removed so you don't lose it once it's removed
+	// take the one after the one you remove the next of the one before it 
+	// (you know what I mean)
+	// free the token you removed
+}
+
+
+/* you can test now! */
 
 
 
@@ -226,37 +273,8 @@ t_token	*insert_token(t_token *next_to_me, int argc)
 
 
 
+/* you can test now! */
 
-/*	- remove the token from the linked list
- *	- we practised this! you can do it!
- *	- think about what happens if the token to be deleted is
- *		- the only one on the list
- *		- not the only one, but the last one
- *		- not the only one, but the first one (you need to change the pointer in t_data) 
- *	- you need to free both the contents of the token and the token itself
- *	- use the clear_array_of_strings that you will make */
-
-
-void	delete_token(t_token *token)
-{
-	// get the list of tokens using get_data
-	// loop the list until the next one is the same as the input
-	// store the token to be removed so you don't lose it once it's removed
-	// take the one after the one you remove the next of the one before it 
-	// (you know what I mean)
-	// free the token you removed
-}
-
-
-
-/* get and return the last token of the linked list in t_data */
-
-t_token	*get_last_token(void)
-{
-	// get the list of tokens using get_data
-	// loop the list until the next is null
-	// return the token
-}
 
 
 
@@ -281,8 +299,6 @@ void	clear_array_of_strings(char **array)
 	// free and NULL the array (the (char **) pointer)
 }
 
-
-
 /* - remove and free all tokens
  * - free also all the strings in the argv of each token (using clear_array_of_strings)
  * - make the "tokens" variable in t_data NULL
@@ -291,8 +307,9 @@ void	clear_array_of_strings(char **array)
 void	clear_all_tokens(void)
 {
 	// get the tokens with get_data
-	// loop until the next one is NULL and for each token:
+	// for each token:
 	// - use clear_array_of_strings
 	// - free and null the token
 }
 
+/* you can test now! */
