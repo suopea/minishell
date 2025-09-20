@@ -32,13 +32,24 @@
 
 # parsing
 
+in goes a string
+
 1. turn the string into tokens (words or operators)
 2. remove the operators, so turn groups of 
     - commands and arguments into argc and argv
     - redirects into redirection types and filenames
     - heredocs into the delimiter?
     - pipes into pipes
-3. 
+3. get input for heredoc
+4. quotes and substitutions?
+
+out comes a linked list of chunks, for example
+ type: command, argc: 3, argv: 'echo', 'hello', 'everyone'
+ type: outfile, argc: 1, argv: 'file.txt'
+ type: pipe, argc: 0, argv: NULL
+
+
+
 
 
 ## tokenization
@@ -96,24 +107,52 @@ already in the tokenization phase we need to consider quotes: if we are inside q
 
 after dividing the input to tokens, 
 
-## removing quotes
+## quotes
 
-we don't need to handle unclosed quotes like in bash, but can instead for example give error 
+we don't need to handle unclosed quotes like in bash, but can instead for example give error
 
-
-- `echo 'a"b"c'` --> `a"b"c` 
-- `echo "a'b'c"` --> `a'b'c`
-- `echo $USER` --> `ssuopea`
-- `echo '$USER'` --> `$USER`
-- `echo "$USER"` --> `ssuopea`
-- `echo """a"""` --> `a`
-- `echo '''a'''` --> `a`
-- `echo "   hi"` --> `   hi`
-- `echo '''a'b'c'` --> `abc`
-- `echo ""'a'b"c"` --> `abc`
+- when we get to a single or double quote, process quotes of the other type than this one, whitespace and operators as characters with no special meaning, until we reach the quote of the matching type
 
 
-### interesting cases
+- `'a"b"c'` --> `a"b"c` 
+- `"a'b'c"` --> `a'b'c`
+- `$USER` --> `ssuopea`
+- `'$USER'` --> `$USER`
+- `"$USER"` --> `ssuopea`
+- `""a""` --> `a` ("" a "")
+- `"""a"""` --> `a` ("" "a" "")
+- `'''a'''` --> `a`
+- `"   hi"` --> `   hi`
+- `'''a'b'c'` --> `abc` ('' 'a' b 'c')
+- `""'a'b"c"` --> `abc`
+- `""'""` unclosed quote
+- `"'"` --> `'`
+- `'""'` --> `""`
+- `"''"` --> `''`
+- `a""""b` --> `ab`
+
+- koan: what do you need to give echo, using only characters `'` and `"` to output `'""'`?
+
+## $ expansions
+
+
+- after a `$`, go char by char, and every character check if theres a match in the environment (or `$?`)
+- in a heredoc don't do a substitution if the delimiter contains quotes (single or double)
+    - when closing the heredoc, the closing delimiter must be how the opening delimiter looks like after removing quotes, so `<<eof""` will only be closed by `eof` (not closed by `eof""`), `<<eof'"'` will be closed only by `eof"` (since quotes have no special meaning inside an heredoc with quotes in the opening delimiter)
+
+```bash
+> export a="  a  b  c  "
+> echo $a
+a b c
+> echo "$a"
+  a  b  c  
+> cat <<doc
+> $a
+>doc
+  a  b  c  
+```
+
+## interesting cases
 
 - only an outfile `>file` without a command will create a file 
 - only an infile `<file`
@@ -128,6 +167,7 @@ we don't need to handle unclosed quotes like in bash, but can instead for exampl
 - `cat a >b | rev` outputs nothing to stdout, only in the file b
 - `cat <<one >file | rev <<two`
 - `<a | rev` does nothing
+- `cat a b >x c` will put contents of abc into x, so the order doesn't matter
 
 
 
