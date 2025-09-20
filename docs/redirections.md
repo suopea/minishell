@@ -60,5 +60,7 @@ delimiter
 
 - `cat file.txt >> file.txt` is not allowed
 - `cat file.txt > file.txt` is allowed?? but will empty the file
-- `command > file1 > file2` will only output to `file2`
+- `command > file1 > file2` will only output to `file2`, but will create/truncate all the ones before it
 - `&` is part of bash but we don't need to implement it, but we should think how we react to it
+
+
