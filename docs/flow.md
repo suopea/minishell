@@ -2,7 +2,7 @@
 
 - initialize
     - handle signals
-    - initialive environment
+    - initialize environment
 - non interactive mode (istty)
 - print the prompt
 - parse
@@ -32,25 +32,42 @@
 
 # parsing
 
+## order of operations
+
 in goes a string
 
 1. turn the string into tokens (words or operators)
 2. remove the operators, so turn groups of 
-    - commands and arguments into argc and argv
     - redirects into redirection types and filenames
     - heredocs into the delimiter?
-    - pipes into pipes
-3. get input for heredoc
-4. quotes and substitutions?
+	- pipes into pipes
+	- everything else to words
+3. expansions
+4. remove quotes
+5. turn words into argc and argv
+6. get input for heredoc, expanding stuff inside
+
+- expansion must happen before creating argument vector
+- expansions must happen before quotes get removed
+- expansions must happen before operators get combined with filenames (or do they? the operator is removed)
 
 out comes a linked list of chunks, for example
  type: command, argc: 3, argv: 'echo', 'hello', 'everyone'
  type: outfile, argc: 1, argv: 'file.txt'
  type: pipe, argc: 0, argv: NULL
 
+```
+
+echo word > infile another | rev "aa"$USER
+
+echo word >infile another PIPE rev "aa"USER
+
+>infile echo word another PIPE rev
+
+>infile echo,word,another PIPE rev
 
 
-
+```
 
 ## tokenization
 
@@ -73,7 +90,7 @@ already in the tokenization phase we need to consider quotes: if we are inside q
 - `export name=value` --> export, name=value
     - command export
     - arguments name=value
-- `echo $a$b` --> echo, $a$b
+	- `echo $a$b` --> echo, \$a$b
     - command echo
     - arguments onetwo
 - `echo hi ""` --> echo, hi, ""
@@ -103,9 +120,7 @@ already in the tokenization phase we need to consider quotes: if we are inside q
 - in minishell, the commands are separated by pipes
     - there can only be one command per pipe, but there can be pipes without commands
 - we shouldn't give all the infiles to execution even if we know we won't use it, since we need to give the error message for a missing infile (if it is missing)
-- 
 
-after dividing the input to tokens, 
 
 ## quotes
 
@@ -133,10 +148,14 @@ we don't need to handle unclosed quotes like in bash, but can instead for exampl
 
 - koan: what do you need to give echo, using only characters `'` and `"` to output `'""'`?
 
+
+
 ## $ expansions
 
+- after a dollar sign, if the next one is `?`, expand to the error code, otherwise continue until the next whitespace, operator or quote and then look it up
+- if there is no variable with such name, expand to nothing
 
-- after a `$`, go char by char, and every character check if theres a match in the environment (or `$?`)
+- after a `$`, go char by char, and every character check if theres a match in the environment (or `$?`)  <-- this doesn't work, because `$USERasd$PWD` shouldn't expand
 - in a heredoc don't do a substitution if the delimiter contains quotes (single or double)
     - when closing the heredoc, the closing delimiter must be how the opening delimiter looks like after removing quotes, so `<<eof""` will only be closed by `eof` (not closed by `eof""`), `<<eof'"'` will be closed only by `eof"` (since quotes have no special meaning inside an heredoc with quotes in the opening delimiter)
 
@@ -148,9 +167,20 @@ a b c
   a  b  c  
 > cat <<doc
 > $a
->doc
+> doc
   a  b  c  
 ```
+this is because in the `echo $a` case a, b and c become three arguments, whereas `echo "$a"` is one argument. This means that we need to expand before creating the argument vector
+
+
+- how is the heredoc stored?
+- expansions result in regular strings with no special meanings
+- 
+
+# heredoc
+
+- for every line of input inside heredoc, (if there's no quotes in the delimiter) first check for delimiter and if there is none, expand
+- heredoc gets stored as a file in temp
 
 ## interesting cases
 
@@ -172,7 +202,6 @@ a b c
 
 
 # from the bash reference manual
-
 
 
 ## order of operation
