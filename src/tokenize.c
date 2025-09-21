@@ -20,7 +20,7 @@ int	is_blank(char c)
 
 int is_operator(char c)
 {
-	return(!!strchr("<>|", c));
+	return(!!ft_strchr("<>|", c));
 }
 
 void	add_token(char *str, size_t *i, size_t len)
