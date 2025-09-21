@@ -6,11 +6,11 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 17:42:51 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/09/11 17:43:09 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/09/21 14:00:26 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../libft/libft.h"
+#include "minishell.h"
 
 static int	is_blank(char c)
 {
@@ -20,16 +20,6 @@ static int	is_blank(char c)
 static int is_operator(char c)
 {
 	return(!!ft_strchr("<>|", c));
-}
-
-
-#include <stdio.h>
-static void	add_token(char *str, size_t *i, size_t len)
-{
-	write(1, str + *i, len);
-	printf("\033[0;37m|\033[0;0m");
-	fflush(stdout);
-	*i += len;
 }
 
 static size_t	word_length(char *str)

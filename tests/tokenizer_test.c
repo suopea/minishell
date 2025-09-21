@@ -2,6 +2,14 @@
 #include "minishell.h"
 #include <stdio.h>
 
+void	add_token(char *str, size_t *i, size_t len)
+{
+	write(1, str + *i, len);
+	printf("\033[0;37m|\033[0;0m");
+	fflush(stdout);
+	*i += len;
+}
+
 void	test(char *str)
 {
 	printf("'%s'\n", str);
