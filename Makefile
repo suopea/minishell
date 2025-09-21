@@ -37,13 +37,16 @@ token: src/tokenize.c tests/tokenizer_test.c $(LIBFT)
 
 link: src/linked_list.c tests/linked_list_test.c tests/print_tokens.c $(LIBFT)
 	$(CC) $^ $(INCLUDE) -g -o $@
-	./linklist
+	./link
 
+linktoken: src/add_token.c src/tokenize.c src/linked_list.c tests/linktoken_test.c tests/print_tokens.c $(LIBFT)
+	$(CC) $^ $(INCLUDE) -g -o $@
+	./linktoken
 
 
 clean:
 	rm -fr obj
-	rm -f syntax tokenize
+	rm -f syntax tokenize link linktoken
 
 fclean: clean
 	rm -f $(NAME)

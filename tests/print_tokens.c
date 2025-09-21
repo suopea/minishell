@@ -1,7 +1,7 @@
 
 #include "tests.h"
 
-void	print_tokens(t_token *list)
+void	print_tokens(t_token *list, int level)
 {
 	int i = 0;
 	if (!list)
@@ -9,7 +9,17 @@ void	print_tokens(t_token *list)
 		printf("no tokens\n");
 		return ;
 	}
-	while (list)
+
+	/*  just the first words   */
+	while (list && level == 0)
+	{
+		printf("%s", list->argv[0]);
+		printf("\033[0;37m|\033[0;0m");
+		list = list->next;
+	}
+
+
+	while (list && level == 2)
 	{
 		int string = 0;
 		printf("Token number %i:\ntype: %i\nargc: %i\n", i, list->type, list->argc);

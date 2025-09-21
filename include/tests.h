@@ -4,4 +4,4 @@
 #include <stdlib.h>
 #include <string.h>
 
-void	print_tokens(t_token *list);
+void	print_tokens(t_token *list, int level);
