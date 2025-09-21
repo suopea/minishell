@@ -27,16 +27,16 @@ obj/%.o: src/%.c $(HEADERS)
 
 # tests
 
-syntax: $(LIBFT) src/syntax_check.c tests/syntax_test.c
-	$(CC) src/syntax_check.c tests/syntax_test.c $(LIBFT) $(INCLUDE) -g -o syntax
+syntax: src/syntax_check.c tests/syntax_test.c $(LIBFT)
+	$(CC) $^ $(INCLUDE) -g -o $@
 	./syntax
 
-token: $(LIBFT) src/tokenize.c tests/tokenizer_test.c
-	$(CC) src/tokenize.c tests/tokenizer_test.c $(LIBFT) $(INCLUDE) -g -o tokenize
+token: src/tokenize.c tests/tokenizer_test.c $(LIBFT)
+	$(CC) $^ $(INCLUDE) -g -o $@
 	./tokenize
 
-linklist: $(LIBFT) src/linked_list.c tests/linked_list_test.c
-	$(CC) src/linked_list.c tests/linked_list_test.c $(LIBFT) $(INCLUDE) -g -o linklist
+link: src/linked_list.c tests/linked_list_test.c tests/print_tokens.c $(LIBFT)
+	$(CC) $^ $(INCLUDE) -g -o $@
 	./linklist
 
 

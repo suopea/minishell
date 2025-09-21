@@ -1,5 +1,6 @@
 docs/.obsidian
 tokenize
 syntax
+link
 compile_commands.json
 .cache
