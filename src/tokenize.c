@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 17:42:51 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/09/21 14:00:26 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/09/21 14:02:17 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,8 @@ static void	word_or_operator(char *str, size_t *i)
 {
 	while (is_blank(str[*i]))
 		*i += 1;
+	if (!str[*i])
+		return;
 	if (is_operator(str[*i]))
 	{
 		if (str[*i + 1] == str[*i])
