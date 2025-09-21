@@ -18,5 +18,16 @@ int	main(void)
 	test("echo this >file");
 	test("echo this>file");
 	test("echo this> file");
-
+	test("   ls   ");
+	test("echo this <<file");
+	test("echo this <<  file");
+	test("echo this>> file");
+	test("echo \"this << file\"");
+	test("echo 'this << file'");
+	test("<file >file ");
+	test(" <file >  file");
+	test("< file >  file");
+	test("cd \"\"test");
+	test("cd \"\" test");
+	test("cat <file|grep word");
 }

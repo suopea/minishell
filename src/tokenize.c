@@ -22,10 +22,13 @@ static int is_operator(char c)
 	return(!!ft_strchr("<>|", c));
 }
 
+
+#include <stdio.h>
 static void	add_token(char *str, size_t *i, size_t len)
 {
 	write(1, str + *i, len);
-	write(1, ", ", 2);
+	printf("\033[0;37m|\033[0;0m");
+	fflush(stdout);
 	*i += len;
 }
 
