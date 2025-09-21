@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 17:42:51 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/09/21 14:02:17 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/09/21 14:13:53 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,14 +25,31 @@ static int is_operator(char c)
 static size_t	word_length(char *str)
 {
 	int i;
+	char inside_quotes;
 
 	i = 0;
-	while (str[i] && !is_blank(str[i]) && !is_operator(str[i]))
+	inside_quotes = 0;
+	while (str[i])
+	{
+		if (inside_quotes)
+		{
+			if (str[i] == inside_quotes)
+				inside_quotes = 0;
+		}
+		else
+		{
+			if (is_blank(str[i]) || is_operator(str[i]))
+				return (i);
+			if (str[i] == '\'' || str[i] == '\"')
+				inside_quotes = str[i];
+
+		}
 		i++;
+	}
 	return (i);
 }
 
-static void	word_or_operator(char *str, size_t *i)
+static void	go_through_the_input(char *str, size_t *i)
 {
 	while (is_blank(str[*i]))
 		*i += 1;
@@ -46,9 +63,7 @@ static void	word_or_operator(char *str, size_t *i)
 			add_token(str, i, 1);
 	}
 	else
-	{
 		add_token(str, i, word_length(str + *i));
-	}
 }
 
 // assuming the input is already checked for syntax errors
@@ -60,6 +75,6 @@ void	tokenize(char *str)
 	if (!str || !*str)
 		return ;
 	while (i < ft_strlen(str))	
-		word_or_operator(str, &i);
+		go_through_the_input(str, &i);
 }
 

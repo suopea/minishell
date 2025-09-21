@@ -36,6 +36,7 @@ int	main(void)
 	test(" <file >  file");
 	test("< file >  file");
 	test("cd \"\"test");
+	test("cd \"A\"\"B\"test");
 	test("cd \"\" test");
 	test("cat <file|grep word");
 }
