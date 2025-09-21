@@ -2,3 +2,4 @@ docs/.obsidian
 tokenize
 syntax
 compile_commands.json
+.cache
