@@ -12,6 +12,9 @@
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
-# include "../libft/libft.h" 
+# include "../libft/libft.h"
+
+void	tokenize(char *str);
+int		syntax_is_correct(char *str);
 
 #endif
