@@ -27,14 +27,17 @@ obj/%.o: src/%.c $(HEADERS)
 
 # tests
 
-syntax: $(LIBFT)
+syntax: $(LIBFT) src/syntax_check.c tests/syntax_test.c
 	$(CC) src/syntax_check.c tests/syntax_test.c $(LIBFT) $(INCLUDE) -g -o syntax
 	./syntax
 
-token: $(LIBFT)
+token: $(LIBFT) src/tokenize.c tests/tokenizer_test.c
 	$(CC) src/tokenize.c tests/tokenizer_test.c $(LIBFT) $(INCLUDE) -g -o tokenize
 	./tokenize
 
+linklist: $(LIBFT) src/linked_list.c tests/linked_list_test.c
+	$(CC) src/linked_list.c tests/linked_list_test.c $(LIBFT) $(INCLUDE) -g -o linklist
+	./linklist
 
 
 
