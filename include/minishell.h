@@ -15,8 +15,42 @@
 # include "../libft/libft.h"
 # include "error_messages.h"
 
+typedef enum	e_type
+{
+	NO_TYPE,
+	COMMAND,
+	HEREDOC,
+	IN,
+	OUT,
+	new,
+}	t_type;
+
+typedef struct	s_token
+{
+	struct s_token	*next;
+	t_type			type;
+	int				argc;
+	char			**argv;
+}	t_token;
+
+typedef struct	s_data
+{
+	t_token	*tokens;	
+}	t_data;
+
 void	tokenize(char *str);
 void	add_token(char *str, size_t *i, size_t len);
 int		syntax_is_correct(char *str);
+
+/* linked list */
+t_data	*get_data(void);
+t_token	*get_last_token(void);
+t_token *create_token(int argc);
+t_token	*insert_token(t_token *token, int argc);
+t_token	*append_token(int argc);
+void	delete_token(t_token *token);
+void	clear_all_tokens(void);
+void	clear_array_of_strings(char **array);
+void	free_and_null(void *ptr);
 
 #endif
