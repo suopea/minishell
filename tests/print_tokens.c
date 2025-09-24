@@ -6,7 +6,7 @@ void	print_tokens(t_token *list, int level)
 	int i = 0;
 	if (!list)
 	{
-		printf("no tokens\n");
+		printf("no tokens\n\n");
 		return ;
 	}
 
