@@ -19,11 +19,12 @@
 typedef enum	e_type
 {
 	NO_TYPE,
-	COMMAND,
-	HEREDOC,
 	IN,
+	HEREDOC,
+	COMMAND,
+	ARGUMENT,
 	OUT,
-	new,
+	APPEND,
 }	t_type;
 
 typedef struct	s_token
