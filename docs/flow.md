@@ -172,6 +172,15 @@ a b c
 ```
 this is because in the `echo $a` case a, b and c become three arguments, whereas `echo "$a"` is one argument. This means that we need to expand before creating the argument vector
 
+but why:
+```bash
+> export a="  a  b  c  "
+> export b="a  b  c  "
+> echo x$a
+x a b c
+> echo x$b
+xa b c
+```
 
 - how is the heredoc stored?
 - expansions result in regular strings with no special meanings
