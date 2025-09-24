@@ -7,7 +7,6 @@ SRC		:= $(wildcard src/*.c)
 HEADERS := $(wildcard include/*.h)
 OBJ		:= ${SRC:src/%.c=obj/%.o}
 LIBFT	:= libft/libft.a
-MAIN	:= main.c
 
 all: $(NAME)
 	./minishell
@@ -26,6 +25,10 @@ obj/%.o: src/%.c $(HEADERS)
 
 
 # tests
+
+loop: tests/loop.c tests/print_tokens.c $(SRC) $(LIBFT)
+	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
+	./loop
 
 syntax: src/syntax_check.c tests/syntax_test.c $(LIBFT)
 	$(CC) $^ $(INCLUDE) -g -o $@

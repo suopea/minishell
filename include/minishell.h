@@ -14,6 +14,7 @@
 # define MINISHELL_H
 # include "../libft/libft.h"
 # include "error_messages.h"
+# include <readline/readline.h>
 
 typedef enum	e_type
 {
