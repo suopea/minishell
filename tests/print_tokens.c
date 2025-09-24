@@ -3,7 +3,7 @@
 
 void	print_tokens(t_token *list, int level)
 {
-	char *types[] = {"no type", "infile", "heredoc", "command", "argument", "outfile", "append"};
+	char *types[] = {"no type", "infile", "heredoc", "command", "argument", "outfile", "append", "pipe"};
 	int i = 0;
 	int string = 0;
 	if (!list)

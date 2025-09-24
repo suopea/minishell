@@ -46,10 +46,14 @@ linktoken: src/add_token.c src/tokenize.c src/linked_list.c tests/linktoken_test
 	$(CC) $^ $(INCLUDE) -g -o $@
 	./linktoken
 
+class: tests/classify_test.c tests/print_tokens.c $(SRC) $(LIBFT)
+	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
+	./class
+
 
 clean:
 	rm -fr obj
-	rm -f syntax tokenize link linktoken loop
+	rm -f syntax tokenize link linktoken loop class
 
 fclean: clean
 	rm -f $(NAME)

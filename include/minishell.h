@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 10:22:54 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/09/21 15:26:27 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/09/24 12:47:55 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,12 +19,13 @@
 typedef enum	e_type
 {
 	NO_TYPE,
-	IN,
+	INFILE,
 	HEREDOC,
 	COMMAND,
 	ARGUMENT,
-	OUT,
+	OUTFILE,
 	APPEND,
+	PIPE,
 }	t_type;
 
 typedef struct	s_token
@@ -40,11 +41,12 @@ typedef struct	s_data
 	t_token	*tokens;	
 }	t_data;
 
-void	tokenize(char *str);
-void	add_token(char *str, size_t *i, size_t len);
 int		syntax_is_correct(char *str);
+void	tokenize(char *str);
+void	classify_pipes_and_redirects(void);
 
 /* linked list */
+void	add_token(char *str, size_t *i, size_t len);
 t_data	*get_data(void);
 t_token	*get_last_token(void);
 t_token *create_token(int argc);
