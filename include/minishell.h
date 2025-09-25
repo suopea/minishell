@@ -44,7 +44,7 @@ typedef struct	s_data
 int		syntax_is_correct(char *str);
 void	tokenize(char *str);
 void	classify_pipes_and_redirects(t_token *token);
-void	expand_all(t_token *token);
+void	expand_all(void);
 
 /* linked list */
 void	add_token(char *str, size_t *i, size_t len);

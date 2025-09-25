@@ -52,11 +52,11 @@ class: tests/classify_test.c tests/print_tokens.c $(SRC) $(LIBFT)
 
 expand: tests/expand_test.c tests/print_tokens.c $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
-	./expand
+	# ./expand
 
 clean:
 	rm -fr obj
-	rm -f syntax tokenize link linktoken loop class
+	rm -f syntax tokenize link linktoken loop class expand
 
 fclean: clean
 	rm -f $(NAME)

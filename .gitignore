@@ -3,5 +3,6 @@ tokenize
 syntax
 link
 linktoken
+expand
 compile_commands.json
 .cache
