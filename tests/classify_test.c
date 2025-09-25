@@ -7,7 +7,7 @@ void	test(char *str)
 {
 	printf("%s\n", str);
 	tokenize(str);
-	classify_pipes_and_redirects();
+	classify_pipes_and_redirects(get_data()->tokens);
 	print_tokens(get_data()->tokens, 1);
 	clear_all_tokens();
 }

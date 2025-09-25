@@ -50,6 +50,9 @@ class: tests/classify_test.c tests/print_tokens.c $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
 	./class
 
+expand: tests/expand_test.c tests/print_tokens.c $(SRC) $(LIBFT)
+	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
+	./expand
 
 clean:
 	rm -fr obj

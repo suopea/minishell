@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 12:17:53 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/09/24 13:14:40 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/09/24 16:09:08 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,12 +39,10 @@ static void	classify_redirect(t_token *token)
 	}
 }
 
-void	classify_pipes_and_redirects(void)
+void	classify_pipes_and_redirects(t_token *token)
 {
-	t_token *token;
 	t_token *delete_me;
 
-	token = get_data()->tokens;
 	while (token)
 	{
 		if (token->argv[0][0] == '<' || token->argv[0][0] == '>')

@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 10:22:54 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/09/24 12:47:55 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/09/24 16:09:24 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,8 @@ typedef struct	s_data
 
 int		syntax_is_correct(char *str);
 void	tokenize(char *str);
-void	classify_pipes_and_redirects(void);
+void	classify_pipes_and_redirects(t_token *token);
+void	expand_all(t_token *token);
 
 /* linked list */
 void	add_token(char *str, size_t *i, size_t len);
