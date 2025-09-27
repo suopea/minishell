@@ -6,20 +6,43 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 17:42:51 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/09/21 14:13:53 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/09/27 14:42:43 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-static int	is_blank(char c)
+static void		go_through_the_input(char *str, size_t *i);
+static size_t	word_length(char *str);
+static int		is_blank(char c);
+static int		is_operator(char c);
+
+void	tokenize(char *str)
 {
-	return (c == ' ' || c == '\t' || c == '\n');
+	size_t	i;
+
+	i = 0;
+	if (!str || !*str)
+		return ;
+	while (i < ft_strlen(str))	
+		go_through_the_input(str, &i);
 }
 
-static int is_operator(char c)
+static void	go_through_the_input(char *str, size_t *i)
 {
-	return(!!ft_strchr("<>|", c));
+	while (is_blank(str[*i]))
+		*i += 1;
+	if (!str[*i])
+		return;
+	if (is_operator(str[*i]))
+	{
+		if (str[*i + 1] == str[*i])
+			add_token(str, i, 2);
+		else
+			add_token(str, i, 1);
+	}
+	else
+		add_token(str, i, word_length(str + *i));
 }
 
 static size_t	word_length(char *str)
@@ -49,32 +72,12 @@ static size_t	word_length(char *str)
 	return (i);
 }
 
-static void	go_through_the_input(char *str, size_t *i)
+static int	is_blank(char c)
 {
-	while (is_blank(str[*i]))
-		*i += 1;
-	if (!str[*i])
-		return;
-	if (is_operator(str[*i]))
-	{
-		if (str[*i + 1] == str[*i])
-			add_token(str, i, 2);
-		else
-			add_token(str, i, 1);
-	}
-	else
-		add_token(str, i, word_length(str + *i));
+	return (c == ' ' || c == '\t' || c == '\n');
 }
 
-// assuming the input is already checked for syntax errors
-void	tokenize(char *str)
+static int is_operator(char c)
 {
-	size_t	i;
-
-	i = 0;
-	if (!str || !*str)
-		return ;
-	while (i < ft_strlen(str))	
-		go_through_the_input(str, &i);
+	return(!!ft_strchr("<>|", c));
 }
-
