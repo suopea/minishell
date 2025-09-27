@@ -15,6 +15,7 @@
 # include "../libft/libft.h"
 # include "error_messages.h"
 # include <readline/readline.h>
+# include <stdbool.h>
 
 typedef enum	e_type
 {

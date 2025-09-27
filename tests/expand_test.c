@@ -14,9 +14,11 @@ void	test(char *str)
 
 int	main(void)
 {
-	test("echo $USER$PATHxxx");
-	test("echo $USER$PATH");
-	test("echo $USERxxx$PATH");
+	test("echo xxx\"$USER\"");
+	test("echo \"$USER\"xxx");
+	test("echo $USER$USER");
+	test("echo $USER$SHELLxxx");
+	test("echo $USERxxx$USER");
 	test("echo 'xx$US'ER");
 	test("echo \"$USER\"");
 	test("echo \'$USER\'");
@@ -27,8 +29,6 @@ int	main(void)
 	test("echo this >file");
 	test("echo $USER");
 	test("echo xxx$USER");
-	test("echo xxx\"$USER\"");
-	test("echo \"$USER\"xxx");
 	test("echo hello >file");
 	test("echo hello >file | rev");
 	test("ech$x");
