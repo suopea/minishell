@@ -22,9 +22,11 @@ obj/%.o: src/%.c $(HEADERS)
 	mkdir -p obj
 	$(CC) $(FLAGS) $(INCLUDE) -c $< -o $@
 
-
-
 # tests
+
+test: tests/print_tokens.c $(SRC) $(LIBFT)
+	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
+	./test
 
 loop: tests/loop.c tests/print_tokens.c $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
@@ -52,11 +54,11 @@ class: tests/classify_test.c tests/print_tokens.c $(SRC) $(LIBFT)
 
 expand: tests/expand_test.c tests/print_tokens.c $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
-	# ./expand
+	./expand
 
 clean:
 	rm -fr obj
-	rm -f syntax tokenize link linktoken loop class expand
+	rm -f syntax tokenize link linktoken loop class expand test
 
 fclean: clean
 	rm -f $(NAME)
