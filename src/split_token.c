@@ -77,7 +77,7 @@ static t_token	*append_word(char *str, t_token *list)
 	t_token	*start;
 
 	len = 0;
-	while (!is_blank(str[len]))
+	while (!is_blank(str[len]) && str[len])
 		len++;
 	new_token = create_token(1);
 	new_token->argv[0] = alloc_append(NULL, str, len);
