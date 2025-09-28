@@ -1,5 +1,4 @@
 #include "minishell.h"
-#include <stdio.h>
 
 void	test(char *str)
 {

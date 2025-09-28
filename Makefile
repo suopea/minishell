@@ -7,7 +7,6 @@ SRC		:= $(wildcard src/*.c)
 HEADERS := $(wildcard include/*.h)
 OBJ		:= ${SRC:src/%.c=obj/%.o}
 LIBFT	:= libft/libft.a
-MAIN	:= main.c
 
 all: $(NAME)
 	./minishell
@@ -23,31 +22,52 @@ obj/%.o: src/%.c $(HEADERS)
 	mkdir -p obj
 	$(CC) $(FLAGS) $(INCLUDE) -c $< -o $@
 
-
-
 # tests
 
-syntax: $(LIBFT) src/syntax_check.c tests/syntax_test.c 
-	$(CC) src/syntax_check.c tests/syntax_test.c $(LIBFT) $(INCLUDE) -g -o syntax
-# 	gdb -tui syntax
-# 	./syntax
+test: src/main/main.c tests/print_tokens.c $(SRC) $(LIBFT)
+	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
+	./test
 
-token: $(LIBFT) src/tokenize.c tests/tokenizer_test.c
-	$(CC) src/tokenize.c tests/tokenizer_test.c $(LIBFT) $(INCLUDE) -g -o tokenize
+debug: src/main/main.c tests/print_tokens.c $(SRC) $(LIBFT)
+	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
+	gdb -tui debug
+
+syntax: src/syntax_check.c tests/syntax_test.c $(LIBFT)
+	$(CC) $^ $(INCLUDE) -g -o $@
+	./syntax
+
+token: src/tokenize.c tests/tokenizer_test.c $(LIBFT)
+	$(CC) $^ $(INCLUDE) -g -o $@
 	./tokenize
 
-linklist: $(LIBFT) src/linked_list.c tests/linked_list_test.c
-	$(CC) src/linked_list.c tests/linked_list_test.c $(LIBFT) $(INCLUDE) -g -o linklist
-	./linklist
+link: src/linked_list.c tests/linked_list_test.c tests/print_tokens.c $(LIBFT)
+	$(CC) $^ $(INCLUDE) -g -o $@
+	./link
 
+linktoken: $(SRC) tests/linktoken_test.c tests/print_tokens.c $(LIBFT)
+	$(CC) $^ $(INCLUDE) -g -lreadline -o $@
+	./linktoken
 
+class: tests/classify_test.c tests/print_tokens.c $(SRC) $(LIBFT)
+	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
+	./class
+
+expand: tests/expand_test.c tests/print_tokens.c $(SRC) $(LIBFT)
+	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
+	./expand
+
+rq: tests/remove_quote_test.c tests/print_tokens.c $(SRC) $(LIBFT)
+	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
+	gdb -tui rq
+	# ./rq
 
 clean:
 	rm -fr obj
-	rm -f syntax tokenize
+	rm -f syntax tokenize link linktoken class expand test debug
 
 fclean: clean
 	rm -f $(NAME)
+	make -C libft fclean
 	
 re: fclean all
 

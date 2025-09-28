@@ -1,5 +1,11 @@
 docs/.obsidian
 tokenize
 syntax
+link
+linktoken
+expand
+debug
+test
+rq
 compile_commands.json
 .cache
