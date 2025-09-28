@@ -1,4 +1,4 @@
-#include "tests.h"
+#include "minishell.h"
 
 void	test(char *str)
 {

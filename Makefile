@@ -24,17 +24,13 @@ obj/%.o: src/%.c $(HEADERS)
 
 # tests
 
-test: tests/print_tokens.c $(SRC) $(LIBFT)
+test: src/main/main.c tests/print_tokens.c $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
 	./test
 
-debug: tests/print_tokens.c $(SRC) $(LIBFT)
+debug: src/main/main.c tests/print_tokens.c $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
 	gdb -tui debug
-
-loop: tests/loop.c tests/print_tokens.c $(SRC) $(LIBFT)
-	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
-	./loop
 
 syntax: src/syntax_check.c tests/syntax_test.c $(LIBFT)
 	$(CC) $^ $(INCLUDE) -g -o $@
@@ -48,8 +44,8 @@ link: src/linked_list.c tests/linked_list_test.c tests/print_tokens.c $(LIBFT)
 	$(CC) $^ $(INCLUDE) -g -o $@
 	./link
 
-linktoken: src/add_token.c src/tokenize.c src/linked_list.c tests/linktoken_test.c tests/print_tokens.c $(LIBFT)
-	$(CC) $^ $(INCLUDE) -g -o $@
+linktoken: $(SRC) tests/linktoken_test.c tests/print_tokens.c $(LIBFT)
+	$(CC) $^ $(INCLUDE) -g -lreadline -o $@
 	./linktoken
 
 class: tests/classify_test.c tests/print_tokens.c $(SRC) $(LIBFT)
@@ -60,9 +56,14 @@ expand: tests/expand_test.c tests/print_tokens.c $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
 	./expand
 
+rq: tests/remove_quote_test.c tests/print_tokens.c $(SRC) $(LIBFT)
+	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
+	gdb -tui rq
+	# ./rq
+
 clean:
 	rm -fr obj
-	rm -f syntax tokenize link linktoken loop class expand test
+	rm -f syntax tokenize link linktoken class expand test debug
 
 fclean: clean
 	rm -f $(NAME)

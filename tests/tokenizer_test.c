@@ -1,5 +1,5 @@
 
-#include "tests.h"
+#include "minishell.h"
 
 void	add_token(char *str, size_t *i, size_t len)
 {
