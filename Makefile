@@ -56,6 +56,11 @@ expand: tests/expand_test.c tests/print_tokens.c $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
 	./expand
 
+rq: tests/remove_quote_test.c tests/print_tokens.c $(SRC) $(LIBFT)
+	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
+	gdb -tui rq
+	# ./rq
+
 clean:
 	rm -fr obj
 	rm -f syntax tokenize link linktoken class expand test debug
