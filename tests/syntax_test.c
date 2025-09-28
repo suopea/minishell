@@ -12,6 +12,14 @@ int	main(void)
 {
 	printf("\n----  SHOULD GIVE ERRORS  ----\n\n");
 
+	printf("\n  unclosed quote\n\n");
+	test("unclosed ' quote");
+	test("unclosed \" quote");
+	test("unclosed \"'' quote");
+	test("unclosed '\"\" quote");
+	test("unclosed '\"\"'' quote");
+	test("unclosed '\"'\" quote");
+
 	// printf("\n  null\n\n");
 	// test(NULL);
 
@@ -32,6 +40,12 @@ int	main(void)
 	test(">>   ");
 	test("<<   ");
 
+	printf("\n  < > or > <\n\n");
+	test("echo < >");
+	test("echo >   <  ");
+	test("echo<>");
+	test("echo><");
+
 	printf("\n  starts or ends with a pipe\n\n");
 	test("| ls");
 	test("   | ls  ");
@@ -42,18 +56,25 @@ int	main(void)
 
 	printf("\n  too many operators in a row\n\n");
 	test(">>>file");
-	test("ls || rev");
-	test("ls > >file");
+	test("ls > >file");/////////
 	test("ls > < file");
 	test("ls >> <file");
-	test("ls >> <<eof");
+	test("ls >   < file");
+	test("ls >>   <file");
+	test("ls >>  <<eof");
 	test("ls >> < file");
 	test("ls >> << eof");
+
+	printf("\n two pipes in a row\n\n");
+	test("ls || rev");
+	test("ls |    | rev");
 
 	printf("\n  redirection before pipe\n\n");
 	test("ls <| rev");
 	test("ls >| rev");
-	test("ls >>| rev");
+	test("ls <  | rev");
+	test("ls >  | rev");
+	test("ls >>    | rev");
 	test("ls <<| rev");
 
 	printf("\n  ending in redirection operator\n\n");
@@ -66,15 +87,7 @@ int	main(void)
 	test("cat >  ");
 	test("cat >>   ");
 
-	printf("\n  unclosed quote\n\n");
-	test("unclosed ' quote");
-	test("unclosed \" quote");
-	test("unclosed \"'' quote");
-	test("unclosed '\"\" quote");
-	test("unclosed '\"\"'' quote");
-	test("unclosed '\"'\" quote");
-
-
+	
 	printf("\n\n----  SHOULD BE FINE  ----\n\n");
 
 	test("ls |>file rev");

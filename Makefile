@@ -27,9 +27,10 @@ obj/%.o: src/%.c $(HEADERS)
 
 # tests
 
-syntax: $(LIBFT) src/syntax_check.c tests/syntax_test.c
+syntax: $(LIBFT) src/syntax_check.c tests/syntax_test.c 
 	$(CC) src/syntax_check.c tests/syntax_test.c $(LIBFT) $(INCLUDE) -g -o syntax
-	./syntax
+# 	gdb -tui syntax
+# 	./syntax
 
 token: $(LIBFT) src/tokenize.c tests/tokenizer_test.c
 	$(CC) src/tokenize.c tests/tokenizer_test.c $(LIBFT) $(INCLUDE) -g -o tokenize

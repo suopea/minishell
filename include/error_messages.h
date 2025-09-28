@@ -17,6 +17,7 @@
 # define SYNTAX_ONLY_OPERATORS "I have no words"
 # define SYNTAX_START_PIPE "can't start with a pipe"
 # define SYNTAX_END_PIPE "can't end with a pipe"
+# define SYNTAX_TWO_PIPES "two pipes in a row"
 # define SYNTAX_OPERATORS_ROW "two operatooooooors dun dun duu didi du twoooooooo ... operators in a row"
 # define SYNTAX_REDIRECT_TO_PIPE "can't redirect to a pipe"
 # define SYNTAX_END_REDIRECT "bash has the patience to wait for your redirect, minishell doesn't"
