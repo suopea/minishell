@@ -1,5 +1,5 @@
 
-#include "tests.h"
+#include "minishell.h"
 
 int	main(void)
 {
