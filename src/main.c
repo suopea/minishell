@@ -20,9 +20,17 @@ int	main(void)
 	while (1)
 	{
 		input = readline("> ");
+		// if (!syntax_is_correct(input))
+		// 	error
 		tokenize(input);
 		classify_pipes_and_redirects(get_data()->tokens);
 		expand_all();
+		split_tokens_with_unquoted_spaces();
+		// classify_commands_and_args();
+		// heredoc
+		// reorder list
+		// execute
+		// draw the rest of the fucking owl
 		print_tokens(get_data()->tokens, 1);
 		clear_all_tokens();
 	}

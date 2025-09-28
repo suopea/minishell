@@ -12,7 +12,7 @@
 
 #include "minishell.h"
 
-static void		go_through_the_input(char *str, size_t *i);
+static void		divide_input_to_tokens(char *str, size_t *i);
 static size_t	word_length(char *str);
 
 void	tokenize(char *str)
@@ -23,18 +23,18 @@ void	tokenize(char *str)
 	if (!str || !*str)
 		return ;
 	while (i < ft_strlen(str))	
-		go_through_the_input(str, &i);
+		divide_input_to_tokens(str, &i);
 }
 
-static void	go_through_the_input(char *str, size_t *i)
+static void	divide_input_to_tokens(char *str, size_t *i)
 {
 	while (is_blank(str[*i]))
 		*i += 1;
 	if (!str[*i])
-		return;
+		return ;
 	if (is_operator(str[*i]))
 	{
-		if (str[*i + 1] == str[*i])
+		if (str[*i] == str[*i + 1])
 			add_token(str, i, 2);
 		else
 			add_token(str, i, 1);
@@ -63,7 +63,6 @@ static size_t	word_length(char *str)
 				return (i);
 			if (str[i] == '\'' || str[i] == '\"')
 				inside_quotes = str[i];
-
 		}
 		i++;
 	}

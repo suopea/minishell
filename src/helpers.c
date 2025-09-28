@@ -29,7 +29,7 @@ int	maybe_toggle_quote(char c, char *quote)
 		*quote = 0;
 		return (1);
 	}
-	if (c == '\'' || c == '\"')
+	if (!*quote && (c == '\'' || c == '\"'))
 	{
 		*quote = c;
 		return (1);

@@ -39,41 +39,38 @@ void	expand_all()
 	while (token)
 	{
 		if (token->type != PIPE && token->type != HEREDOC)
-		{
 			token->argv[0] = expand_token(token->argv[0]);
-		}
 		token = token->next;
 	}
-	split_tokens_with_unquoted_spaces();
 }
 
 static char	*expand_token(char *word)
 {
-	size_t	position;
-	size_t	lookahead;
-	int		quoted;
+	size_t	pos;
+	size_t	ahead;
+	char	quoted;
 	char	*out;
 
-	position = 0;
-	lookahead = 0;
+	pos = 0;
+	ahead = 0;
 	quoted = 0;
 	out = 0;
-
-	while (word[position + lookahead])
+	while (word[pos + ahead])
 	{
-		if (word[position + lookahead] == '\'')
-			toggle_single_quote(word[position + lookahead], &quoted);
-		if (!quoted && word[position + lookahead] == '$')
+		// if (word[pos + ahead] == '\'')
+			// toggle_single_quote(word[pos + ahead], &quoted);
+		maybe_toggle_quote(word[pos + ahead], &quoted);
+		if (quoted != '\'' && word[pos + ahead] == '$')
 		{
-			out = alloc_append(out, word + position, lookahead);
-			position += lookahead;
-			lookahead = 0;
-			out = extract_variable_and_append(word, out, &position);
+			out = alloc_append(out, word + pos, ahead);
+			pos += ahead;
+			ahead = 0;
+			out = extract_variable_and_append(word, out, &pos);
 		}
 		else
-			lookahead++;
+			ahead++;
 	}
-	out = alloc_append(out, word + position, lookahead);
+	out = alloc_append(out, word + pos, ahead);
 	return (out);
 }
 
