@@ -6,13 +6,12 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 15:54:38 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/09/24 16:53:50 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/09/27 14:35:27 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-static char		*alloc_append(char *old, char *new, size_t len);
 static size_t	name_length(char *str);
 static char		*extract_variable_and_append(char *in, char *out, size_t *pos);
 static int		toggle_single_quote(char c, int *quoted);
@@ -45,6 +44,7 @@ void	expand_all()
 		}
 		token = token->next;
 	}
+	split_tokens_with_unquoted_spaces();
 }
 
 static char	*expand_token(char *word)
@@ -77,7 +77,7 @@ static char	*expand_token(char *word)
 	return (out);
 }
 
-static char	*alloc_append(char *old, char *new, size_t len)
+char	*alloc_append(char *old, char *new, size_t len)
 {
 	char	*out;
 	size_t	old_len;

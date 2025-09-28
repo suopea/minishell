@@ -28,6 +28,10 @@ test: tests/print_tokens.c $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
 	./test
 
+debug: tests/print_tokens.c $(SRC) $(LIBFT)
+	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
+	gdb -tui debug
+
 loop: tests/loop.c tests/print_tokens.c $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
 	./loop

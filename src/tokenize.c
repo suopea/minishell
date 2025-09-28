@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 17:42:51 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/09/27 14:42:43 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/09/27 14:59:01 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,6 @@
 
 static void		go_through_the_input(char *str, size_t *i);
 static size_t	word_length(char *str);
-static int		is_blank(char c);
-static int		is_operator(char c);
 
 void	tokenize(char *str)
 {
@@ -47,8 +45,8 @@ static void	go_through_the_input(char *str, size_t *i)
 
 static size_t	word_length(char *str)
 {
-	int i;
-	char inside_quotes;
+	int		i;
+	char	inside_quotes;
 
 	i = 0;
 	inside_quotes = 0;
@@ -70,14 +68,4 @@ static size_t	word_length(char *str)
 		i++;
 	}
 	return (i);
-}
-
-static int	is_blank(char c)
-{
-	return (c == ' ' || c == '\t' || c == '\n');
-}
-
-static int is_operator(char c)
-{
-	return(!!ft_strchr("<>|", c));
 }

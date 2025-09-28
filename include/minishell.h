@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 10:22:54 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/09/24 16:09:24 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/09/27 14:58:45 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,10 +42,13 @@ typedef struct	s_data
 	t_token	*tokens;	
 }	t_data;
 
+/* main flow */
+
 int		syntax_is_correct(char *str);
 void	tokenize(char *str);
 void	classify_pipes_and_redirects(t_token *token);
 void	expand_all(void);
+void	split_tokens_with_unquoted_spaces(void);
 
 /* linked list */
 void	add_token(char *str, size_t *i, size_t len);
@@ -58,5 +61,13 @@ void	delete_token(t_token *token);
 void	clear_all_tokens(void);
 void	clear_array_of_strings(char **array);
 void	free_and_null(void *ptr);
+
+/* helpers */
+int		maybe_toggle_quote(char c, char *quote);
+
+/* strings */
+char	*alloc_append(char *old, char *new, size_t len);
+int		is_blank(char c);
+int		is_operator(char c);
 
 #endif
