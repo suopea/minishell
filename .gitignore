@@ -9,3 +9,4 @@ test
 rq
 compile_commands.json
 .cache
+.vscode/settings.json
