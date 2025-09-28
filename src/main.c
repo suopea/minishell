@@ -26,7 +26,7 @@ int	main(void)
 		classify_pipes_and_redirects(get_data()->tokens);
 		expand_all();
 		split_tokens_with_unquoted_spaces();
-		// classify_commands_and_args();
+		classify_commands_and_args(get_data()->tokens);
 		// heredoc
 		// reorder list
 		// execute

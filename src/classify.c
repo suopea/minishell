@@ -42,6 +42,26 @@ void	classify_pipes_and_redirects(t_token *token)
 	}
 }
 
+void	classify_commands_and_args(t_token *token)
+{
+	while (token)
+	{
+		if (token->type == NO_TYPE)
+		{
+			token->type = COMMAND;
+			token = token->next;
+			while (token && token->type != PIPE)
+			{
+				if (token->type == NO_TYPE)
+					token->type = ARGUMENT;
+				token = token->next;
+			}
+		}
+		else
+			token = token->next;
+	}
+}
+
 static void	classify_redirect(t_token *token)
 {
 	char *word;

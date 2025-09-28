@@ -49,6 +49,7 @@ void	tokenize(char *str);
 void	classify_pipes_and_redirects(t_token *token);
 void	expand_all(void);
 void	split_tokens_with_unquoted_spaces(void);
+void	classify_commands_and_args(t_token *token);
 
 /* linked list */
 void	add_token(char *str, size_t *i, size_t len);
