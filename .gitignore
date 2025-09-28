@@ -3,5 +3,8 @@ tokenize
 syntax
 link
 linktoken
+expand
+debug
+test
 compile_commands.json
 .cache

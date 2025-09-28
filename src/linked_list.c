@@ -83,7 +83,7 @@ void	delete_token(t_token *delete_me)
 			temp = the_tokens;
 			data->tokens = the_tokens->next;
 			clear_array_of_strings(temp->argv);
-			free(temp);
+			free_and_null(temp);
 			return ;
 		}
 		if(the_tokens->next == delete_me)
@@ -91,13 +91,13 @@ void	delete_token(t_token *delete_me)
 			temp = delete_me;
 			the_tokens->next = delete_me->next;
 			clear_array_of_strings(temp->argv);
-			free(temp);
+			free_and_null(temp);
 			return ;
 		}
 		if(the_tokens->next == NULL)
 		{
 			clear_array_of_strings(the_tokens->argv);
-			free(the_tokens);
+			free_and_null(the_tokens);
 			return ;
 		}
 		the_tokens = the_tokens->next;

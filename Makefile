@@ -22,9 +22,15 @@ obj/%.o: src/%.c $(HEADERS)
 	mkdir -p obj
 	$(CC) $(FLAGS) $(INCLUDE) -c $< -o $@
 
-
-
 # tests
+
+test: tests/print_tokens.c $(SRC) $(LIBFT)
+	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
+	./test
+
+debug: tests/print_tokens.c $(SRC) $(LIBFT)
+	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
+	gdb -tui debug
 
 loop: tests/loop.c tests/print_tokens.c $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
@@ -46,13 +52,21 @@ linktoken: src/add_token.c src/tokenize.c src/linked_list.c tests/linktoken_test
 	$(CC) $^ $(INCLUDE) -g -o $@
 	./linktoken
 
+class: tests/classify_test.c tests/print_tokens.c $(SRC) $(LIBFT)
+	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
+	./class
+
+expand: tests/expand_test.c tests/print_tokens.c $(SRC) $(LIBFT)
+	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
+	./expand
 
 clean:
 	rm -fr obj
-	rm -f syntax tokenize link linktoken loop
+	rm -f syntax tokenize link linktoken loop class expand test
 
 fclean: clean
 	rm -f $(NAME)
+	make -C libft fclean
 	
 re: fclean all
 

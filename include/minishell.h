@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 10:22:54 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/09/21 15:26:27 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/09/27 14:58:45 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,15 +15,18 @@
 # include "../libft/libft.h"
 # include "error_messages.h"
 # include <readline/readline.h>
+# include <stdbool.h>
 
 typedef enum	e_type
 {
 	NO_TYPE,
-	COMMAND,
+	INFILE,
 	HEREDOC,
-	IN,
-	OUT,
-	new,
+	COMMAND,
+	ARGUMENT,
+	OUTFILE,
+	APPEND,
+	PIPE,
 }	t_type;
 
 typedef struct	s_token
@@ -39,11 +42,17 @@ typedef struct	s_data
 	t_token	*tokens;	
 }	t_data;
 
-void	tokenize(char *str);
-void	add_token(char *str, size_t *i, size_t len);
+/* main flow */
+
 int		syntax_is_correct(char *str);
+void	tokenize(char *str);
+void	classify_pipes_and_redirects(t_token *token);
+void	expand_all(void);
+void	split_tokens_with_unquoted_spaces(void);
+void	classify_commands_and_args(t_token *token);
 
 /* linked list */
+void	add_token(char *str, size_t *i, size_t len);
 t_data	*get_data(void);
 t_token	*get_last_token(void);
 t_token *create_token(int argc);
@@ -53,5 +62,13 @@ void	delete_token(t_token *token);
 void	clear_all_tokens(void);
 void	clear_array_of_strings(char **array);
 void	free_and_null(void *ptr);
+
+/* helpers */
+int		maybe_toggle_quote(char c, char *quote);
+
+/* strings */
+char	*alloc_append(char *old, char *new, size_t len);
+int		is_blank(char c);
+int		is_operator(char c);
 
 #endif

@@ -3,7 +3,9 @@
 
 void	print_tokens(t_token *list, int level)
 {
+	char *types[] = {"no type", "infile", "heredoc", "command", "argument", "outfile", "append", "pipe"};
 	int i = 0;
+	int string = 0;
 	if (!list)
 	{
 		printf("no tokens\n\n");
@@ -18,10 +20,22 @@ void	print_tokens(t_token *list, int level)
 		list = list->next;
 	}
 
+	while (list && level == 1)
+	{
+		string = 0;
+		printf("    %s:\t", types[list->type]);
+		while (list->argv[string])
+		{
+			printf("'%s' ", list->argv[string]);
+			string++;
+		}
+		list = list->next;
+		printf("\n");
+	}
 
 	while (list && level == 2)
 	{
-		int string = 0;
+		string = 0;
 		printf("Token number %i:\ntype: %i\nargc: %i\n", i, list->type, list->argc);
 		if (list->argc > 0)
 		{
@@ -36,5 +50,5 @@ void	print_tokens(t_token *list, int level)
 		i++;
 		printf("\n\n");
 	}
-	printf("\n\n");
+	printf("\n");
 }
