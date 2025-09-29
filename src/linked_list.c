@@ -71,18 +71,6 @@ t_token	*append_token(int argc)
  *		- not the only one, but the last one
  *		- not the only one, but the first one (you need to change the pointer in t_data) */
 
-void	delete_token_fancy(t_token *delete_me)
-{
-	t_token *node = get_data()->tokens;
-	t_token *temp;
-
-	while (node)
-	{
-		node = node->next;
-	}
-
-}
-
 void assert(bool condition)
 {
 	if (!condition)
