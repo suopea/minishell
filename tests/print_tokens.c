@@ -12,6 +12,12 @@ void	print_tokens(t_token *list, int level)
 		return ;
 	}
 
+	while (list && level == -1)
+	{
+		printf("%s ", list->argv[0]);
+		list = list->next;
+	}
+
 	/*  just the first words   */
 	while (list && level == 0)
 	{
