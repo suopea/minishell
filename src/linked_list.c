@@ -71,37 +71,39 @@ t_token	*append_token(int argc)
  *		- not the only one, but the last one
  *		- not the only one, but the first one (you need to change the pointer in t_data) */
 
+void assert(bool condition)
+{
+	if (!condition)
+		ft_printf("Something bad happened!\n");
+}
+
 void	delete_token(t_token *delete_me)
 {
 	t_token *the_tokens = get_data()->tokens;
 	t_token *temp;
+	t_token *prev;
 	t_data *data = get_data();
+
+	if (the_tokens && the_tokens == delete_me)
+	{
+		temp = the_tokens;
+		data->tokens = the_tokens->next;
+		the_tokens = NULL;
+	}
 	while(the_tokens)
 	{
 		if(the_tokens == delete_me)
 		{
 			temp = the_tokens;
-			data->tokens = the_tokens->next;
-			clear_array_of_strings(temp->argv);
-			free_and_null(temp);
-			return ;
+			prev->next = the_tokens->next;
+			break ;
 		}
-		if(the_tokens->next == delete_me)
-		{
-			temp = delete_me;
-			the_tokens->next = delete_me->next;
-			clear_array_of_strings(temp->argv);
-			free_and_null(temp);
-			return ;
-		}
-		if(the_tokens->next == NULL)
-		{
-			clear_array_of_strings(the_tokens->argv);
-			free_and_null(the_tokens);
-			return ;
-		}
+		prev = the_tokens;
 		the_tokens = the_tokens->next;
 	}
+	assert(temp == delete_me);
+	clear_array_of_strings(temp->argv);
+	free_and_null(temp);
 }
 
 /* create and insert a token in the middle of the list, next to the one given as input*/
