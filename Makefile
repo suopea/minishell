@@ -61,9 +61,17 @@ rq: tests/remove_quote_test.c tests/print_tokens.c $(SRC) $(LIBFT)
 	gdb -tui rq
 	# ./rq
 
+gdoc: tests/heredoc_test.c tests/print_tokens.c $(SRC) $(LIBFT)
+	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
+	gdb -tui gdoc
+
+doc: tests/heredoc_test.c tests/print_tokens.c $(SRC) $(LIBFT)
+	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
+	./doc
+
 clean:
 	rm -fr obj
-	rm -f syntax tokenize link linktoken class expand test debug
+	rm -f syntax tokenize link linktoken class expand test debug doc gdoc
 
 fclean: clean
 	rm -f $(NAME)
