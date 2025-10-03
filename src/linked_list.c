@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 14:33:19 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/09/15 15:52:47 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/10/03 11:32:29 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ t_token *create_token(int argc)
 	new_token = malloc(sizeof(t_token));
 	new_token->type = NO_TYPE;
 	new_token->argc = argc;
-	new_token->argv = calloc(1, sizeof(char*) * (argc + 1));
+	new_token->argv = ft_calloc(1, sizeof(char*) * (argc + 1));
 	new_token->next = NULL;
 	return (new_token);
 }
