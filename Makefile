@@ -69,18 +69,18 @@ doc: tests/heredoc_test.c tests/print_tokens.c $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
 	./doc
 
+argv: tests/argv_test.c tests/print_tokens.c $(SRC) $(LIBFT)
+	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
+	./argv
 
 gargv: tests/argv_test.c tests/print_tokens.c $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
 	gdb -tui gargv
 
-argv: tests/argv_test.c tests/print_tokens.c $(SRC) $(LIBFT)
-	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
-	./argv
-
 clean:
 	rm -fr obj
-	rm -f syntax tokenize link linktoken class expand test debug doc gdoc
+	rm -f syntax tokenize link linktoken class expand test debug 
+	rm -f doc gdoc ragv gargv
 
 fclean: clean
 	rm -f $(NAME)
