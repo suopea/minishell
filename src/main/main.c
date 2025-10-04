@@ -22,10 +22,13 @@ int	main(void)
 		input = readline("> ");
 		if (syntax_is_correct(input)
 			&& tokenize(input)
-			&& classify_commands_and_args(get_data()->tokens)
+			&& classify_pipes_and_redirects(get_data()->tokens)
 			&& expand_all()
 			&& split_tokens_with_unquoted_spaces()
-			&& classify_commands_and_args(get_data()->tokens))
+			&& classify_commands_and_args(get_data()->tokens)
+			&& remove_quotes_from_all_tokens(get_data()->tokens)
+			&& combine_command_with_args(get_data()->tokens)
+		)
 			// && heredoc()
 		{
 			print_tokens(get_data()->tokens, 1);

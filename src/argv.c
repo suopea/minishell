@@ -15,17 +15,17 @@
 static void	add_argument_to_command(t_token *arg, t_token *cmd);
 static void	copy_argv(char **old, char **new);
 
-void	combine_command_with_args(t_token *token)
+int	combine_command_with_args(t_token *token)
 {
 	t_token	*command;
 	t_token *delete_me;
 
-	while (token)
+	while (token && !get_data()->error)
 	{
 		if (token->type == COMMAND)
 		{
 			command = token;
-			while (token && token->type != PIPE)
+			while (token && token->type != PIPE && !get_data()->error)
 			{
 				if (token->type == ARGUMENT)
 				{
@@ -41,28 +41,33 @@ void	combine_command_with_args(t_token *token)
 		if (token)
 			token = token->next;
 	}
+	if (get_data()->error)
+		return (FAIL);
+	return (SUCCESS);
 }
 
 static void	add_argument_to_command(t_token *arg, t_token *cmd)
 {
-	// create new argv with one more spot than old one
 	char **new_argv;
 	
 	new_argv = NULL;
 	cmd->argc++;
 	new_argv = ft_calloc(cmd->argc + 1, sizeof(char *));
+	if (!new_argv)
+	{
+		get_data()->error = MALLOC_FAIL;
+		return ;
+	}
 	copy_argv(cmd->argv, new_argv);
 	new_argv[cmd->argc - 1] = strdup(arg->argv[0]);
+	if (!new_argv[cmd->argc - 1])
+	{
+		clear_array_of_strings(new_argv);
+		get_data()->error = MALLOC_FAIL;
+		return ;
+	}
 	free(cmd->argv);
 	cmd->argv = new_argv;
-
-
-	// copy the old one to the new one
-	// copy the command in the end of the new one
-	// free the old argv
-	// assign the new argv
-
-
 }
 
 static void	copy_argv(char **old, char **new)

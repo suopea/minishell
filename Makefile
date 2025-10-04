@@ -25,11 +25,11 @@ obj/%.o: src/%.c $(MAIN) $(HEADERS)
 
 # tests
 
-test: src/main/main.c tests/print_tokens.c $(SRC) $(LIBFT)
+test: src/main/main.c $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
 	./test
 
-debug: src/main/main.c tests/print_tokens.c $(SRC) $(LIBFT)
+debug: $(MAIN) $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
 	gdb -tui debug
 
@@ -41,40 +41,40 @@ token: src/tokenize.c tests/tokenizer_test.c $(LIBFT)
 	$(CC) $^ $(INCLUDE) -g -o $@
 	./tokenize
 
-link: src/linked_list.c tests/linked_list_test.c tests/print_tokens.c $(LIBFT)
+link: src/linked_list.c tests/linked_list_test.c $(LIBFT)
 	$(CC) $^ $(INCLUDE) -g -o $@
 	./link
 
-linktoken: $(SRC) tests/linktoken_test.c tests/print_tokens.c $(LIBFT)
+linktoken: $(SRC) tests/linktoken_test.c $(LIBFT)
 	$(CC) $^ $(INCLUDE) -g -lreadline -o $@
 	./linktoken
 
-class: tests/classify_test.c tests/print_tokens.c $(SRC) $(LIBFT)
+class: tests/classify_test.c $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
 	./class
 
-expand: tests/expand_test.c tests/print_tokens.c $(SRC) $(LIBFT)
+expand: tests/expand_test.c $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
 	./expand
 
-rq: tests/remove_quote_test.c tests/print_tokens.c $(SRC) $(LIBFT)
+rq: tests/remove_quote_test.c $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
 	gdb -tui rq
 	# ./rq
 
-gdoc: tests/heredoc_test.c tests/print_tokens.c $(SRC) $(LIBFT)
+gdoc: tests/heredoc_test.c $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
 	gdb -tui gdoc
 
-doc: tests/heredoc_test.c tests/print_tokens.c $(SRC) $(LIBFT)
+doc: tests/heredoc_test.c $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
 	./doc
 
-argv: tests/argv_test.c tests/print_tokens.c $(SRC) $(LIBFT)
+argv: tests/argv_test.c $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
 	./argv
 
-gargv: tests/argv_test.c tests/print_tokens.c $(SRC) $(LIBFT)
+gargv: tests/argv_test.c $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
 	gdb -tui gargv
 

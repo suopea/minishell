@@ -12,7 +12,8 @@
 
 #include "minishell.h"
 
-void	heredoc(void)
+int	heredoc(void)
 {
 
+	return (SUCCESS);
 }
