@@ -12,21 +12,22 @@
 
 #include "minishell.h"
 
-static void		divide_input_to_tokens(char *str, size_t *i);
+static void		turn_next_word_into_token(char *str, size_t *i);
 static size_t	word_length(char *str);
 
-void	tokenize(char *str)
+int	tokenize(char *str)
 {
 	size_t	i;
 
 	i = 0;
 	if (!str || !*str)
-		return ;
-	while (i < ft_strlen(str))	
-		divide_input_to_tokens(str, &i);
+		return (SUCCESS);
+	while (i < ft_strlen(str) && !get_data()->error)	
+		turn_next_word_into_token(str, &i);
+	return (SUCCESS);
 }
 
-static void	divide_input_to_tokens(char *str, size_t *i)
+static void	turn_next_word_into_token(char *str, size_t *i) // todo error
 {
 	while (is_blank(str[*i]))
 		*i += 1;
@@ -35,12 +36,12 @@ static void	divide_input_to_tokens(char *str, size_t *i)
 	if (is_operator(str[*i]))
 	{
 		if (str[*i] == str[*i + 1])
-			add_token(str, i, 2);
+			append_token_and_add_text(str, i, 2);
 		else
-			add_token(str, i, 1);
+			append_token_and_add_text(str, i, 1);
 	}
 	else
-		add_token(str, i, word_length(str + *i));
+		append_token_and_add_text(str, i, word_length(str + *i));
 }
 
 static size_t	word_length(char *str)

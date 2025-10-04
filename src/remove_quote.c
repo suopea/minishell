@@ -12,10 +12,9 @@
 
 #include "minishell.h"
 
-void	remove_quotes(char *str);
-void	remove_char(char *c);
+static void	remove_char(char *c);
 
-void	remove_quotes_from_all_tokens(t_token *token)
+int	remove_quotes_from_all_tokens(t_token *token)
 {
 	while (token)
 	{
@@ -25,6 +24,7 @@ void	remove_quotes_from_all_tokens(t_token *token)
 		}
 		token = token->next;
 	}
+	return (SUCCESS);
 }
 
 void	remove_quotes(char *str)
@@ -49,7 +49,7 @@ void	remove_quotes(char *str)
 	}
 }
 
-void	remove_char(char *c)
+static void	remove_char(char *c)
 {
 	while (c[1])
 	{

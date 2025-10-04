@@ -12,6 +12,7 @@
 
 #include "minishell.h"
 #include <stdbool.h>
+#include <threads.h>
 
 int	syntax_error(char *str)
 {
@@ -180,14 +181,14 @@ int	is_empty(char *str)
 
 int	syntax_is_correct(char *str)
 {
-	if (is_empty(str) 
-		|| only_operators(str) 
+	if (is_empty(str)
+		|| only_operators(str)
 		|| start_end_with_pipe(str)
-		|| two_pipes(str) 
-		|| operators_row(str) // naaaa
-		|| redirect_to_pipe(str) 
-		|| end_redirect(str) 
+		|| two_pipes(str)
+		|| operators_row(str)
+		|| redirect_to_pipe(str)
+		|| end_redirect(str)
 		|| unclosed_quote(str))
-		return (0);
-	return (1);
+		return (FAIL);
+	return (SUCCESS);
 }

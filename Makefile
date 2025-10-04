@@ -4,6 +4,7 @@ CC		:= cc
 INCLUDE	:= -I include -I libft
 
 SRC		:= $(wildcard src/*.c)
+MAIN	:= src/main/main.c
 HEADERS := $(wildcard include/*.h)
 OBJ		:= ${SRC:src/%.c=obj/%.o}
 LIBFT	:= libft/libft.a
@@ -11,14 +12,14 @@ LIBFT	:= libft/libft.a
 all: $(NAME)
 	./minishell
 
-$(NAME): $(OBJ) $(LIBFT)
-	$(CC) $(OBJ) $(INCLUDE) $(LIBFT) -o $(NAME)
+$(NAME): $(OBJ) $(MAIN) $(LIBFT)
+	$(CC) $(OBJ) $(MAIN) $(INCLUDE) -lreadline $(LIBFT) -o $(NAME)
 
 $(LIBFT):
 	make -C libft
 	make -C libft clean
 
-obj/%.o: src/%.c $(HEADERS)
+obj/%.o: src/%.c $(MAIN) $(HEADERS)
 	mkdir -p obj
 	$(CC) $(FLAGS) $(INCLUDE) -c $< -o $@
 

@@ -13,12 +13,19 @@
 #include "libft.h"
 #include "minishell.h"
 
-void	add_token(char *str, size_t *i, size_t len)
+void	append_token_and_add_text(char *str, size_t *i, size_t len) // todo error
 {
 	t_token	*token;
 
 	token = append_token(1);
+	if (get_data()->error)
+		return ;
 	token->argv[0] = malloc(len + 1);
+	if (!token->argv[0])
+	{
+		get_data()->error = MALLOC_FAIL;
+		return ;
+	}
 	ft_strlcpy(token->argv[0], str + *i, len + 1);
 	*i += len;
 }
