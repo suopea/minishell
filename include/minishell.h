@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 10:22:54 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/10/02 15:55:35 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/10/03 11:01:24 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,7 @@ int	split_tokens_with_unquoted_spaces(void);
 int	classify_commands_and_args(t_token *token);
 int	remove_quotes_from_all_tokens(t_token *token);
 void	heredoc(void);
+void	combine_command_with_args(t_token *token);
 
 /* linked list */
 void	append_token_and_add_text(char *str, size_t *i, size_t len);
