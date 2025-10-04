@@ -20,7 +20,7 @@ find pipes and classify them
 
 static void	classify_redirect(t_token *token);
 
-void	classify_pipes_and_redirects(t_token *token)
+int	classify_pipes_and_redirects(t_token *token)
 {
 	t_token *delete_me;
 
@@ -40,9 +40,10 @@ void	classify_pipes_and_redirects(t_token *token)
 			token = token->next;
 		}
 	}
+	return (SUCCESS);
 }
 
-void	classify_commands_and_args(t_token *token)
+int	classify_commands_and_args(t_token *token)
 {
 	while (token)
 	{
@@ -60,6 +61,7 @@ void	classify_commands_and_args(t_token *token)
 		else
 			token = token->next;
 	}
+	return (SUCCESS);
 }
 
 static void	classify_redirect(t_token *token)

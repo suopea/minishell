@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "minishell.h"
-#include "tests.h" // EVAL
 
 int	main(void)
 {
@@ -19,19 +18,22 @@ int	main(void)
 
 	while (1)
 	{
+		get_data()->error = 0;
 		input = readline("> ");
-		// if (!syntax_is_correct(input))
-		// 	error
-		tokenize(input);
-		classify_pipes_and_redirects(get_data()->tokens);
-		expand_all();
-		split_tokens_with_unquoted_spaces();
-		classify_commands_and_args(get_data()->tokens);
-		// heredoc
-		// reorder list
-		// execute
+		if (syntax_is_correct(input)
+			&& tokenize(input)
+			&& classify_commands_and_args(get_data()->tokens)
+			&& expand_all()
+			&& split_tokens_with_unquoted_spaces()
+			&& classify_commands_and_args(get_data()->tokens))
+			// && heredoc()
+		{
+			print_tokens(get_data()->tokens, 1);
+			// execute
+		}
+		if (get_data()->error)
+			ft_printf("error");
 		// draw the rest of the fucking owl
-		print_tokens(get_data()->tokens, 1);
 		clear_all_tokens();
 	}
 }

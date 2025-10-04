@@ -27,13 +27,20 @@ allocate argv (but not the strings themselves, only the array of strings)
 create_token will be used by append_token and insert_token
 */
 
-t_token *create_token(int argc)
+t_token *create_token(int argc)  // todo error
 {
 	t_token *new_token;
 	new_token = malloc(sizeof(t_token));
+	if (!new_token)
+		return (NULL);
 	new_token->type = NO_TYPE;
 	new_token->argc = argc;
 	new_token->argv = calloc(1, sizeof(char*) * (argc + 1));
+	if (!new_token->argv)
+	{
+		free (new_token);
+		return (NULL);
+	}
 	new_token->next = NULL;
 	return (new_token);
 }
@@ -50,10 +57,15 @@ t_token	*get_last_token(void)
 
 /* create a token and put it in the end of the linked list */
 
-t_token	*append_token(int argc)
+t_token	*append_token(int argc) // todo error
 {
 	t_token *new_token;
 	new_token = create_token(argc);
+	if (!new_token)
+	{
+		get_data()->error = MALLOC_FAIL;
+		return (NULL);
+	}
 	t_token *last = get_last_token();
 	if(!last)
 	{
@@ -62,7 +74,7 @@ t_token	*append_token(int argc)
 	}
 	new_token->next = NULL;
 	last->next = new_token;
-	return new_token;
+	return (new_token);
 }
 
 /*	- remove the token from the linked list
@@ -108,11 +120,16 @@ void	delete_token(t_token *delete_me)
 
 /* create and insert a token in the middle of the list, next to the one given as input*/
 
-t_token	*insert_token(t_token *next_to_me, int argc)
+t_token	*insert_token(t_token *next_to_me, int argc) // todo error
 {
 	t_token *new_token;
 
 	new_token = create_token(argc);
+	if (!new_token)
+	{
+		get_data()->error = MALLOC_FAIL;
+		return (NULL);
+	}
 	new_token->next = next_to_me->next;
 	next_to_me->next = new_token;
 	return (new_token);

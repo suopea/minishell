@@ -16,6 +16,8 @@
 # include "error_messages.h"
 # include <readline/readline.h>
 # include <stdbool.h>
+# define SUCCESS 1
+# define FAIL 0
 
 typedef enum	e_type
 {
@@ -29,6 +31,12 @@ typedef enum	e_type
 	PIPE,
 }	t_type;
 
+typedef enum	e_error
+{
+	ZERO,
+	MALLOC_FAIL,
+}	t_error;
+
 typedef struct	s_token
 {
 	struct s_token	*next;
@@ -40,21 +48,22 @@ typedef struct	s_token
 typedef struct	s_data
 {
 	t_token	*tokens;	
+	t_error	error;
 }	t_data;
 
 /* main flow */
 
-int		syntax_is_correct(char *str);
-void	tokenize(char *str);
-void	classify_pipes_and_redirects(t_token *token);
-void	expand_all(void);
-void	split_tokens_with_unquoted_spaces(void);
-void	classify_commands_and_args(t_token *token);
-void	remove_quotes_from_all_tokens(t_token *token);
+int	syntax_is_correct(char *str);
+int	tokenize(char *str);
+int	classify_pipes_and_redirects(t_token *token);
+int	expand_all(void);
+int	split_tokens_with_unquoted_spaces(void);
+int	classify_commands_and_args(t_token *token);
+int	remove_quotes_from_all_tokens(t_token *token);
 void	heredoc(void);
 
 /* linked list */
-void	add_token(char *str, size_t *i, size_t len);
+void	append_token_and_add_text(char *str, size_t *i, size_t len);
 t_data	*get_data(void);
 t_token	*get_last_token(void);
 t_token *create_token(int argc);
@@ -72,6 +81,7 @@ int		maybe_toggle_quote(char c, char *quote);
 char	*alloc_append(char *old, char *new, size_t len);
 int		is_blank(char c);
 int		is_operator(char c);
+void	remove_quotes(char *str);
 
 /* testing */  // EVAL remove
 #include <stdio.h>
