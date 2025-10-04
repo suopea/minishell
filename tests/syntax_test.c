@@ -106,5 +106,8 @@ int	main(void)
 	test("echo 'thing <'");
 	test("echo '\"'");
 
-
+	test("<in | cat");
+	test("<    in | cat	");
+	test(">    out   | cat");
+	test("one two > out three   | cat");
 }

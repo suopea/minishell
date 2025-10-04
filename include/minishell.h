@@ -31,7 +31,7 @@ typedef enum	e_type
 	PIPE,
 }	t_type;
 
-typedef enum	e_error
+typedef enum	e_error // todo remove ZERO
 {
 	ZERO,
 	MALLOC_FAIL,

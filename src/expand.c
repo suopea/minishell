@@ -35,7 +35,7 @@ int	expand_all() // todo error
 	t_token	*token;
 
 	token = get_data()->tokens;
-	while (token)
+	while (token && !get_data()->error)
 	{
 		if (token->type != PIPE && token->type != HEREDOC)
 			token->argv[0] = maybe_expand_token(token->argv[0]);
