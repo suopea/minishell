@@ -22,6 +22,11 @@ int	main(void)
 	{
 		get_data()->error = 0;
 		input = readline("> ");
+		if (!ft_strcmp(input, "exit"))
+		{
+			free(input);
+			exit(0);
+		}
 		if (parsing(input))
 		{
 			print_tokens(get_data()->tokens, 1);
