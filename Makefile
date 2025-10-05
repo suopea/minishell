@@ -23,7 +23,7 @@ obj/%.o: src/%.c $(MAIN) $(HEADERS)
 	mkdir -p obj
 	$(CC) $(FLAGS) $(INCLUDE) -c $< -o $@
 
-# tests
+# unit tests
 
 test: src/main/main.c $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
@@ -80,7 +80,7 @@ gargv: tests/argv_test.c $(SRC) $(LIBFT)
 
 clean:
 	rm -fr obj
-	rm -f syntax tokenize link linktoken class expand test debug 
+	rm -f syntax tokenize link linktoken class expand test debug
 	rm -f doc gdoc ragv gargv
 
 fclean: clean
