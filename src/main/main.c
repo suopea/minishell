@@ -12,6 +12,8 @@
 
 #include "minishell.h"
 
+static int	parsing(char *input);
+
 int	main(void)
 {
 	char *input;
@@ -20,16 +22,7 @@ int	main(void)
 	{
 		get_data()->error = 0;
 		input = readline("> ");
-		if (syntax_is_correct(input)
-			&& tokenize(input)
-			&& classify_pipes_and_redirects(get_data()->tokens)
-			&& expand_all()
-			&& split_tokens_with_unquoted_spaces()
-			&& classify_commands_and_args(get_data()->tokens)
-			&& remove_quotes_from_all_tokens(get_data()->tokens)
-			&& combine_command_with_args(get_data()->tokens)
-		)
-			// && heredoc()
+		if (parsing(input))
 		{
 			print_tokens(get_data()->tokens, 1);
 			// execute
@@ -40,4 +33,21 @@ int	main(void)
 		clear_all_tokens();
 		free(input);
 	}
+}
+
+static int	parsing(char *input)
+{
+	if (syntax_is_correct(input)
+		&& tokenize(input)
+		&& classify_pipes_and_redirects(get_data()->tokens)
+		&& expand_all()
+		&& split_tokens_with_unquoted_spaces()
+		&& classify_commands_and_args(get_data()->tokens)
+		&& remove_quotes_from_all_tokens(get_data()->tokens)
+		&& combine_command_with_args(get_data()->tokens)
+	)
+		return (SUCCESS);
+	else
+		return (FAIL);
+
 }
