@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 14:24:13 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/09/27 14:25:15 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/10/05 17:26:06 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,13 @@
 
 static int	parsing(char *input);
 
-int	main(void)
+int	main(int argc, char **argv, char **envp)
 {
 	char *input;
 
+	(void) argc;
+	get_data()->argv = argv;
+	get_data()->envp = envp;
 	while (1)
 	{
 		get_data()->error = 0;
@@ -29,8 +32,8 @@ int	main(void)
 		}
 		if (parsing(input))
 		{
-			print_tokens(get_data()->tokens, 1);
-			// execute
+			// print_tokens(get_data()->tokens, 1);
+			execute();
 		}
 		if (get_data()->error)
 			ft_printf("error");
