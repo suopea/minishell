@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../libft/libft.h"
 
 # include <errno.h>
 # include <fcntl.h>
@@ -40,13 +40,13 @@ void		cmd_no(char **cmdarr);
 void		error_exit(char *msg, t_pipex *px, int exit_code);
 
 // parse.c
-char		*fit_cmdpath(char **cmdarr, char **env);
-char		*findpath_env(char **usercmd, char **env);
-char		*checkcmd(char **usercmd, char **dirpath);
+char		*figure_out_path(char *command, char **env);
+char		*get_path_from_env(char *usercmd, char **env);
+char		*go_through_path_array(char *usercmd, char **dirpath);
 char		*try_path(char *dir, char *cmd);
-void		free_split(char **split);
+void		free_char_array(char **split);
 
-void	free_split(char **split)
+void	free_char_array(char **split)
 {
 	int	i;
 
@@ -64,84 +64,84 @@ void	free_split(char **split)
 char	*try_path(char *dir, char *cmd)
 {
 	char	*tmp;
-	char	*onepath;
+	char	*path;
 
 	tmp = ft_strjoin(dir, "/");
 	if (!tmp)
 		return (NULL);
-	onepath = ft_strjoin(tmp, cmd);
+	path = ft_strjoin(tmp, cmd);
 	free(tmp);
-	if (!onepath)
+	if (!path)
 		return (NULL);
-	if (access(onepath, F_OK) == 0)
-		return (onepath);
-	free(onepath);
+	if (access(path, F_OK) == 0)
+		return (path);
+	free(path);
 	return (NULL);
 }
 
-char	*checkcmd(char **usercmd, char **dirpath)
+char	*go_through_path_array(char *command, char **path_array)
 {
 	int		i;
 	char	*onepath;
 
 	i = 0;
 	onepath = NULL;
-	while (dirpath[i])
+	while (path_array[i])
 	{
-		onepath = try_path(dirpath[i], usercmd[0]);
+		onepath = try_path(path_array[i], command);
 		if (onepath)
 		{
-			free_split(dirpath);
+			free_char_array(path_array);
 			return (onepath);
 		}
 		i++;
 	}
-	free_split(dirpath);
+	free_char_array(path_array);
 	return (NULL);
 }
 
-char	*findpath_env(char **usercmd, char **env)
+char	*get_path_from_env(char *command, char **env)
 {
 	int		i;
-	char	*envpath;
-	char	**dirpath;
-	char	*onepath;
+	char	*path_from_env;
+	char	**path_array;
+	char	*path_final;
 
 	i = 0;
-	envpath = NULL;
+	path_from_env = NULL;
 	while (env[i])
 	{
 		if (ft_strncmp(env[i], "PATH=", 5) == 0)
 		{
-			envpath = env[i] + 5;
+			path_from_env = env[i] + 5;
 			break ;
 		}
 		i++;
 	}
-	if (!envpath)
+	if (!path_from_env)
 		return (NULL);
-	dirpath = ft_split(envpath, ':');
-	if (!dirpath)
+	path_array = ft_split(path_from_env, ':');
+	if (!path_array)
 		return (NULL);
-	onepath = checkcmd(usercmd, dirpath);
-	return (onepath);
+	path_final = go_through_path_array(command, path_array);
+	return (path_final);
 }
 
-char	*fit_cmdpath(char **cmdarr, char **env)
+char	*figure_out_path(char *command, char **env)
 {
-	char	*cmd_path;
+	char	*path;
 
-	cmd_path = NULL;
-	if (!cmdarr || !cmdarr[0])
+	path = NULL;
+	if (!command)
 		return (NULL);
-	if (ft_strchr(cmdarr[0], '/'))
+	if (ft_strchr(command, '/'))
 	{
-		if (access(cmdarr[0], F_OK) == 0)
-			cmd_path = ft_strdup(cmdarr[0]);
+		if (access(command, F_OK) == 0)
+			path = ft_strdup(command);
 	}
 	else
-		cmd_path = findpath_env(cmdarr, env);
-	return (cmd_path);
+		path = get_path_from_env(command, env);
+	return (path);
 }
 
 void	error_exit(char *msg, t_pipex *px, int exit_code)
@@ -175,32 +175,32 @@ void	cmd_no(char **cmdarr)
 	ft_putstr_fd("pipex: ", STDERR_FILENO);
 	ft_putstr_fd(cmdarr[0], STDERR_FILENO);
 	ft_putstr_fd(": command not found\n", STDERR_FILENO);
-	free_split(cmdarr);
+	free_char_array(cmdarr);
 	exit(127);
 }
 
 void	exec_cmd(char *cmd, char **env)
 {
-	char	**cmdarr;
-	char	*cmd_path;
+	char	**argv;
+	char	*path;
 
-	cmdarr = ft_split(cmd, ' ');
-	if (!cmdarr || !cmdarr[0])
-		cmd_no(cmdarr);
-	cmd_path = fit_cmdpath(cmdarr, env);
-	if (!cmd_path)
-		cmd_no(cmdarr);
-	execve(cmd_path, cmdarr, env);
+	argv = ft_split(cmd, ' ');
+	if (!argv || !argv[0])
+		cmd_no(argv);
+	path = figure_out_path(argv[0], env);
+	if (!path)
+		cmd_no(argv);
+	execve(path, argv, env);
 	if (errno == EACCES)
 	{
 		perror("execve");
-		free_split(cmdarr);
-		free(cmd_path);
+		free_char_array(argv);
+		free(path);
 		exit(126);
 	}
 	perror("execve");
-	free_split(cmdarr);
-	free(cmd_path);
+	free_char_array(argv);
+	free(path);
 	exit(1);
 }
 
