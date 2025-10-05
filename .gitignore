@@ -13,3 +13,4 @@ gdoc
 compile_commands.json
 .cache
 .vscode/settings.json
+obj/

@@ -38,5 +38,6 @@ int	main(void)
 			ft_printf("error");
 		// draw the rest of the fucking owl
 		clear_all_tokens();
+		free(input);
 	}
 }
