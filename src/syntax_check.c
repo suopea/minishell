@@ -80,9 +80,10 @@ int	redirect_to_pipe(char *str)
 {
 	int		i;
 	char	quote;
+	int		len;
 
 	i = 0;
-	int	len;
+	quote = 0;
 	len = ft_strlen(str);
 	while (str[i])
 	{
@@ -107,6 +108,7 @@ int	operators_row(char *str)
 	char	quote;
 
 	count = 0;
+	quote = 0;
 	while (*str)
 	{
 		toggle_quote(*str, &quote);
