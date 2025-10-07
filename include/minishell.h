@@ -60,7 +60,7 @@ int	expand_all(void);
 int	split_tokens_with_unquoted_spaces(void);
 int	classify_commands_and_args(t_token *token);
 int	remove_quotes_from_all_tokens(t_token *token);
-int	heredoc(void);
+int	heredoc(t_token *token);
 int	combine_command_with_args(t_token *token);
 
 /* linked list */
