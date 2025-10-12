@@ -22,8 +22,11 @@ int	main(void)
 	{
 		get_data()->error = 0;
 		input = readline("> ");
+		if(input)
+			add_history(input);
 		if (!ft_strcmp(input, "exit"))
 		{
+			rl_clear_history();
 			free(input);
 			exit(0);
 		}
@@ -38,6 +41,7 @@ int	main(void)
 		clear_all_tokens();
 		free(input);
 	}
+
 }
 
 static int	parsing(char *input)

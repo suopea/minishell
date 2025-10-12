@@ -15,6 +15,7 @@
 # include "../libft/libft.h"
 # include "error_messages.h"
 # include <readline/readline.h>
+#include <readline/history.h>
 # include <stdbool.h>
 # define SUCCESS 1
 # define FAIL 0
