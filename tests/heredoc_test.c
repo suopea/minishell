@@ -26,3 +26,8 @@ int	main(void)
 		test(input);
 	}
 }
+/* 
+cat <<eof 
+eof's type is HEREDOC
+
+*/
