@@ -29,6 +29,9 @@ test: src/main/main.c $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
 	./test
 
+d: $(MAIN) $(SRC) $(LIBFT)
+	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
+
 debug: $(MAIN) $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
 	gdb -tui debug
@@ -78,9 +81,18 @@ gargv: tests/argv_test.c $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
 	gdb -tui gargv
 
+cindex: tests/cmd_index_test.c $(SRC) $(LIBFT)
+	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
+	./cindex
+
+gcindex: tests/cmd_index_test.c $(SRC) $(LIBFT)
+	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
+	gdb -tui gcindex
+
+
 clean:
 	rm -fr obj
-	rm -f syntax tokenize link linktoken class expand test debug
+	rm -f syntax tokenize link linktoken class expand test debug cindex gcindex d 
 	rm -f doc gdoc ragv gargv
 
 fclean: clean

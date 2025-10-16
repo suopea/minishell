@@ -6,13 +6,14 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 14:24:13 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/10/05 17:26:06 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/10/16 12:55:29 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
 static int	parsing(char *input);
+t_data	*d(void);
 
 int	main(int argc, char **argv, char **envp)
 {
@@ -42,6 +43,7 @@ int	main(int argc, char **argv, char **envp)
 		free(input);
 	}
 }
+
 
 static int	parsing(char *input)
 {

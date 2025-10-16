@@ -1,4 +1,9 @@
 
+- `echo hello | >file | rev` file gets created but rev gets no input
+- `ls | ls | ls` only shows the output of the last ls (because the previous ones go to the pipe instead of the terminal and ls doesn't care about stdin)
+
+# someone
+
 - `<out <file >one >two`, so there doesn't need to be any commands, this will create the files one and two
 - `echo -nnnnn hi -nnnnn`, the later -nnn will be treated as text and not as a flag
 - we should be prepared to hande an empty environment
@@ -96,7 +101,7 @@ when tokenizing, the rules are different depending on if you are inside quotes o
 
 - `cat <file|grep NAME`
 - `cat "<file"` 
-- `echo hello >file1 <file2 >file3
+- `echo hello >file1 <file2 >file3`
 
 
 # johannes
@@ -115,7 +120,7 @@ when tokenizing, the rules are different depending on if you are inside quotes o
 ```bash
 export a=blaa two="blaa blaa"  # multiple assignments on one command
 <$two                          # (ambiguous redirect more words than one)
-ls | <two | ls
+ls | <$two | ls
 ls | $nothing | ls             # ambiguous redirect but still ls runs
 ls | < | ls                    # syntax error, ls does not run
 
