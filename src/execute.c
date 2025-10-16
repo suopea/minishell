@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "minishell.h"
-#include <unistd.h>
 
 static int	count_pipes(t_token *token);
 static void	execute_lonely_command(void);
@@ -19,10 +18,8 @@ static void	let_the_lonely_child_play(void);
 static void	wait_for_the_lonely_child(pid_t pid);
 static void	make_kids_and_let_them_play(int pipes_to_create);
 static void	pipe_up_the_kid(int max_index);
-static void	init_pipes(void);
-void	run_the_child_at_index(void);
-void	make_pipe_and_make_the_old_pipe_old(void);
-
+static void	run_the_child_at_index(void);
+static void	make_pipe_and_make_the_old_pipe_old(void);
 
 int	execute(void)
 {
@@ -33,19 +30,12 @@ int	execute(void)
 		execute_lonely_command();
 	else
 	{
-		init_pipes();
+		d()->old_butt = -1;
 		make_kids_and_let_them_play(pipes_to_create);
 	}
 	if (d()->error)
 		return (FAIL);
 	return (SUCCESS);
-}
-
-static void	init_pipes(void)
-{
-	d()->pipe[BUTT] = -1;
-	d()->pipe[MOUTH] = -1;
-	d()->old_butt = -1;
 }
 
 static void	make_kids_and_let_them_play(int pipes_to_create)
@@ -70,7 +60,6 @@ static void	make_kids_and_let_them_play(int pipes_to_create)
 		make_pipe_and_make_the_old_pipe_old();
 		d()->cmd_index++;
 	}
-
 	close(d()->old_butt);
 	close(d()->pipe[BUTT]);
 	close(d()->pipe[MOUTH]);
@@ -78,18 +67,43 @@ static void	make_kids_and_let_them_play(int pipes_to_create)
 	{}
 }
 
-void	run_the_child_at_index(void)
+static void	pipe_up_the_kid(int pipe_count)
+{
+	if (d()->cmd_index < pipe_count)
+	{
+		if (dup2(d()->pipe[MOUTH], STDOUT) == -1)
+		{
+			d()->error = DUP_FAIL;
+			return ;
+		}
+	}
+	if (d()->cmd_index > 0)
+	{
+		if (dup2(d()->old_butt, STDIN) == -1)
+		{
+			d()->error = DUP_FAIL;
+			return ;
+		}
+	}
+	if (d()->cmd_index > 0)
+		close(d()->old_butt);
+	close(d()->pipe[BUTT]);
+	close(d()->pipe[MOUTH]);
+}
+
+static void	run_the_child_at_index(void)
 {
 	t_token	*cmd;
 	char	*cmd_path;
 
 	cmd = cmd_at_index(d()->cmd_index);
-	fprintf(stderr, "%i, %s\n", d()->cmd_index, cmd->argv[0]);
+	if (!cmd)
+		exit (1);
 	cmd_path = figure_out_path(cmd->argv[0], d()->envp);
 	execve(cmd_path, cmd->argv, d()->envp);
 }
 
-void	make_pipe_and_make_the_old_pipe_old(void)
+static void	make_pipe_and_make_the_old_pipe_old(void)
 {
 	if (d()->old_butt != -1)
 		close(d()->old_butt);
@@ -102,43 +116,15 @@ void	make_pipe_and_make_the_old_pipe_old(void)
 	}
 }
 
-static void	pipe_up_the_kid(int pipe_count)
-{
-	fprintf(stderr, "child %i\n", d()->cmd_index);
-	if (d()->cmd_index == 0)
-	{
-		if (dup2(d()->pipe[MOUTH], STDOUT) == -1)
-		{
-			d()->error = DUP_FAIL;
-			return ;
-		}
-		close(d()->pipe[BUTT]);
-		close(d()->pipe[MOUTH]);
-	}
-	else if (d()->cmd_index == pipe_count)
-	{
-		if (dup2(d()->old_butt, STDIN) == -1)
-		{
-			d()->error = DUP_FAIL;
-			return ;
-		}
-		close(d()->old_butt);
-		close(d()->pipe[BUTT]);
-		close(d()->pipe[MOUTH]);
-	}
-	else
-	{
-		if (dup2(d()->old_butt, STDIN) == -1
-		 || dup2(d()->pipe[MOUTH], STDOUT) == -1)
-		{
-			d()->error = DUP_FAIL;
-			return ;
-		}
-		close(d()->old_butt);
-		close(d()->pipe[BUTT]);
-		close(d()->pipe[MOUTH]);
-	}
-}
+/*
+
+ls | one | two
+0    1     2
+
+ls | >file | two
+0    1(null)   2
+
+*/
 
 t_token	*cmd_at_index(int cmd_to_find)
 {
@@ -161,33 +147,6 @@ t_token	*cmd_at_index(int cmd_to_find)
 	return (NULL);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-static void	let_the_lonely_child_play(void)
-{
-	char	*command_path;
-
-	command_path = figure_out_path(d()->tokens->argv[0], d()->envp);
-	execve(command_path, d()->tokens->argv, d()->envp);
-}
-
-static void	wait_for_the_lonely_child(pid_t pid)
-{
-	int	status;
-
-	while (waitpid(pid, &status, 0) == -1)
-	{}
-}
-
 static void	execute_lonely_command(void)
 {
 	pid_t	pid;
@@ -205,6 +164,22 @@ static void	execute_lonely_command(void)
 	{
 		wait_for_the_lonely_child(pid);
 	}
+}
+
+static void	let_the_lonely_child_play(void)
+{
+	char	*command_path;
+
+	command_path = figure_out_path(d()->tokens->argv[0], d()->envp);
+	execve(command_path, d()->tokens->argv, d()->envp);
+}
+
+static void	wait_for_the_lonely_child(pid_t pid)
+{
+	int	status;
+
+	while (waitpid(pid, &status, 0) == -1)
+	{}
 }
 
 static int	count_pipes(t_token *token)
