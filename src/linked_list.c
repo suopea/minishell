@@ -6,18 +6,12 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 14:33:19 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/10/03 11:32:29 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/10/16 12:55:26 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-t_data	*get_data(void)
-{
-	static t_data	data;
-
-	return (&data);
-}
 
 /*	
 allocate a new token (new node)
