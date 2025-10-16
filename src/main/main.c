@@ -26,8 +26,11 @@ int	main(int argc, char **argv, char **envp)
 	{
 		get_data()->error = 0;
 		input = readline("> ");
+		if(input)
+			add_history(input);
 		if (!ft_strcmp(input, "exit"))
 		{
+			rl_clear_history();
 			free(input);
 			exit(0);
 		}
@@ -42,6 +45,7 @@ int	main(int argc, char **argv, char **envp)
 		clear_all_tokens();
 		free(input);
 	}
+
 }
 
 
