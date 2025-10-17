@@ -8,53 +8,53 @@ void	print_tokens(t_token *list, int level)
 	int string = 0;
 	if (!list)
 	{
-		printf("no tokens\n\n");
+		ft_printf("no tokens\n\n");
 		return ;
 	}
 
 	while (list && level == -1)
 	{
-		printf("%s ", list->argv[0]);
+		ft_printf("%s ", list->argv[0]);
 		list = list->next;
 	}
 
 	/*  just the first words   */
 	while (list && level == 0)
 	{
-		printf("%s", list->argv[0]);
-		printf("\033[0;37m|\033[0;0m");
+		ft_printf("%s", list->argv[0]);
+		ft_printf("\033[0;37m|\033[0;0m");
 		list = list->next;
 	}
 
 	while (list && level == 1)
 	{
 		string = 0;
-		printf("    %s:\t", types[list->type]);
+		ft_printf("    %s:\t", types[list->type]);
 		while (list->argv[string])
 		{
-			printf("'%s' ", list->argv[string]);
+			ft_printf("'%s' ", list->argv[string]);
 			string++;
 		}
 		list = list->next;
-		printf("\n");
+		ft_printf("\n");
 	}
 
 	while (list && level == 2)
 	{
 		string = 0;
-		printf("Token number %i:\ntype: %i\nargc: %i\n", i, list->type, list->argc);
+		ft_printf("Token number %i:\ntype: %i\nargc: %i\n", i, list->type, list->argc);
 		if (list->argc > 0)
 		{
-			printf("argv: ");
+			ft_printf("argv: ");
 			while (list->argv[string])
 			{
-				printf("'%s' ", list->argv[string]);
+				ft_printf("'%s' ", list->argv[string]);
 				string++;
 			}
 		}
 		list = list->next;
 		i++;
-		printf("\n\n");
+		ft_printf("\n\n");
 	}
-	printf("\n");
+	ft_printf("\n");
 }

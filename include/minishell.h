@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 10:22:54 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/10/17 10:30:31 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/10/17 11:14:58 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,7 +114,12 @@ char		*go_through_path_array(char *command, char **path_array);
 char		*try_path(char *dir, char *cmd);
 
 /* helpers */
+
 int		maybe_toggle_quote(char c, char *quote);
+
+/* files */
+
+void	safer_close(int	*fd);
 
 /* strings */
 char	*alloc_append(char *old, char *new, size_t len);
@@ -122,10 +127,7 @@ int		is_blank(char c);
 int		is_operator(char c);
 void	remove_quotes(char *str);
 
-/* testing */  // EVAL remove
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+/* testing */
 
 void	print_tokens(t_token *list, int level);
 
