@@ -121,6 +121,9 @@ so it seems that bash goes one by one from left to right and
 
 
 
+
+
+
 # functions
 
 ## pipes

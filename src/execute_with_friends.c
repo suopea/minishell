@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 10:29:34 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/10/17 10:30:12 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/10/17 11:29:11 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,9 +38,9 @@ void	make_kids_and_let_them_play(int pipes_to_create)
 		make_pipe_and_make_the_old_pipe_old();
 		d()->cmd_index++;
 	}
-	close(d()->old_butt);
-	close(d()->pipe[BUTT]);
-	close(d()->pipe[MOUTH]);
+	safer_close(&d()->old_butt);
+	safer_close(&d()->pipe[BUTT]);
+	safer_close(&d()->pipe[MOUTH]);
 	while (waitpid(d()->last_process, &status, 0) == -1)
 	{}
 }
@@ -64,9 +64,9 @@ static void	pipe_up_the_kid(int pipe_count)
 		}
 	}
 	if (d()->cmd_index > 0)
-		close(d()->old_butt);
-	close(d()->pipe[BUTT]);
-	close(d()->pipe[MOUTH]);
+		safer_close(&d()->old_butt);
+	safer_close(&d()->pipe[BUTT]);
+	safer_close(&d()->pipe[MOUTH]);
 }
 
 static void	run_the_child_at_index(void)
@@ -84,9 +84,9 @@ static void	run_the_child_at_index(void)
 static void	make_pipe_and_make_the_old_pipe_old(void)
 {
 	if (d()->old_butt != -1)
-		close(d()->old_butt);
+		safer_close(&d()->old_butt);
 	d()->old_butt = d()->pipe[BUTT];
-	close(d()->pipe[MOUTH]);
+	safer_close(&d()->pipe[MOUTH]);
 	if (pipe(d()->pipe) == -1)
 	{
 		d()->error = PIPE_FAIL;
