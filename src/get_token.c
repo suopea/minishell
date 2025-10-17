@@ -1,0 +1,66 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_token.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/17 10:19:25 by ssuopea           #+#    #+#             */
+/*   Updated: 2025/10/17 10:32:54 by ssuopea          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "minishell.h"
+
+t_data	*get_data(void)
+{
+	static t_data	data;
+
+	return (&data);
+}
+
+t_data	*d(void)
+{
+	return (get_data());
+}
+
+/*
+
+ls | one | two
+0    1     2
+
+ls | >file | two
+0    1(null)   2
+
+*/
+
+t_token	*cmd_at_index(int cmd_to_find)
+{
+	int		i;
+	t_token	*token;
+
+	i = 0;
+	token = d()->tokens;
+	while (token && i <= cmd_to_find)
+	{
+		if (token->type == COMMAND)
+		{
+			if (i == cmd_to_find)
+				return (token);
+		}
+		if (token->type == PIPE)
+			i++;
+		token = token->next;
+	}
+	return (NULL);
+}
+
+/* get and return the last token of the linked list in t_data */
+
+t_token	*get_last_token(void)
+{
+	t_token *token = get_data()->tokens;
+	while(token && token->next)
+		token = token->next;
+	return token;
+}

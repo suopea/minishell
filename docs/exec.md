@@ -13,8 +13,14 @@ the input is
 - from this point on I think we don't need to reorder, or add or remove elements from the linked list, so turning it double linked at this point could be easy and maybe helpful
 - or what if we turn it into an array
 
+## what to build in what order
 
+- can run a single with its arguments without infiles or outfiles
+- pipe, multiple commands
+- infiles
+- outfiles
 
+# pipes
 
 - keep track of max two pipes at a time
 - each process needs to know the out of the previous pipe and the in of the next one
@@ -73,18 +79,6 @@ last one
 - also you need to catch the exit code of the last (rightmost) process
 
 
-## what to build in what order
-
-- can run a single with its arguments without infiles or outfiles
-- pipe, multiple commands
-- infiles
-- outfiles
-
- 
-# redirections and pipes
-
-- with multiple infiles, only the last one is connected, but all of them are checked for existence. same with oufiles
-- infile will replace standard in, outfile will replace standard out
 
 feels kinda hard to understand what happens when you create a pipe and then fork, it seems like it just magically works
 - file descriptors get duplicated, but not the actual files, so in a similar way, when forking, there are twice the phone numbers to pipes, but the same amount of pipes themselves
@@ -104,6 +98,28 @@ If all file descriptors referring to the read end of a pipe have been closed, th
 An application that uses pipe(2) and fork(2) should use suitable close(2) calls to close unnecessary duplicate file descriptors; this ensures that end-of-file and SIGPIPE/EPIPE are delivered when appropriate.
 
 SIGPIPE: broken pipe, write to pipe with no readers
+
+ 
+# redirections 
+
+- with multiple infiles, only the last one is connected, but all of them are checked for existence. same with oufiles
+- infile will replace standard in, outfile will replace standard out
+
+
+- `>one >two <not_there` creates one and two
+- `>one <not_there >two` creates only one
+- `ls >one <not` creates empty one and doesn't show ls output
+- `ls >one <not | ls` creates empty one and then displays ls output
+- `ls >one <not | ls >two` creates empty one and puts ls output to two
+- `cat <not_there <file` only shows error
+- `cat <file <not_there` only shows error
+
+so it seems that bash goes one by one from left to right and 
+- immediately creates the file for outfiles
+- on a missing infile, closes files and exits
+- it seems that redirects get applied in the child process
+
+
 
 # functions
 

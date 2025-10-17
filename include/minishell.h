@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 10:22:54 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/10/05 17:13:49 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/10/17 10:30:31 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,7 +90,9 @@ int	combine_command_with_args(t_token *token);
 
 /* execution main flow */
 
-int	execute(void);
+int		execute(void);
+void	execute_lonely_command(void);
+void	make_kids_and_let_them_play(int pipes_to_create);
 
 /* linked list */
 void	append_token_and_add_text(char *str, size_t *i, size_t len);

@@ -6,12 +6,11 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 14:33:19 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/10/16 12:55:26 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/10/17 10:35:07 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
 
 /*	
 allocate a new token (new node)
@@ -37,16 +36,6 @@ t_token *create_token(int argc)  // todo error
 	}
 	new_token->next = NULL;
 	return (new_token);
-}
-
-/* get and return the last token of the linked list in t_data */
-
-t_token	*get_last_token(void)
-{
-	t_token *token = get_data()->tokens;
-	while(token && token->next)
-		token = token->next;
-	return token;
 }
 
 /* create a token and put it in the end of the linked list */
@@ -127,12 +116,6 @@ t_token	*insert_token(t_token *next_to_me, int argc) // todo error
 	new_token->next = next_to_me->next;
 	next_to_me->next = new_token;
 	return (new_token);
-}
-
-void	free_and_null(void *ptr)
-{
-	free(ptr);
-	ptr = NULL;
 }
 
 /* you give the function an array of strings (like argv) and you should 
