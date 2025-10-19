@@ -64,3 +64,21 @@ t_token	*get_last_token(void)
 		token = token->next;
 	return token;
 }
+
+t_token	*first_token_of_segment_at(int index_to_find)
+{
+	int		pipe_count;
+	t_token	*token;
+
+	token = get_data()->tokens;
+	if (index_to_find == 0)
+		return (token);
+	pipe_count = 0;
+	while (token && pipe_count < index_to_find)
+	{
+		token = token->next;
+		if (token->type == PIPE)
+			pipe_count++;
+	}
+	return (token->next);
+}

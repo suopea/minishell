@@ -12,4 +12,5 @@
 
 #include "minishell.h"
 
-
+int	apply_redirections_to_cmd_at_index(void)
+{}

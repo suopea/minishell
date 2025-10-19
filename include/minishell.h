@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 10:22:54 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/10/17 11:14:58 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/10/17 11:40:05 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,9 +73,6 @@ typedef struct	s_data
 	int		pipe[2];
 }	t_data;
 
-t_data	*d(void);
-t_data	*get_data(void);
-
 /* parsing main flow */
 
 int	syntax_is_correct(char *str);
@@ -93,10 +90,10 @@ int	combine_command_with_args(t_token *token);
 int		execute(void);
 void	execute_lonely_command(void);
 void	make_kids_and_let_them_play(int pipes_to_create);
+int		apply_redirections_to_cmd_at_index(void);
 
 /* linked list */
 void	append_token_and_add_text(char *str, size_t *i, size_t len);
-t_token	*get_last_token(void);
 t_token *create_token(int argc);
 t_token	*insert_token(t_token *token, int argc);
 t_token	*append_token(int argc);
@@ -104,14 +101,21 @@ void	delete_token(t_token *token);
 void	clear_all_tokens(void);
 void	clear_array_of_strings(char **array);
 void	free_and_null(void *ptr);
+
+/* getters */
+
+t_data	*d(void);
+t_data	*get_data(void);
+t_token	*first_token_of_segment_at(int index);
 t_token	*cmd_at_index(int cmd_to_find);
+t_token	*get_last_token(void);
 
 /* path */
 
-char		*figure_out_path(char *command, char **envp);
-char		*get_path_from_env(char *command, char **envp);
-char		*go_through_path_array(char *command, char **path_array);
-char		*try_path(char *dir, char *cmd);
+char	*figure_out_path(char *command, char **envp);
+char	*get_path_from_env(char *command, char **envp);
+char	*go_through_path_array(char *command, char **path_array);
+char	*try_path(char *dir, char *cmd);
 
 /* helpers */
 
@@ -126,6 +130,11 @@ char	*alloc_append(char *old, char *new, size_t len);
 int		is_blank(char c);
 int		is_operator(char c);
 void	remove_quotes(char *str);
+
+/* exit */
+
+void	close_pipes(void);
+void	close_and_exit(void);
 
 /* testing */
 

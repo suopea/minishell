@@ -23,4 +23,5 @@
 # define SYNTAX_END_REDIRECT "bash has the patience to wait for your redirect, minishell doesn't"
 # define SYNTAX_UNCLOSED "don't leave me hanging"
 
+# define EXEC_NO_COMMAND "command not found"
 #endif

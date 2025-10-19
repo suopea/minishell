@@ -13,7 +13,6 @@
 #include "minishell.h"
 
 static int	parsing(char *input);
-t_data	*d(void);
 
 int	main(int argc, char **argv, char **envp)
 {
@@ -36,18 +35,15 @@ int	main(int argc, char **argv, char **envp)
 		}
 		if (parsing(input))
 		{
-			// print_tokens(get_data()->tokens, 1);
 			execute();
 		}
 		if (get_data()->error)
-			ft_printf("error");
+			perror("error");
 		// draw the rest of the fucking owl
 		clear_all_tokens();
 		free(input);
 	}
-
 }
-
 
 static int	parsing(char *input)
 {
