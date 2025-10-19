@@ -1,25 +1,30 @@
-/* ************************************************************************** */
-/*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   data.c                                             :+:      :+:    :+:   */
+/*   exit.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/16 12:54:43 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/10/16 12:55:05 by ssuopea          ###   ########.fr       */
+/*   Created: 2025/10/17 11:38:53 by ssuopea           #+#    #+#             */
+/*   Updated: 2025/10/17 11:40:46 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-t_data	*get_data(void)
+void	close_pipes(void)
 {
-	static t_data	data;
-
-	return (&data);
+	if (d()->cmd_index > 0)
+		safer_close(&d()->old_butt);
+	safer_close(&d()->pipe[BUTT]);
+	safer_close(&d()->pipe[MOUTH]);
 }
 
-t_data	*d(void)
+int	no_problem(void)
 {
-	return (get_data());
+	return (!d()->error);
+}
+
+void	close_and_exit(void)
+{
+	close_pipes();
+	exit (1);
 }
