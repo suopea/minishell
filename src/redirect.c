@@ -66,7 +66,7 @@ static int	open_file(char *filename, int type)
 	if (type == OUTFILE)
 		fd = open(filename, O_WRONLY | O_CREAT | O_TRUNC, 0664);
 	if (type == APPEND)
-		fd = open(filename, O_WRONLY | O_CREAT | O_TRUNC, 0664); // todo 
+		fd = open(filename, O_WRONLY | O_CREAT | O_APPEND, 0664);
 	if (fd == -1)
 		d()->error = OPEN_FAIL;
 	return (fd);
