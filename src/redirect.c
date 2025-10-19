@@ -61,7 +61,7 @@ static int	open_file(char *filename, int type)
 {
 	int	fd;
 
-	if (type == INFILE)
+	if (type == INFILE || type == HEREDOC)
 		fd = open(filename, O_RDONLY);
 	if (type == OUTFILE)
 		fd = open(filename, O_WRONLY | O_CREAT | O_TRUNC, 0664);
