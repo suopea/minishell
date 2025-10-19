@@ -1,5 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   exit.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
@@ -20,9 +18,13 @@ void	close_pipes(void)
 	safer_close(&d()->pipe[MOUTH]);
 }
 
+int	no_problem(void)
+{
+	return (!d()->error);
+}
+
 void	close_and_exit(void)
 {
 	close_pipes();
 	exit (1);
-
 }

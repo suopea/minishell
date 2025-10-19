@@ -15,7 +15,8 @@
 # include "../libft/libft.h"
 # include "error_messages.h"
 # include <readline/readline.h>
-#include <readline/history.h>
+# include <readline/history.h>
+# include <fcntl.h>
 # include <stdbool.h>
 # include <sys/wait.h>
 
@@ -45,6 +46,7 @@ typedef enum	e_error
 	MISSING_FILE,
 	PIPE_FAIL,
 	DUP_FAIL,
+	OPEN_FAIL,
 }	t_error;
 
 typedef struct	s_token
@@ -109,6 +111,7 @@ t_data	*get_data(void);
 t_token	*first_token_of_segment_at(int index);
 t_token	*cmd_at_index(int cmd_to_find);
 t_token	*get_last_token(void);
+int		no_problem(void);
 
 /* path */
 

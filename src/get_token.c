@@ -59,7 +59,7 @@ t_token	*cmd_at_index(int cmd_to_find)
 
 t_token	*get_last_token(void)
 {
-	t_token *token = get_data()->tokens;
+	t_token *token = d()->tokens;
 	while(token && token->next)
 		token = token->next;
 	return token;
@@ -70,7 +70,7 @@ t_token	*first_token_of_segment_at(int index_to_find)
 	int		pipe_count;
 	t_token	*token;
 
-	token = get_data()->tokens;
+	token = d()->tokens;
 	if (index_to_find == 0)
 		return (token);
 	pipe_count = 0;

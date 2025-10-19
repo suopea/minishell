@@ -188,7 +188,7 @@ int	syntax_is_correct(char *str)
 		|| start_end_with_pipe(str)
 		|| two_pipes(str)
 		|| operators_row(str)
-		|| redirect_to_pipe(str)
+		// || redirect_to_pipe(str)
 		|| end_redirect(str)
 		|| unclosed_quote(str))
 		return (FAIL);

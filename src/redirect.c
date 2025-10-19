@@ -12,5 +12,70 @@
 
 #include "minishell.h"
 
+static int	redirect(t_token *token);
+static int	is_a_redirect(t_token *token);
+static int	open_file(char *filename, int type);
+
 int	apply_redirections_to_cmd_at_index(void)
-{}
+{
+	t_token	*token;
+
+	token = first_token_of_segment_at(d()->cmd_index);
+	while (token && token->type != PIPE && no_problem())
+	{
+		if (is_a_redirect(token))
+			redirect(token);
+		token = token->next;
+	}
+	if (no_problem())
+		return (SUCCESS);
+	return (FAIL);
+}
+
+// open file
+// if open is successful, dup
+// if dup is successful, continue
+
+static int	redirect(t_token *token)
+{
+	int	fd;
+	int	dup_result;
+
+	fd = open_file(token->argv[0], token->type);
+	if (fd == -1)
+		return (FAIL);
+	if (token->type == INFILE || token->type == HEREDOC)
+		dup_result = dup2(fd, STDIN);
+	if (token->type == OUTFILE || token->type == APPEND)
+		dup_result = dup2(fd, STDOUT);
+	safer_close(&fd);
+	if (dup_result == -1)
+	{
+		d()->error = DUP_FAIL;
+		return (FAIL);
+	}
+	return (SUCCESS);
+}
+
+static int	open_file(char *filename, int type)
+{
+	int	fd;
+
+	if (type == INFILE)
+		fd = open(filename, O_RDONLY);
+	if (type == OUTFILE)
+		fd = open(filename, O_WRONLY | O_CREAT | O_TRUNC, 0664);
+	if (type == APPEND)
+		fd = open(filename, O_WRONLY | O_CREAT | O_TRUNC, 0664); // todo 
+	if (fd == -1)
+		d()->error = OPEN_FAIL;
+	return (fd);
+}
+
+static int	is_a_redirect(t_token *token)
+{
+	return (token->type == INFILE
+			|| token->type == OUTFILE
+			|| token->type == APPEND
+			|| token->type == HEREDOC);
+}
