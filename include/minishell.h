@@ -92,7 +92,7 @@ int	combine_command_with_args(t_token *token);
 int		execute(void);
 void	execute_lonely_command(void);
 void	make_kids_and_let_them_play(int pipes_to_create);
-int		apply_redirections_to_cmd_at_index(void);
+int		apply_redirections_to_cmd_at(int index);
 
 /* linked list */
 void	append_token_and_add_text(char *str, size_t *i, size_t len);

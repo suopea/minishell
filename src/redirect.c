@@ -16,11 +16,11 @@ static int	redirect(t_token *token);
 static int	is_a_redirect(t_token *token);
 static int	open_file(char *filename, int type);
 
-int	apply_redirections_to_cmd_at_index(void)
+int	apply_redirections_to_cmd_at(int index)
 {
 	t_token	*token;
 
-	token = first_token_of_segment_at(d()->cmd_index);
+	token = first_token_of_segment_at(index);
 	while (token && token->type != PIPE && no_problem())
 	{
 		if (is_a_redirect(token))

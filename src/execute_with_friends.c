@@ -48,7 +48,7 @@ static void	child_does_child_things(int pipe_count)
 		close_pipes();
 		exit (d()->error);
 	}
-	if (apply_redirections_to_cmd_at_index() == FAIL)
+	if (apply_redirections_to_cmd_at(d()->cmd_index) == FAIL)
 	{
 		close_pipes();
 		exit (d()->error);
