@@ -53,8 +53,11 @@ int	find_two_double_q(const char *s, int c)
 	return (0);
 }
 
-int	write_in_file(char *delimiter, char *input, int fd, char *file_name)
+int	write_in_file(char *delimiter, int fd)
 {
+	char	*input;
+
+	input = NULL;
 	ft_printf("Found heredoc, delimiter: %s\n", delimiter);
 	if (find_two_double_q(delimiter, '\"'))
 		remove_quotes(delimiter);
@@ -72,7 +75,6 @@ int	write_in_file(char *delimiter, char *input, int fd, char *file_name)
 
 int	heredoc(t_token *token)
 {
-	char	*input;
 	int		fd;
 	char	*file_name;
 
@@ -86,7 +88,7 @@ int	heredoc(t_token *token)
 			fd = open(file_name, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 			if (fd == -1)
 				return (FAIL);
-			while (write_in_file(token->argv[0], input, fd, file_name))
+			while (write_in_file(token->argv[0], fd))
 				;
 			close(fd);
 			free(token->argv[0]);

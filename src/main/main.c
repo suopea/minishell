@@ -55,6 +55,7 @@ static int	parsing(char *input)
 		&& classify_commands_and_args(get_data()->tokens)
 		&& remove_quotes_from_all_tokens(get_data()->tokens)
 		&& combine_command_with_args(get_data()->tokens)
+		&& heredoc(get_data()->tokens)
 	)
 		return (SUCCESS);
 	else
