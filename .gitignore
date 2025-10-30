@@ -1,15 +1,8 @@
 docs/.obsidian
 minishell
-tokenize
-syntax
-link
-linktoken
-expand
 debug
-test
-rq
-doc
-gdoc
+syntax
+unit_test
 compile_commands.json
 .cache
 .vscode/settings.json

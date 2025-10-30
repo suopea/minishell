@@ -27,10 +27,10 @@ obj/%.o: src/%.c $(MAIN) $(HEADERS)
 #  -------------------------------------------------- TESTING
 
 d: $(MAIN) $(SRC) $(LIBFT)
-	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
+	$(CC) $^ $(INCLUDE) -lreadline -g -o debug
 
 debug: $(MAIN) $(SRC) $(LIBFT)
-	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
+	$(CC) $^ $(INCLUDE) -lreadline -g -o debug
 	gdb -tui debug
 
 syntax: tests/syntax_test.c $(SRC) $(LIBFT)
