@@ -26,6 +26,8 @@
 # define BUTT 0
 # define STDIN 0
 # define STDOUT 1
+# define YES 1
+# define NO 0
 
 typedef enum	e_type
 {
@@ -133,6 +135,10 @@ char	*alloc_append(char *old, char *new, size_t len);
 int		is_blank(char c);
 int		is_operator(char c);
 void	remove_quotes(char *str);
+
+/* expansion */
+
+char	*heredoc_expand(char *word);
 
 /* exit */
 

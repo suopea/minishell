@@ -31,42 +31,25 @@ char	*gene_heredoc_file_name(void)
 	return (file_name);
 }
 
-int	find_two_double_q(const char *s, int c)
-{
-	int	i;
-	int	num;
-
-	if (!s)
-		return (0);
-	i = 0;
-	num = 0;
-	c = (unsigned char)c;
-	while (s[i])
-	{
-		if (s[i] == c)
-		{
-			num++;
-			if (num == 2)
-				return (1);
-		}
-		i++;
-	}
-	return (0);
-}
-
 int	write_in_file(char *delimiter, int fd)
 {
 	char	*input;
+	int		quoted;	
 
 	input = NULL;
-	if (find_two_double_q(delimiter, '\"'))
-		remove_quotes(delimiter);
+	if (ft_strchr(delimiter, '\'') || ft_strchr(delimiter, '\"'))
+		quoted = YES;
+	else
+		quoted = NO;
+	remove_quotes(delimiter);
 	input = readline("heredoc> ");
 	if (input == NULL || ft_strcmp(input, delimiter) == 0)
 	{
 		free(input);
 		return (FAIL);
 	}
+	if (!quoted)
+		input = heredoc_expand(input);
 	write(fd, input, ft_strlen(input));
 	write(fd, "\n", 1);
 	free(input);
@@ -86,7 +69,6 @@ int	heredoc(t_token *token)
 			if (file_name == NULL)
 				return (FAIL);
 			fd = open(file_name, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-			perror("open");
 			if (fd == -1)
 				return (FAIL);
 			while (write_in_file(token->argv[0], fd))
