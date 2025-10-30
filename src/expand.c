@@ -14,7 +14,7 @@
 
 static size_t	name_length(char *str);
 static char		*extract_variable_and_append(char *in, char *out, size_t *pos);
-static char		*maybe_expand_token(char *word);
+static char			*maybe_expand_token(char *word);
 
 /*
 
@@ -52,6 +52,32 @@ static void	set_to_zero(size_t *a, size_t *b, char *c, char **d)
 	*b = 0;
 	*c = 0;
 	*d = 0;
+}
+
+char	*heredoc_expand(char *word)
+{
+	size_t	pos;
+	size_t	ahead;
+	char	quoted;
+	char	*out;
+
+	set_to_zero(&pos, &ahead, &quoted, &out);
+	(void) quoted;
+	while (word[pos + ahead] && !get_data()->error)
+	{
+		if (word[pos + ahead] == '$')
+		{
+			out = alloc_append(out, word + pos, ahead);
+			pos += ahead;
+			ahead = 0;
+			out = extract_variable_and_append(word, out, &pos);
+		}
+		else
+			ahead++;
+	}
+	if (!get_data()->error)
+		out = alloc_append(out, word + pos, ahead);
+	return (out);
 }
 
 static char	*maybe_expand_token(char *word) // todo error

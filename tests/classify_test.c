@@ -39,6 +39,7 @@ int	main(void)
 		char *input;
 		input = readline("> ");
 		tokenize(input);
+		classify_pipes_and_redirects(get_data()->tokens);
 		print_tokens(get_data()->tokens, 1);
 		clear_all_tokens();
 	}
