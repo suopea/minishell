@@ -21,6 +21,15 @@ int	mini_echo(int argc, char **argv, char **envp)
 	return (SUCCESS);
 }
 
+int	mini_cd(int argc, char **argv, char **envp)
+{
+	(void)argc;
+	(void)argv;
+	(void)envp;
+	printf("I am cd\n");
+	return (SUCCESS);
+}
+
 int	mini_env(int argc, char **argv, char **envp)
 {
 	(void)argc;

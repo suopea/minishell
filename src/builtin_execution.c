@@ -34,6 +34,8 @@ static int	choose_and_run_builtin(t_token *token)
 	cmd = token->argv[0];
 	if (!ft_strcmp(cmd, "echo"))
 		return (mini_echo(token->argc, token->argv, d()->envp));
+	else if (!ft_strcmp(cmd, "cd"))
+		return (mini_cd(token->argc, token->argv, d()->envp));
 	else if (!ft_strcmp(cmd, "pwd"))
 		return (mini_pwd(token->argc, token->argv, d()->envp));
 	else if (!ft_strcmp(cmd, "env"))
@@ -50,6 +52,7 @@ static int	choose_and_run_builtin(t_token *token)
 int	is_builtin(char *command)
 {
 	return (!ft_strcmp(command, "echo")
+			|| !ft_strcmp(command, "cd")
 			|| !ft_strcmp(command, "pwd")
 			|| !ft_strcmp(command, "env")
 			|| !ft_strcmp(command, "export")
