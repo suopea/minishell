@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 10:22:54 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/10/17 11:40:05 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/10/31 11:07:22 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,6 +88,15 @@ int	classify_commands_and_args(t_token *token);
 int	remove_quotes_from_all_tokens(t_token *token);
 int	heredoc(t_token *token);
 int	combine_command_with_args(t_token *token);
+
+/* builtins */
+
+int	mini_echo(int argc, char **argv, char **envp);
+int	mini_env(int argc, char **argv, char **envp);
+int	mini_export(int argc, char **argv, char **envp);
+int	mini_pwd(int argc, char **argv, char **envp);
+int	mini_unset(int argc, char **argv, char **envp);
+int	mini_exit(int argc, char **argv, char **envp);
 
 /* execution main flow */
 
