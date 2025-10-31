@@ -8,6 +8,7 @@ MAIN	:= src/main/main.c
 HEADERS := $(wildcard include/*.h)
 OBJ		:= ${SRC:src/%.c=obj/%.o}
 LIBFT	:= libft/libft.a
+TEST	:= argv
 
 all: $(NAME)
 	./minishell
@@ -23,65 +24,32 @@ obj/%.o: src/%.c $(MAIN) $(HEADERS)
 	mkdir -p obj
 	$(CC) $(FLAGS) $(INCLUDE) -c $< -o $@
 
-# tests
+#  -------------------------------------------------- TESTING
 
-test: src/main/main.c $(SRC) $(LIBFT)
-	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
-	./test
+d: $(MAIN) $(SRC) $(LIBFT)
+	$(CC) $^ $(INCLUDE) -lreadline -g -o debug
 
 debug: $(MAIN) $(SRC) $(LIBFT)
-	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
+	$(CC) $^ $(INCLUDE) -lreadline -g -o debug
 	gdb -tui debug
 
-syntax: src/syntax_check.c tests/syntax_test.c $(LIBFT)
+syntax: tests/syntax_test.c $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -g -o $@
 	./syntax
 
-token: src/tokenize.c tests/tokenizer_test.c $(LIBFT)
-	$(CC) $^ $(INCLUDE) -g -o $@
-	./tokenize
+test: tests/$(TEST)_test.c $(SRC) $(LIBFT)
+	$(CC) $^ $(INCLUDE) -g -lreadline -o unit_test
+	./unit_test
 
-link: src/linked_list.c tests/linked_list_test.c $(LIBFT)
-	$(CC) $^ $(INCLUDE) -g -o $@
-	./link
+gtest: tests/$(TEST)_test.c $(SRC) $(LIBFT)
+	$(CC) $^ $(INCLUDE) -g -lreadline -o unit_test
+	gdb -tui unit_test
 
-linktoken: $(SRC) tests/linktoken_test.c $(LIBFT)
-	$(CC) $^ $(INCLUDE) -g -lreadline -o $@
-	./linktoken
-
-class: tests/classify_test.c $(SRC) $(LIBFT)
-	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
-	./class
-
-expand: tests/expand_test.c $(SRC) $(LIBFT)
-	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
-	./expand
-
-rq: tests/remove_quote_test.c $(SRC) $(LIBFT)
-	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
-	gdb -tui rq
-	# ./rq
-
-gdoc: tests/heredoc_test.c $(SRC) $(LIBFT)
-	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
-	gdb -tui gdoc
-
-doc: tests/heredoc_test.c $(SRC) $(LIBFT)
-	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
-	./doc
-
-argv: tests/argv_test.c $(SRC) $(LIBFT)
-	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
-	./argv
-
-gargv: tests/argv_test.c $(SRC) $(LIBFT)
-	$(CC) $^ $(INCLUDE) -lreadline -g -o $@
-	gdb -tui gargv
+#  -------------------------------------------------- CLEAN
 
 clean:
 	rm -fr obj
-	rm -f syntax tokenize link linktoken class expand test debug 
-	rm -f doc gdoc ragv gargv
+	rm -f unit_test
 
 fclean: clean
 	rm -f $(NAME)

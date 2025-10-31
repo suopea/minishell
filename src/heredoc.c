@@ -12,6 +12,7 @@
 
 #include "minishell.h"
 #include <fcntl.h>
+#include <stdio.h>
 
 char	*gene_heredoc_file_name(void)
 {
@@ -23,47 +24,32 @@ char	*gene_heredoc_file_name(void)
 	num = ft_itoa(count);
 	if (num == NULL)
 		return (FAIL);
-	file_name = ft_strjoin("/tmp/heredoc_file", num);
+	file_name = ft_strjoin("/tmp/heredoc_filee", num);
 	free(num);
 	if (file_name == NULL)
 		return (FAIL);
 	return (file_name);
 }
 
-int	find_two_double_q(const char *s, int c)
+int	write_in_file(char *delimiter, int fd)
 {
-	int	i;
-	int	num;
+	char	*input;
+	int		quoted;	
 
-	if (!s)
-		return (0);
-	i = 0;
-	num = 0;
-	c = (unsigned char)c;
-	while (s[i])
-	{
-		if (s[i] == c)
-		{
-			num++;
-			if (num == 2)
-				return (1);
-		}
-		i++;
-	}
-	return (0);
-}
-
-int	write_in_file(char *delimiter, char *input, int fd, char *file_name)
-{
-	ft_printf("Found heredoc, delimiter: %s\n", delimiter);
-	if (find_two_double_q(delimiter, '\"'))
-		remove_quotes(delimiter);
-	input = readline("> ");
+	input = NULL;
+	if (ft_strchr(delimiter, '\'') || ft_strchr(delimiter, '\"'))
+		quoted = YES;
+	else
+		quoted = NO;
+	remove_quotes(delimiter);
+	input = readline("heredoc> ");
 	if (input == NULL || ft_strcmp(input, delimiter) == 0)
 	{
 		free(input);
 		return (FAIL);
 	}
+	if (!quoted)
+		input = heredoc_expand(input);
 	write(fd, input, ft_strlen(input));
 	write(fd, "\n", 1);
 	free(input);
@@ -72,7 +58,6 @@ int	write_in_file(char *delimiter, char *input, int fd, char *file_name)
 
 int	heredoc(t_token *token)
 {
-	char	*input;
 	int		fd;
 	char	*file_name;
 
@@ -86,7 +71,7 @@ int	heredoc(t_token *token)
 			fd = open(file_name, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 			if (fd == -1)
 				return (FAIL);
-			while (write_in_file(token->argv[0], input, fd, file_name))
+			while (write_in_file(token->argv[0], fd))
 				;
 			close(fd);
 			free(token->argv[0]);
