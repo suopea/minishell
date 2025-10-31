@@ -6,11 +6,14 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/31 11:09:36 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/10/31 11:26:15 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/10/31 11:52:43 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+static int	choose_and_run_builtin(t_token *token);
+static int	reset_std_streams(int fd_in, int fd_out);
 
 int	is_builtin(char *command)
 {
@@ -22,24 +25,45 @@ int	is_builtin(char *command)
 			|| !ft_strcmp(command, "exit"));
 }
 
-int	execute_lonely_builtin(t_token *token)
+static int	choose_and_run_builtin(t_token *token)
 {
-	int		return_value;
 	char	*cmd;
 
 	cmd = token->argv[0];
-	return_value = FAIL;
 	if (!ft_strcmp(cmd, "echo"))
-		return_value = mini_echo(token->argc, token->argv, d()->envp);
+		return (mini_echo(token->argc, token->argv, d()->envp));
 	else if (!ft_strcmp(cmd, "pwd"))
-		return_value = mini_pwd(token->argc, token->argv, d()->envp);
+		return (mini_pwd(token->argc, token->argv, d()->envp));
 	else if (!ft_strcmp(cmd, "env"))
-		return_value = mini_env(token->argc, token->argv, d()->envp);
+		return (mini_env(token->argc, token->argv, d()->envp));
 	else if (!ft_strcmp(cmd, "export"))
-		return_value = mini_export(token->argc, token->argv, d()->envp);
+		return (mini_export(token->argc, token->argv, d()->envp));
 	else if (!ft_strcmp(cmd, "unset"))
-		return_value = mini_unset(token->argc, token->argv, d()->envp);
+		return (mini_unset(token->argc, token->argv, d()->envp));
 	else if (!ft_strcmp(cmd, "exit"))
-		return_value = mini_exit(token->argc, token->argv, d()->envp);
-	return (return_value);
+		return (mini_exit(token->argc, token->argv, d()->envp));
+	return (FAIL);
+}
+
+int	execute_builtin(t_token *token)
+{
+	int	stored_streams[2];
+
+	stored_streams[STDIN] = dup(STDIN);
+	stored_streams[STDOUT] = dup(STDOUT);
+	apply_redirections_to_cmd_at(0);
+	choose_and_run_builtin(token);
+	reset_std_streams(stored_streams[STDIN], stored_streams[STDOUT]);
+	return (SUCCESS);
+}
+
+static int	reset_std_streams(int fd_in, int fd_out)
+{
+	if (dup2(fd_in, STDIN) == -1)
+		return (FAIL);
+	if (dup2(fd_out, STDOUT) == -1)
+		return (FAIL);
+	close(fd_in);
+	close(fd_out);
+	return (SUCCESS);
 }
