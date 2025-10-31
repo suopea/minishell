@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/05 15:57:16 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/10/17 10:31:17 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/10/31 11:26:37 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,10 @@ int	execute(void)
 
 	pipes_to_create = count_pipes(d()->tokens);
 	if (pipes_to_create == 0)
-		execute_lonely_command();
+		if (is_builtin(cmd_at_index(0)->argv[0]))
+			execute_lonely_builtin(cmd_at_index(0));
+		else
+			execute_lonely_command();
 	else
 	{
 		d()->old_butt = -1;
