@@ -18,6 +18,7 @@ int	execute(void)
 {
 	int	pipes_to_create;
 
+	d()->cmd_index = 0;
 	pipes_to_create = count_pipes(d()->tokens);
 	if (pipes_to_create == 0)
 		if (is_builtin(cmd_at_index(0)->argv[0]))

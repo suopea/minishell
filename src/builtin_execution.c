@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/31 11:09:36 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/10/31 11:52:43 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/10/31 12:13:45 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,14 +15,16 @@
 static int	choose_and_run_builtin(t_token *token);
 static int	reset_std_streams(int fd_in, int fd_out);
 
-int	is_builtin(char *command)
+int	execute_builtin(t_token *token)
 {
-	return (!ft_strcmp(command, "echo")
-			|| !ft_strcmp(command, "pwd")
-			|| !ft_strcmp(command, "env")
-			|| !ft_strcmp(command, "export")
-			|| !ft_strcmp(command, "unset")
-			|| !ft_strcmp(command, "exit"));
+	int	stored_streams[2];
+
+	stored_streams[STDIN] = dup(STDIN);
+	stored_streams[STDOUT] = dup(STDOUT);
+	apply_redirections_to_cmd_at(d()->cmd_index);
+	choose_and_run_builtin(token);
+	reset_std_streams(stored_streams[STDIN], stored_streams[STDOUT]);
+	return (SUCCESS);
 }
 
 static int	choose_and_run_builtin(t_token *token)
@@ -45,16 +47,14 @@ static int	choose_and_run_builtin(t_token *token)
 	return (FAIL);
 }
 
-int	execute_builtin(t_token *token)
+int	is_builtin(char *command)
 {
-	int	stored_streams[2];
-
-	stored_streams[STDIN] = dup(STDIN);
-	stored_streams[STDOUT] = dup(STDOUT);
-	apply_redirections_to_cmd_at(0);
-	choose_and_run_builtin(token);
-	reset_std_streams(stored_streams[STDIN], stored_streams[STDOUT]);
-	return (SUCCESS);
+	return (!ft_strcmp(command, "echo")
+			|| !ft_strcmp(command, "pwd")
+			|| !ft_strcmp(command, "env")
+			|| !ft_strcmp(command, "export")
+			|| !ft_strcmp(command, "unset")
+			|| !ft_strcmp(command, "exit"));
 }
 
 static int	reset_std_streams(int fd_in, int fd_out)

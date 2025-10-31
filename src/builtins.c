@@ -17,7 +17,7 @@ int	mini_echo(int argc, char **argv, char **envp)
 	(void)argc;
 	(void)argv;
 	(void)envp;
-	printf("I am echo\n");
+	printf("I am echo number %i\n", d()->cmd_index);
 	return (SUCCESS);
 }
 
