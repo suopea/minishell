@@ -20,12 +20,17 @@ char	*gene_heredoc_file_name(void)
 	char		*num;
 	char		*file_name;
 
-	count++;
-	num = ft_itoa(count);
-	if (num == NULL)
-		return (FAIL);
-	file_name = ft_strjoin("/tmp/heredoc_filee", num);
-	free(num);
+	while (1)
+	{
+		count++;
+		num = ft_itoa(count);
+		if (num == NULL)
+			return (FAIL);
+		file_name = ft_strjoin("/tmp/heredoc_filee", num);
+		free(num);
+		if (access(file_name, F_OK) != 0)
+			break ;
+	}
 	if (file_name == NULL)
 		return (FAIL);
 	return (file_name);
@@ -34,7 +39,7 @@ char	*gene_heredoc_file_name(void)
 int	write_in_file(char *delimiter, int fd)
 {
 	char	*input;
-	int		quoted;	
+	int		quoted;
 
 	input = NULL;
 	if (ft_strchr(delimiter, '\'') || ft_strchr(delimiter, '\"'))
@@ -58,8 +63,8 @@ int	write_in_file(char *delimiter, int fd)
 
 int	heredoc(t_token *token)
 {
-	int		fd;
-	char	*file_name;
+	int fd;
+	char *file_name;
 
 	while (token)
 	{
@@ -68,6 +73,7 @@ int	heredoc(t_token *token)
 			file_name = gene_heredoc_file_name();
 			if (file_name == NULL)
 				return (FAIL);
+
 			fd = open(file_name, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 			if (fd == -1)
 				return (FAIL);
