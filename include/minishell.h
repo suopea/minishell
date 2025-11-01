@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 10:22:54 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/01 11:25:44 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/01 13:59:28 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,12 +64,12 @@ typedef struct	s_env_token
 	struct s_env_token	*next;
 	char				*key;
 	char				*value;
-}	t_env_token;
+}	t_env_node;
 
 typedef struct	s_data
 {
 	t_token		*tokens;	
-	t_env_token	*env;
+	t_env_node	*env;
 	t_error		error;
 	char		**argv;
 	char		**envp;
@@ -139,6 +139,7 @@ char	*try_path(char *dir, char *cmd);
 /* environment */
 
 int		create_env_linked_list(char **envp);
+int		rebuild_env_array_from_linked_list(t_env_node *env_node, char **env_array);
 
 /* helpers */
 

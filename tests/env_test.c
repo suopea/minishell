@@ -1,19 +1,32 @@
 
 #include "minishell.h"
 
-void print_env(char **envp);
+static void print_env(char **envp);
+static void	print_envp(char **envp);
 
 int	main(int argc, char **argv, char **envp)
 {
 	(void)argc;
 	(void)argv;
 	create_env_linked_list(envp);
-	print_env(envp);
+	if (false)
+		print_env(envp);
+	rebuild_env_array_from_linked_list(d()->env, d()->envp);
+	print_envp(d()->envp);
 }
 
-void print_env(char **envp)
+static void	print_envp(char **envp)
 {
-	t_env_token	*token = d()->env;
+	while (*envp)
+	{
+		printf("%s\n", *envp);
+		envp++;
+	}
+}
+
+static void print_env(char **envp)
+{
+	t_env_node	*token = d()->env;
 
 	while (*envp && token)
 	{
