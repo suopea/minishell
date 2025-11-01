@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 10:22:54 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/01 13:59:28 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/01 15:18:19 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -138,8 +138,10 @@ char	*try_path(char *dir, char *cmd);
 
 /* environment */
 
-int		create_env_linked_list(char **envp);
-int		rebuild_env_array_from_linked_list(t_env_node *env_node, char **env_array);
+int			create_env_linked_list(char **envp);
+int			rebuild_env_array_from_linked_list(t_env_node *env_node, char **env_array);
+int			key_length(char *pair);
+t_env_node *find_variable(char *find_me);
 
 /* helpers */
 

@@ -6,13 +6,12 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/01 10:46:34 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/01 14:51:43 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/01 15:17:45 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-static int	key_length(char *pair);
 static int	duplicate_key_value_pair(t_env_node *token, char *pair);
 static size_t env_variable_count(void);
 
@@ -100,7 +99,7 @@ static int	duplicate_key_value_pair(t_env_node *token, char *pair)
 	return (SUCCESS);
 }
 
-static int	key_length(char *pair)
+int	key_length(char *pair)
 {
 	int	len;
 

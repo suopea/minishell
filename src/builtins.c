@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/31 10:55:13 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/01 15:03:55 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/01 15:17:28 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,9 +45,15 @@ int	mini_env(int argc, char **argv, char **envp)
 int	mini_export(int argc, char **argv, char **envp)
 {
 	(void)argc;
-	(void)argv;
 	(void)envp;
+
+	t_env_node	*found = find_variable(argv[1]);
 	printf("I am export\n");
+	if (found)
+		printf("found %s, value %s\n", found->key, found->value);
+	else
+		printf("not found\n");
+
 	return (SUCCESS);
 }
 
