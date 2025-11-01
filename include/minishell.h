@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 10:22:54 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/10/31 11:46:40 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/01 11:25:44 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,22 +59,24 @@ typedef struct	s_token
 	char			**argv;
 }	t_token;
 
-/*
-
-cmd_index tells the process which of the commands it's supposed to run
-
-*/
+typedef struct	s_env_token
+{
+	struct s_env_token	*next;
+	char				*key;
+	char				*value;
+}	t_env_token;
 
 typedef struct	s_data
 {
-	t_token	*tokens;	
-	t_error	error;
-	char	**argv;
-	char	**envp;
-	int		cmd_index;
-	int		last_process;
-	int		old_butt;
-	int		pipe[2];
+	t_token		*tokens;	
+	t_env_token	*env;
+	t_error		error;
+	char		**argv;
+	char		**envp;
+	int			cmd_index;
+	int			last_process;
+	int			old_butt;
+	int			pipe[2];
 }	t_data;
 
 /* parsing main flow */
@@ -133,6 +135,10 @@ char	*figure_out_path(char *command, char **envp);
 char	*get_path_from_env(char *command, char **envp);
 char	*go_through_path_array(char *command, char **path_array);
 char	*try_path(char *dir, char *cmd);
+
+/* environment */
+
+int		create_env_linked_list(char **envp);
 
 /* helpers */
 

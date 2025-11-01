@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 15:54:38 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/09/27 14:35:27 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/01 11:07:32 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,31 +103,6 @@ static char	*maybe_expand_token(char *word) // todo error
 	}
 	if (!get_data()->error)
 		out = alloc_append(out, word + pos, ahead);
-	return (out);
-}
-
-char	*alloc_append(char *old, char *new, size_t len) // todo error
-{
-	char	*out;
-	size_t	old_len;
-
-	if (!len)
-		return (old);
-	if (!old)
-		old_len = 0;
-	else
-		old_len = ft_strlen(old);
-	out = ft_calloc(old_len + len + 1, 1);
-	if (!out)
-	{
-		get_data()->error = MALLOC_FAIL;
-		return (old);
-	}
-	if (old)
-		ft_strlcpy(out, old, old_len + 1);
-	ft_strlcat(out, new, old_len + len + 1);
-	if (old)
-		free(old);
 	return (out);
 }
 
