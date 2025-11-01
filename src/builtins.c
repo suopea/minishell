@@ -76,9 +76,9 @@ then NO
 int	mini_cd(int argc, char **argv, char **envp)
 {
 	(void)argc;
-	(void)argv;
 	(void)envp;
-	printf("I am cd\n");
+	chdir(argv[1]);
+	// printf("I am cd\n");
 	return (SUCCESS);
 }
 
@@ -103,9 +103,9 @@ int	mini_export(int argc, char **argv, char **envp)
 int	mini_pwd(int argc, char **argv, char **envp)
 {
 	(void)argc;
-	(void)argv;
 	(void)envp;
-	printf("I am pwd\n");
+	// printf("I am pwd\n");
+	ft_printf("%s\n",getcwd(argv[1], 100));
 	return (SUCCESS);
 }
 
