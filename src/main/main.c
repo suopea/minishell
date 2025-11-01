@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 14:24:13 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/10/16 12:55:29 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/01 14:54:01 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ int	main(int argc, char **argv, char **envp)
 	(void) argc;
 	get_data()->argv = argv;
 	get_data()->envp = envp;
+	create_env_linked_list(envp);
 	while (1)
 	{
 		get_data()->error = 0;

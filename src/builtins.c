@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/31 10:55:13 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/10/31 11:28:57 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/01 15:03:55 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,8 +34,11 @@ int	mini_env(int argc, char **argv, char **envp)
 {
 	(void)argc;
 	(void)argv;
-	(void)envp;
-	printf("I am env\n");
+	while (*envp)
+	{
+		printf("%s\n", *envp);
+		envp++;
+	}
 	return (SUCCESS);
 }
 
