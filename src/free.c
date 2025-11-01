@@ -6,19 +6,23 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/01 13:39:10 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/01 13:39:17 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/01 16:04:33 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-/* you give the function an array of strings (like argv) and you should 
+/* you give the function an array of strings (like argv) and you should
  * free the strings
  * AND then free the array */
 
 void	clear_array_of_strings(char **array)
 {
-	int i = 0;
+	int i;
+
+	if (!array)
+		return ;
+	i = 0;
 	while(array[i])
 	{
 		free(array[i]);

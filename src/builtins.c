@@ -6,11 +6,12 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/31 10:55:13 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/01 15:17:28 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/01 16:10:34 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+#include <fcntl.h>
 
 int	mini_echo(int argc, char **argv, char **envp)
 {
@@ -36,7 +37,7 @@ int	mini_env(int argc, char **argv, char **envp)
 	(void)argv;
 	while (*envp)
 	{
-		printf("%s\n", *envp);
+		ft_printf("%s\n", *envp);
 		envp++;
 	}
 	return (SUCCESS);
@@ -44,16 +45,27 @@ int	mini_env(int argc, char **argv, char **envp)
 
 int	mini_export(int argc, char **argv, char **envp)
 {
-	(void)argc;
 	(void)envp;
+	t_env_node *node;
 
-	t_env_node	*found = find_variable(argv[1]);
-	printf("I am export\n");
-	if (found)
-		printf("found %s, value %s\n", found->key, found->value);
-	else
-		printf("not found\n");
-
+	if (argc == 1)
+	{
+		ft_printf("not yet\n");
+		return (SUCCESS);
+	}
+	argv++;
+	while (*argv)
+	{
+		node = find_variable(*argv);
+		if (node && value_of(*argv))
+			free_and_null(node->value);
+		else
+			node = create_variable(*argv);
+		if (value_of(*argv))
+			node->value = strdup(value_of(*argv));
+		argv++;
+	}
+	rebuild_env_array_from_linked_list(d()->env, d()->envp);
 	return (SUCCESS);
 }
 

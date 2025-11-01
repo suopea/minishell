@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/01 10:46:34 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/01 15:17:45 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/01 16:10:31 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,19 @@ int	create_env_linked_list(char **envp)
 	return (SUCCESS);
 }
 
+t_env_node	*create_variable(char *pair)
+{
+	t_env_node	*node;
+
+	node = d()->env;
+	while (node->next)
+		node = node->next;
+	node->next = ft_calloc(1, sizeof(t_env_node));
+	node = node->next;
+	node->key = alloc_append(NULL, pair, key_length(pair));
+	return (node);
+}
+
 int	rebuild_env_array_from_linked_list(t_env_node *node, char **array)
 {
 	size_t	env_count;
@@ -43,12 +56,12 @@ int	rebuild_env_array_from_linked_list(t_env_node *node, char **array)
 	env_count = env_variable_count();
 	if (array)
 		clear_array_of_strings(array);
-	array = ft_calloc(env_count, sizeof(char *));
+	array = ft_calloc(env_count + 1, sizeof(char *));
 	start = array;
 	while (node)
 	{
 		var_length = ft_strlen(node->key) + 1 + ft_strlen(node->value);
-		*array = ft_calloc(var_length, 1);
+		*array = ft_calloc(var_length + 1, 1);
 		ft_strlcpy(*array, node->key, ft_strlen(node->key) + 1);
 		ft_strlcat(*array, "=", ft_strlen(node->key) + 2);
 		ft_strlcat(*array, node->value, var_length + 1);
@@ -58,6 +71,35 @@ int	rebuild_env_array_from_linked_list(t_env_node *node, char **array)
 	*array = NULL;
 	d()->envp = start;
 	return (SUCCESS);	
+}
+
+void	delete_env_node(t_env_node *delete_me)
+{
+	t_env_node *nodes = d()->env;
+	t_env_node *temp;
+	t_env_node *prev;
+	t_data *data = d();
+
+	if (nodes && nodes == delete_me)
+	{
+		temp = nodes;
+		data->env = nodes->next;
+		nodes = NULL;
+	}
+	while(nodes)
+	{
+		if(nodes == delete_me)
+		{
+			temp = nodes;
+			prev->next = nodes->next;
+			break ;
+		}
+		prev = nodes;
+		nodes = nodes->next;
+	}
+	free(temp->key);
+	free(temp->value);
+	free_and_null(temp);
 }
 
 static size_t	env_variable_count(void)
@@ -88,10 +130,10 @@ static int	duplicate_key_value_pair(t_env_node *token, char *pair)
 	key_len = key_length(pair);
 	token->key = NULL;
 	token->value = NULL;
-	token->key = alloc_append(token->key, pair, key_len);
+	token->key = alloc_append(NULL, pair, key_len);
 	if (pair[key_len + 1])
-		token->value = ft_strdup(pair + key_len + 1);
-	if (!token->key || (pair[key_len + 1] && !token->value))
+		token->value = ft_strdup(value_of(pair));
+	if (!token->key || (value_of(pair) && !token->value))
 	{
 		d()->error = MALLOC_FAIL;
 		return (FAIL);
@@ -107,4 +149,11 @@ int	key_length(char *pair)
 	while (pair[len] && pair[len] != '=')
 		len++;
 	return (len);
+}
+
+char *value_of(char *pair)
+{
+	if (pair[key_length(pair)])
+		return (pair + key_length(pair) + 1);
+	return (NULL);
 }
