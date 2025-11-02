@@ -127,7 +127,6 @@ t_data	*get_data(void);
 t_token	*first_token_of_segment_at(int index);
 t_token	*cmd_at_index(int cmd_to_find);
 t_token	*get_last_token(void);
-int		no_problem(void);
 
 /* path */
 
@@ -148,9 +147,10 @@ char		*mini_getenv(char *key);
 void		try_to_find_and_delete_env_node(char *key);
 void		delete_env_node(t_env_node *delete_me);
 
-/* helpers */
+/* errors */
 
-int		maybe_toggle_quote(char c, char *quote);
+int		no_problem(void);
+int		problem(void);
 
 /* files */
 
@@ -160,6 +160,7 @@ void	safer_close(int	*fd);
 char	*alloc_append(char *old, char *new, size_t len);
 int		is_blank(char c);
 int		is_operator(char c);
+int		maybe_toggle_quote(char c, char *quote);
 void	remove_quotes(char *str);
 bool	in_alpha_order(char *a, char *b);
 

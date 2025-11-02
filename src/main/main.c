@@ -40,7 +40,7 @@ int	main(int argc, char **argv, char **envp)
 		{
 			execute();
 		}
-		if (get_data()->error)
+		if (problem())
 			perror("error");
 		// draw the rest of the fucking owl
 		clear_all_tokens();

@@ -32,14 +32,14 @@ int	split_tokens_with_unquoted_spaces(void) // todo error
 	t_token	*next;
 
 	token = get_data()->tokens;
-	while (token && !get_data()->error)
+	while (token && no_problem())
 	{
 		next = token->next;
 		if (has_unquoted_spaces(token->argv[0]))
 			split_token(token, token->argv[0]);
 		token = next;
 	}
-	if (get_data()->error)
+	if (problem())
 		return (FAIL);
 	return (SUCCESS);
 }
@@ -68,7 +68,7 @@ static void	split_token(t_token *split_me, char *str)
 		new_list = append_word(str, new_list);
 		if (!new_list)
 		{
-			get_data()->error = MALLOC_FAIL;
+			d()->error = MALLOC_FAIL;
 			return ;
 		}
 		while (!is_blank(*str) && *str)

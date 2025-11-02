@@ -22,7 +22,7 @@ int	tokenize(char *str)
 	i = 0;
 	if (!str || !*str)
 		return (SUCCESS);
-	while (i < ft_strlen(str) && !get_data()->error)	
+	while (i < ft_strlen(str) && no_problem())
 		turn_next_word_into_token(str, &i);
 	return (SUCCESS);
 }

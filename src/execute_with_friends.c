@@ -28,7 +28,7 @@ void	make_kids_and_let_them_play(int pipe_count)
 		d()->error = PIPE_FAIL;
 		return ;
 	}
-	while (d()->cmd_index <= pipe_count && !d()->error)
+	while (d()->cmd_index <= pipe_count && no_problem())
 	{
 		pid = fork();
 		if (pid == 0)

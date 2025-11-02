@@ -20,12 +20,12 @@ int	combine_command_with_args(t_token *token)
 	t_token	*command;
 	t_token *delete_me;
 
-	while (token && !get_data()->error)
+	while (token && no_problem())
 	{
 		if (token->type == COMMAND)
 		{
 			command = token;
-			while (token && token->type != PIPE && !get_data()->error)
+			while (token && token->type != PIPE && no_problem())
 			{
 				if (token->type == ARGUMENT)
 				{
@@ -41,7 +41,7 @@ int	combine_command_with_args(t_token *token)
 		if (token)
 			token = token->next;
 	}
-	if (get_data()->error)
+	if (problem())
 		return (FAIL);
 	return (SUCCESS);
 }

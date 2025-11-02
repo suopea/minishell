@@ -36,14 +36,14 @@ int	expand_all() // todo error
 	t_token	*token;
 
 	token = get_data()->tokens;
-	while (token && !get_data()->error)
+	while (token && no_problem())
 	{
 		if (token->type != PIPE && token->type != HEREDOC)
 			token->argv[0] = maybe_expand_token(token->argv[0]);
 		token = token->next;
 	}
 	delete_empty_tokens();
-	if (get_data()->error)
+	if (problem())
 		return (FAIL);
 	return (SUCCESS);
 }
@@ -82,7 +82,7 @@ char	*heredoc_expand(char *word)
 
 	set_to_zero(&pos, &ahead, &quoted, &out);
 	(void) quoted;
-	while (word[pos + ahead] && !get_data()->error)
+	while (word[pos + ahead] && no_problem())
 	{
 		if (word[pos + ahead] == '$')
 		{
@@ -94,7 +94,7 @@ char	*heredoc_expand(char *word)
 		else
 			ahead++;
 	}
-	if (!get_data()->error)
+	if (no_problem())
 		out = alloc_append(out, word + pos, ahead);
 	return (out);
 }
@@ -107,7 +107,7 @@ static char	*maybe_expand_token(char *word) // todo error
 	char	*out;
 
 	set_to_zero(&pos, &ahead, &quoted, &out);
-	while (word[pos + ahead] && !get_data()->error)
+	while (word[pos + ahead] && no_problem())
 	{
 		maybe_toggle_quote(word[pos + ahead], &quoted);
 		if (quoted != '\'' && word[pos + ahead] == '$')
@@ -120,7 +120,7 @@ static char	*maybe_expand_token(char *word) // todo error
 		else
 			ahead++;
 	}
-	if (!get_data()->error)
+	if (no_problem())
 		out = alloc_append(out, word + pos, ahead);
 	return (out);
 }
@@ -129,17 +129,17 @@ static char	*extract_variable_and_append(char *key, char *whole_str, size_t *pos
 {
 	char	*name;
 
-	if (get_data()->error)
+	if (problem())
 		return (whole_str);
 	key += *position + 1;
 	name = NULL;
 	name = alloc_append(name, key, name_length(key));
-	if (get_data()->error)
+	if (problem())
 		return (whole_str);
 	if (mini_getenv(name))
 		whole_str = alloc_append(whole_str, mini_getenv(name), ft_strlen(mini_getenv(name)));
 	free(name);
-	if (get_data()->error)
+	if (problem())
 		return (whole_str);
 	*position += 1 + name_length(key);
 	return (whole_str);

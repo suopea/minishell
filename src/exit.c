@@ -23,6 +23,11 @@ int	no_problem(void)
 	return (!d()->error);
 }
 
+int	problem(void)
+{
+	return (d()->error);
+}
+
 void	close_and_exit(void)
 {
 	close_pipes();
