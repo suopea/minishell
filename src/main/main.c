@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 14:24:13 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/10/16 12:55:29 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/01 16:08:06 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,11 +19,14 @@ int	main(int argc, char **argv, char **envp)
 	char *input;
 
 	(void) argc;
-	get_data()->argv = argv;
-	get_data()->envp = envp;
+	// (void) envp;
+	d()->argv = argv;
+	d()->envp = NULL;
+	create_env_linked_list(envp);
+	rebuild_env_array_from_linked_list(d()->env, d()->envp);	
 	while (1)
 	{
-		get_data()->error = 0;
+		d()->error = 0;
 		input = readline("> ");
 		if(input)
 			add_history(input);
