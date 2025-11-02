@@ -14,7 +14,7 @@
 
 static size_t	name_length(char *str);
 static char		*extract_variable_and_append(char *in, char *out, size_t *pos);
-static char			*maybe_expand_token(char *word);
+static char		*maybe_expand_token(char *word);
 
 /*
 
@@ -106,22 +106,24 @@ static char	*maybe_expand_token(char *word) // todo error
 	return (out);
 }
 
-static char	*extract_variable_and_append(char *in, char *out, size_t *position) // todo error
+static char	*extract_variable_and_append(char *key, char *whole_str, size_t *position) // todo error
 {
 	char	*name;
 
 	if (get_data()->error)
-		return (out);
-	in += *position + 1;
+		return (whole_str);
+	key += *position + 1;
 	name = NULL;
-	name = alloc_append(name, in, name_length(in));
+	name = alloc_append(name, key, name_length(key));
 	if (get_data()->error)
-		return (out);
-	out = alloc_append(out, getenv(name), ft_strlen(getenv(name)));
+		return (whole_str);
+	if (!mini_getenv(name))
+		return (whole_str);
+	whole_str = alloc_append(whole_str, mini_getenv(name), ft_strlen(mini_getenv(name)));
 	if (get_data()->error)
-		return (out);
-	*position += 1 + name_length(in);
-	return (out);
+		return (whole_str);
+	*position += 1 + name_length(key);
+	return (whole_str);
 }
 
 static size_t	name_length(char *str)

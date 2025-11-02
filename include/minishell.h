@@ -144,6 +144,7 @@ int			key_length(char *pair);
 t_env_node	*create_variable(char *pair);
 t_env_node	*find_variable(char *find_me);
 char		*value_of(char *pair);
+char		*mini_getenv(char *key);
 
 /* helpers */
 

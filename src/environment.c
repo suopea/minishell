@@ -157,3 +157,17 @@ char *value_of(char *pair)
 		return (pair + key_length(pair) + 1);
 	return (NULL);
 }
+
+char	*mini_getenv(char *key)
+{
+	t_env_node	*node;
+
+	node = d()->env;
+	while (node)
+	{
+		if (!strcmp(key, node->key))
+			return (node->value);
+		node = node->next;
+	}
+	return (FAIL);
+}
