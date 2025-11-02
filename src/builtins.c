@@ -11,7 +11,8 @@
 /* ************************************************************************** */
 
 #include "minishell.h"
-#include <fcntl.h>
+
+static void	print_a_la_export(void);
 
 int	mini_echo(int argc, char **argv, char **envp)
 {
@@ -67,6 +68,11 @@ int	mini_export(int argc, char **argv, char **envp)
 	}
 	rebuild_env_array_from_linked_list(d()->env, d()->envp);
 	return (SUCCESS);
+}
+
+static void	print_a_la_export(void)
+{
+
 }
 
 int	mini_pwd(int argc, char **argv, char **envp)

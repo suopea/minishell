@@ -37,3 +37,14 @@ char	*alloc_append(char *old, char *new, size_t len) // todo error
 	return (out);
 }
 
+bool	is_in_alpha_order(char *a, char *b)
+{
+	while (*a && *b)
+	{
+		if (*a > *b)
+			return (false);
+		a++;
+		b++;
+	}
+	return (true);
+}
