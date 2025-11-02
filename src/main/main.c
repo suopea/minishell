@@ -36,7 +36,7 @@ int	main(int argc, char **argv, char **envp)
 			free(input);
 			exit(0);
 		}
-		if (parsing(input))
+		if (parsing(input) && d()->tokens)
 		{
 			execute();
 		}
