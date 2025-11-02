@@ -12,25 +12,9 @@
 
 #include "minishell.h"
 
-static void	print_a_la_export(void);
+static int			is_all_n(char *str);
+static void			print_a_la_export(void);
 static t_env_node	*node_z(void);
-
-int	is_all_n(char *str)
-{
-	int	i;
-
-	i = 1;
-	if (str[0] != '-')
-		return (0);
-	while (str[i])
-	{
-		if (str[i] != 'n')
-			return (0);
-		i++;
-	}
-	return (1);
-}
-
 
 int	mini_echo(int argc, char **argv, char **envp)
 {
@@ -61,21 +45,21 @@ int	mini_echo(int argc, char **argv, char **envp)
 	return (SUCCESS);
 }
 
-/*
+static int	is_all_n(char *str)
+{
+	int	i;
 
-while (it's a nnnn thing(*argv))
-	go to next word
-
-
-int is a nnnn	thing(char *word)
-
-if the first char is -
-and all the other ones are n
-then YES
-but if there's something else than n
-then NO
-
-*/
+	i = 1;
+	if (str[0] != '-')
+		return (0);
+	while (str[i])
+	{
+		if (str[i] != 'n')
+			return (0);
+		i++;
+	}
+	return (1);
+}
 
 int	mini_cd(int argc, char **argv, char **envp)
 {

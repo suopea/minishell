@@ -51,7 +51,7 @@ static int	choose_and_run_builtin(t_token *token)
 
 int	is_builtin(char *command)
 {
-	return (!ft_strcmp(command, "becho") // todo
+	return (!ft_strcmp(command, "echo")
 			|| !ft_strcmp(command, "cd")
 			|| !ft_strcmp(command, "pwd")
 			|| !ft_strcmp(command, "env")
