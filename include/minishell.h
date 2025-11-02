@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 10:22:54 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/10/31 11:46:40 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/01 15:48:19 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,22 +59,24 @@ typedef struct	s_token
 	char			**argv;
 }	t_token;
 
-/*
-
-cmd_index tells the process which of the commands it's supposed to run
-
-*/
+typedef struct	s_env_token
+{
+	struct s_env_token	*next;
+	char				*key;
+	char				*value;
+}	t_env_node;
 
 typedef struct	s_data
 {
-	t_token	*tokens;	
-	t_error	error;
-	char	**argv;
-	char	**envp;
-	int		cmd_index;
-	int		last_process;
-	int		old_butt;
-	int		pipe[2];
+	t_token		*tokens;	
+	t_env_node	*env;
+	t_error		error;
+	char		**argv;
+	char		**envp;
+	int			cmd_index;
+	int			last_process;
+	int			old_butt;
+	int			pipe[2];
 }	t_data;
 
 /* parsing main flow */
@@ -134,6 +136,18 @@ char	*get_path_from_env(char *command, char **envp);
 char	*go_through_path_array(char *command, char **path_array);
 char	*try_path(char *dir, char *cmd);
 
+/* environment */
+
+int			create_env_linked_list(char **envp);
+int			rebuild_env_array_from_linked_list(t_env_node *env_node, char **env_array);
+int			key_length(char *pair);
+t_env_node	*create_variable(char *pair);
+t_env_node	*find_variable(char *find_me);
+char		*value_of(char *pair);
+char		*mini_getenv(char *key);
+void		try_to_find_and_delete_env_node(char *key);
+void		delete_env_node(t_env_node *delete_me);
+
 /* helpers */
 
 int		maybe_toggle_quote(char c, char *quote);
@@ -147,6 +161,7 @@ char	*alloc_append(char *old, char *new, size_t len);
 int		is_blank(char c);
 int		is_operator(char c);
 void	remove_quotes(char *str);
+bool	in_alpha_order(char *a, char *b);
 
 /* expansion */
 

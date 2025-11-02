@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 10:19:25 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/10/17 10:32:54 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/01 15:16:08 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,4 +81,20 @@ t_token	*first_token_of_segment_at(int index_to_find)
 			pipe_count++;
 	}
 	return (token->next);
+}
+
+t_env_node *find_variable(char *find_me)
+{
+	t_env_node	*node;
+	size_t		key_len;
+
+	node = d()->env;
+	key_len = key_length(find_me);
+	while (node)
+	{
+		if (!ft_strncmp(node->key, find_me, key_len))
+			return (node);
+		node = node->next;
+	}
+	return (FAIL);
 }
