@@ -15,6 +15,7 @@
 static size_t	name_length(char *str);
 static char		*extract_variable_and_append(char *in, char *out, size_t *pos);
 static char		*maybe_expand_token(char *word);
+static void		delete_empty_tokens(void);
 
 /*
 
@@ -41,9 +42,27 @@ int	expand_all() // todo error
 			token->argv[0] = maybe_expand_token(token->argv[0]);
 		token = token->next;
 	}
+	delete_empty_tokens();
 	if (get_data()->error)
 		return (FAIL);
 	return (SUCCESS);
+}
+
+static void	delete_empty_tokens(void)
+{
+	t_token	*token;
+
+	token = get_data()->tokens;
+	while (token)
+	{
+		if (!token->argv[0])
+		{
+			delete_token(token);
+			token = get_data()->tokens;
+		}
+		else
+			token = token->next;
+	}
 }
 
 static void	set_to_zero(size_t *a, size_t *b, char *c, char **d)
@@ -117,9 +136,9 @@ static char	*extract_variable_and_append(char *key, char *whole_str, size_t *pos
 	name = alloc_append(name, key, name_length(key));
 	if (get_data()->error)
 		return (whole_str);
-	if (!mini_getenv(name))
-		return (whole_str);
-	whole_str = alloc_append(whole_str, mini_getenv(name), ft_strlen(mini_getenv(name)));
+	if (mini_getenv(name))
+		whole_str = alloc_append(whole_str, mini_getenv(name), ft_strlen(mini_getenv(name)));
+	free(name);
 	if (get_data()->error)
 		return (whole_str);
 	*position += 1 + name_length(key);
