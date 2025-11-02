@@ -43,6 +43,8 @@ bool	in_alpha_order(char *a, char *b)
 	{
 		if (*a > *b)
 			return (false);
+		if (*a < *b)
+			return (true);
 		a++;
 		b++;
 	}

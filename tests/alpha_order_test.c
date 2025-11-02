@@ -12,6 +12,8 @@ void	test(char *a, char *b, bool correct)
 
 int	main(void)
 {
+	test("SSH", "LIB", false);
+	test("LIB", "SSH", true);
 	test("a", "abc", true);
 	test("abc", "a", false);
 	test("abc", "abd", true);

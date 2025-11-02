@@ -13,6 +13,7 @@
 #include "minishell.h"
 
 static void	print_a_la_export(void);
+static t_env_node	*node_z(void);
 
 int	mini_echo(int argc, char **argv, char **envp)
 {
@@ -90,18 +91,34 @@ static void	print_a_la_export(void)
 	while (true)
 	{
 		look = d()->env;
+		low_current = node_z()->key;
 		while (look)
 		{
-			if (in_alpha_order(look->key, low_current)
-				&& in_alpha_order(low_previous, look->key))
+			if (in_alpha_order(look->key, low_current) && in_alpha_order(low_previous, look->key))
 				low_current = look->key;
 			look = look->next;
 		}
 		if (low_current == low_previous)
 			break ;
-		ft_printf("declare -x %s\n", low_current);
+		ft_printf("declare -x %s=%s\n", low_current, mini_getenv(low_current));
 		low_previous = low_current;
 	}
+}
+
+static t_env_node	*node_z(void)
+{
+	t_env_node	*node;
+	t_env_node	*biggest;
+
+	node = d()->env;
+	biggest = d()->env;
+	while (node)
+	{
+		if (in_alpha_order(biggest->key, node->key))
+			biggest = node;
+		node = node->next;
+	}
+	return (biggest);
 }
 
 int	mini_pwd(int argc, char **argv, char **envp)
