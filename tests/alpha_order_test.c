@@ -4,7 +4,7 @@
 
 void	test(char *a, char *b, bool correct)
 {
-	if (is_in_alpha_order(a, b) == correct)
+	if (in_alpha_order(a, b) == correct)
 		printf("'%s', '%s'  ok\n", a, b);
 	else
 		printf("'%s', '%s'  KO\n", a, b);
@@ -12,8 +12,11 @@ void	test(char *a, char *b, bool correct)
 
 int	main(void)
 {
-	test("abc", "aba", false);
+	test("a", "abc", true);
+	test("abc", "a", false);
 	test("abc", "abd", true);
+	test("abc", "abc", false);
+	test("abc", "aba", false);
 	test("abc", "ABC", false);
 	test("ABC", "abc", true);
 

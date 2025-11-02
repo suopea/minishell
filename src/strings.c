@@ -37,7 +37,7 @@ char	*alloc_append(char *old, char *new, size_t len) // todo error
 	return (out);
 }
 
-bool	is_in_alpha_order(char *a, char *b)
+bool	in_alpha_order(char *a, char *b)
 {
 	while (*a && *b)
 	{
@@ -46,5 +46,9 @@ bool	is_in_alpha_order(char *a, char *b)
 		a++;
 		b++;
 	}
+	if (*a && !*b)
+		return (false);
+	if (!*a && !*b && a[-1] == b[-1])
+		return (false);
 	return (true);
 }

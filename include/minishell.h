@@ -161,7 +161,7 @@ char	*alloc_append(char *old, char *new, size_t len);
 int		is_blank(char c);
 int		is_operator(char c);
 void	remove_quotes(char *str);
-bool	is_in_alpha_order(char *a, char *b);
+bool	in_alpha_order(char *a, char *b);
 
 /* expansion */
 
