@@ -73,29 +73,46 @@ int	rebuild_env_array_from_linked_list(t_env_node *node, char **array)
 	return (SUCCESS);	
 }
 
+void	try_to_find_and_delete_env_node(char *key)
+{
+	t_env_node	*node;
+
+	node = d()->env;
+	while (node)
+	{
+		if (!strcmp(key, node->key))
+		{
+			delete_env_node(node);
+			rebuild_env_array_from_linked_list(d()->env, d()->envp);
+			return ;
+		}
+		node = node->next;
+	}
+}
+
 void	delete_env_node(t_env_node *delete_me)
 {
-	t_env_node *nodes = d()->env;
+	t_env_node *node = d()->env;
 	t_env_node *temp;
 	t_env_node *prev;
 	t_data *data = d();
 
-	if (nodes && nodes == delete_me)
+	if (node && node == delete_me)
 	{
-		temp = nodes;
-		data->env = nodes->next;
-		nodes = NULL;
+		temp = node;
+		data->env = node->next;
+		node = NULL;
 	}
-	while(nodes)
+	while(node)
 	{
-		if(nodes == delete_me)
+		if(node == delete_me)
 		{
-			temp = nodes;
-			prev->next = nodes->next;
+			temp = node;
+			prev->next = node->next;
 			break ;
 		}
-		prev = nodes;
-		nodes = nodes->next;
+		prev = node;
+		node = node->next;
 	}
 	free(temp->key);
 	free(temp->value);

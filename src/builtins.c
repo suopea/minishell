@@ -83,7 +83,12 @@ int	mini_unset(int argc, char **argv, char **envp)
 	(void)argc;
 	(void)argv;
 	(void)envp;
-	printf("I am unset\n");
+	argv++;
+	while (*argv)
+	{
+		try_to_find_and_delete_env_node(*argv);
+		argv++;
+	}
 	return (SUCCESS);
 }
 

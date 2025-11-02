@@ -145,6 +145,8 @@ t_env_node	*create_variable(char *pair);
 t_env_node	*find_variable(char *find_me);
 char		*value_of(char *pair);
 char		*mini_getenv(char *key);
+void		try_to_find_and_delete_env_node(char *key);
+void		delete_env_node(t_env_node *delete_me);
 
 /* helpers */
 
