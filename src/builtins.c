@@ -22,16 +22,14 @@ int	mini_echo(int argc, char **argv, char **envp)
 
 	(void)argc;
 	(void)envp;
-	
 	if (!argv[1])
-    {
-        ft_printf("\n");
-        return (SUCCESS);
-    }
+	{
+		ft_printf("\n");
+		return (SUCCESS);
+	}
 	i = 1;
 	while (argv[i] && is_all_n(argv[i]))
 		i++;
-
 	while (argv[i])
 	{
 		if (argv[i + 1] == NULL)
@@ -41,7 +39,7 @@ int	mini_echo(int argc, char **argv, char **envp)
 		i++;
 	}
 	if (!is_all_n(argv[1]))
-        ft_printf("\n");
+		ft_printf("\n");
 	return (SUCCESS);
 }
 
@@ -63,10 +61,26 @@ static int	is_all_n(char *str)
 
 int	mini_cd(int argc, char **argv, char **envp)
 {
-	(void)argc;
+	char	*home_dir;
+
 	(void)envp;
-	chdir(argv[1]);
-	// printf("I am cd\n");
+	if (argc > 2)
+	{
+		ft_printf("cd: too many arguments\n");
+		return (FAIL);
+	}
+	if (!argv[1])
+	{
+		home_dir = mini_getenv("HOME");
+		if (!home_dir || !home_dir[0])
+		{
+			ft_printf("cd: HOME not set\n");
+			return (FAIL);
+		}
+		chdir(home_dir);
+	}
+	else
+		chdir(argv[1]);
 	return (SUCCESS);
 }
 
@@ -84,9 +98,9 @@ int	mini_env(int argc, char **argv, char **envp)
 
 int	mini_export(int argc, char **argv, char **envp)
 {
-	(void)envp;
-	t_env_node *node;
+	t_env_node	*node;
 
+	(void)envp;
 	if (argc == 1)
 	{
 		print_a_la_export();
@@ -131,7 +145,8 @@ static void	print_a_la_export(void)
 		low_current = node_z()->key;
 		while (look)
 		{
-			if (in_alpha_order(look->key, low_current) && in_alpha_order(low_previous, look->key))
+			if (in_alpha_order(look->key, low_current)
+				&& in_alpha_order(low_previous, look->key))
 				low_current = look->key;
 			look = look->next;
 		}
@@ -160,10 +175,16 @@ static t_env_node	*node_z(void)
 
 int	mini_pwd(int argc, char **argv, char **envp)
 {
+	char	*pwd;
+
 	(void)argc;
+	(void)argv;
 	(void)envp;
-	// printf("I am pwd\n");
-	ft_printf("%s\n",getcwd(argv[1], 100));
+	pwd = getcwd(NULL, 0);
+	if (!pwd)
+		return (FAIL);
+	ft_printf("%s\n", pwd);
+	free(pwd);
 	return (SUCCESS);
 }
 

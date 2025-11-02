@@ -31,7 +31,7 @@ int	split_tokens_with_unquoted_spaces(void) // todo error
 	t_token	*token;
 	t_token	*next;
 
-	token = get_data()->tokens;
+	token = d()->tokens;
 	while (token && no_problem())
 	{
 		next = token->next;
@@ -120,14 +120,14 @@ static void	swap_token_with_list(t_token *delete_me, t_token *add_me)
 	t_token	*prev;
 	t_token *next;
 
-	if (delete_me == get_data()->tokens)
+	if (delete_me == d()->tokens)
 	{
 		delete_token(delete_me);
-		last_token(add_me)->next = get_data()->tokens;
-		get_data()->tokens = add_me;	
+		last_token(add_me)->next = d()->tokens;
+		d()->tokens = add_me;	
 		return ;
 	}
-	prev = get_data()->tokens;
+	prev = d()->tokens;
 	next = delete_me->next;
 	while (prev->next != delete_me)
 		prev = prev->next;
