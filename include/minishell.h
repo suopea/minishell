@@ -68,15 +68,17 @@ typedef struct	s_env_token
 
 typedef struct	s_data
 {
-	t_token		*tokens;	
-	t_env_node	*env;
-	t_error		error;
-	char		**argv;
-	char		**envp;
-	int			cmd_index;
-	int			last_process;
-	int			old_butt;
-	int			pipe[2];
+	t_token			*tokens;	
+	t_env_node		*env_list;
+	char			**env_array;
+	t_error			error;
+	int				cmd_index;
+	int				last_process;
+	int				old_butt;
+	int				pipe[2];
+	int				stored_streams[2];
+	unsigned char	last_exit;
+	char			*readline_line;
 }	t_data;
 
 /* parsing main flow */
@@ -93,15 +95,15 @@ int	combine_command_with_args(t_token *token);
 
 /* builtins */
 
-int	mini_echo(int argc, char **argv, char **envp);
-int	mini_cd(int argc, char **argv, char **envp);
-int	mini_pwd(int argc, char **argv, char **envp);
-int	mini_env(int argc, char **argv, char **envp);
-int	mini_export(int argc, char **argv, char **envp);
-int	mini_unset(int argc, char **argv, char **envp);
-int	mini_exit(int argc, char **argv, char **envp);
-int	is_builtin(char *command);
-int	execute_builtin(t_token *token);
+int		mini_echo(int argc, char **argv, char **envp);
+int		mini_cd(int argc, char **argv, char **envp);
+int		mini_pwd(int argc, char **argv, char **envp);
+int		mini_env(int argc, char **argv, char **envp);
+int		mini_export(int argc, char **argv, char **envp);
+int		mini_unset(int argc, char **argv, char **envp);
+void	mini_exit(int argc, char **argv, char **envp);
+int		is_builtin(char *command);
+int		execute_builtin(t_token *token);
 
 /* execution main flow */
 
@@ -163,6 +165,7 @@ int		is_operator(char c);
 int		maybe_toggle_quote(char c, char *quote);
 void	remove_quotes(char *str);
 bool	in_alpha_order(char *a, char *b);
+bool	is_valid_key(char *key);
 
 /* expansion */
 
@@ -172,6 +175,8 @@ char	*heredoc_expand(char *word);
 
 void	close_pipes(void);
 void	close_and_exit(void);
+void	clear_env_list(t_env_node *node);
+void	free_all_and_exit(void);
 
 /* testing */
 

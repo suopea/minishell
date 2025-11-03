@@ -19,32 +19,24 @@ int	main(int argc, char **argv, char **envp)
 	char *input;
 
 	(void) argc;
-	// (void) envp;
-	d()->argv = argv;
-	d()->envp = NULL;
+	(void) argv;
+	d()->env_array = NULL;
 	create_env_linked_list(envp);
-	rebuild_env_array_from_linked_list(d()->env, d()->envp);	
+	rebuild_env_array_from_linked_list(d()->env_list, d()->env_array);	
+	d()->last_exit = 0;
 	while (1)
 	{
 		d()->error = 0;
 		input = readline("> ");
-		if(input)
+		d()->readline_line = input;
+		if (input)
 			add_history(input);
-		if (!ft_strcmp(input, "exit"))
-		{
-			rl_clear_history();
-			free(input);
-			exit(0);
-		}
 		if (parsing(input) && d()->tokens)
-		{
 			execute();
-		}
-		if (problem())
-			perror("error");
-		// draw the rest of the fucking owl
 		clear_all_tokens();
 		free(input);
+		if (problem())
+			perror("error");
 	}
 }
 
@@ -63,5 +55,4 @@ static int	parsing(char *input)
 		return (SUCCESS);
 	else
 		return (FAIL);
-
 }

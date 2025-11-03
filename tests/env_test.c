@@ -11,8 +11,8 @@ int	main(int argc, char **argv, char **envp)
 	create_env_linked_list(envp);
 	if (false)
 		print_env(envp);
-	rebuild_env_array_from_linked_list(d()->env, d()->envp);
-	print_envp(d()->envp);
+	rebuild_env_array_from_linked_list(d()->env_list, d()->env_array);
+	print_envp(d()->env_array);
 }
 
 static void	print_envp(char **envp)
@@ -26,7 +26,7 @@ static void	print_envp(char **envp)
 
 static void print_env(char **envp)
 {
-	t_env_node	*token = d()->env;
+	t_env_node	*token = d()->env_list;
 
 	while (*envp && token)
 	{

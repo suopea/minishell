@@ -16,11 +16,11 @@ static void	child_does_child_things(int pipe_count);
 static int	pipe_up_the_kid(int max_index);
 static int	run_the_child_at_index(int index);
 static void	make_pipe_and_make_the_old_pipe_old(void);
+static void	adult_waits_for_the_last_child(void);
 
 void	make_kids_and_let_them_play(int pipe_count)
 {
-	int	status;
-	int	pid;
+	pid_t	pid;
 
 	d()->cmd_index = 0;
 	if (pipe(d()->pipe) == -1)
@@ -34,11 +34,21 @@ void	make_kids_and_let_them_play(int pipe_count)
 		if (pid == 0)
 			child_does_child_things(pipe_count);
 		make_pipe_and_make_the_old_pipe_old();
+		d()->last_process = pid;
 		d()->cmd_index++;
 	}
 	close_pipes();
+	adult_waits_for_the_last_child();
+}
+
+static void	adult_waits_for_the_last_child(void)
+{
+	int	status;
+
 	while (waitpid(d()->last_process, &status, 0) == -1)
-	{}
+		continue ;
+	if (WIFEXITED(status))
+		d()->last_exit = WEXITSTATUS(status);
 }
 
 static void	child_does_child_things(int pipe_count)
@@ -94,12 +104,12 @@ static int	run_the_child_at_index(int index)
 	if (is_builtin(cmd->argv[0]))
 	{
 		execute_builtin(cmd);
-		exit (SUCCESS);
+		exit (d()->last_exit);
 	}
-	cmd_path = figure_out_path(cmd->argv[0], d()->envp);
+	cmd_path = figure_out_path(cmd->argv[0], d()->env_array);
 	if (!cmd_path)
 		return (FAIL);
-	execve(cmd_path, cmd->argv, d()->envp);
+	execve(cmd_path, cmd->argv, d()->env_array);
 	return (SUCCESS);
 }
 

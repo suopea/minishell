@@ -33,8 +33,10 @@ void	clear_array_of_strings(char **array)
 	array = NULL;
 }
 
-/* - remove and free all tokens
- * - free also all the strings in the argv of each token (using clear_array_of_strings) */
+/*
+- remove and free all tokens
+- free also all the strings in the argv of each token (using clear_array_of_strings)
+*/
 
 void	clear_all_tokens(void)
 {
@@ -50,4 +52,16 @@ void	clear_all_tokens(void)
 	}
 	t_data *data = get_data();
 	data->tokens = NULL;
+}
+
+void	clear_env_list(t_env_node *node)
+{
+	t_env_node	*delete_me;
+
+	while (node)
+	{
+		delete_me = node;
+		node = node->next;
+		delete_env_node(delete_me);
+	}
 }

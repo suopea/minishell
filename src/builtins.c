@@ -11,10 +11,12 @@
 /* ************************************************************************** */
 
 #include "minishell.h"
+#include <readline/readline.h>
 
 static int			is_all_n(char *str);
 static void			print_a_la_export(void);
 static t_env_node	*node_z(void);
+static bool			reasonable_number(char *input);
 
 int	mini_echo(int argc, char **argv, char **envp)
 {
@@ -22,11 +24,6 @@ int	mini_echo(int argc, char **argv, char **envp)
 
 	(void)argc;
 	(void)envp;
-	if (!argv[1])
-	{
-		ft_printf("\n");
-		return (SUCCESS);
-	}
 	i = 1;
 	while (argv[i] && is_all_n(argv[i]))
 		i++;
@@ -38,8 +35,11 @@ int	mini_echo(int argc, char **argv, char **envp)
 			ft_printf("%s ", argv[i]);
 		i++;
 	}
-	if (!is_all_n(argv[1]))
+	if (argv[1] && !is_all_n(argv[1]))
 		ft_printf("\n");
+	if (!argv[1])
+		ft_printf("\n");
+	d()->last_exit = 0;
 	return (SUCCESS);
 }
 
@@ -64,6 +64,7 @@ int	mini_cd(int argc, char **argv, char **envp)
 	char	*home_dir;
 
 	(void)envp;
+	d()->last_exit = 1;
 	if (argc > 2)
 	{
 		ft_printf("cd: too many arguments\n");
@@ -81,6 +82,7 @@ int	mini_cd(int argc, char **argv, char **envp)
 	}
 	else
 		chdir(argv[1]);
+	d()->last_exit = 0;
 	return (SUCCESS);
 }
 
@@ -93,6 +95,7 @@ int	mini_env(int argc, char **argv, char **envp)
 		ft_printf("%s\n", *envp);
 		envp++;
 	}
+	d()->last_exit = 0;
 	return (SUCCESS);
 }
 
@@ -101,6 +104,7 @@ int	mini_export(int argc, char **argv, char **envp)
 	t_env_node	*node;
 
 	(void)envp;
+	d()->last_exit = 0;
 	if (argc == 1)
 	{
 		print_a_la_export();
@@ -118,7 +122,7 @@ int	mini_export(int argc, char **argv, char **envp)
 			node->value = strdup(value_of(*argv));
 		argv++;
 	}
-	rebuild_env_array_from_linked_list(d()->env, d()->envp);
+	rebuild_env_array_from_linked_list(d()->env_list, d()->env_array);
 	return (SUCCESS);
 }
 
@@ -137,11 +141,11 @@ static void	print_a_la_export(void)
 	char		empty[1] = "";
 	t_env_node	*look;
 
-	low_current = d()->env->key;
+	low_current = d()->env_list->key;
 	low_previous = empty;
 	while (true)
 	{
-		look = d()->env;
+		look = d()->env_list;
 		low_current = node_z()->key;
 		while (look)
 		{
@@ -162,8 +166,8 @@ static t_env_node	*node_z(void)
 	t_env_node	*node;
 	t_env_node	*biggest;
 
-	node = d()->env;
-	biggest = d()->env;
+	node = d()->env_list;
+	biggest = d()->env_list;
 	while (node)
 	{
 		if (in_alpha_order(biggest->key, node->key))
@@ -181,9 +185,18 @@ int	mini_pwd(int argc, char **argv, char **envp)
 	(void)argv;
 	(void)envp;
 	pwd = getcwd(NULL, 0);
-	if (!pwd)
-		return (FAIL);
-	ft_printf("%s\n", pwd);
+	if (pwd)
+		ft_printf("%s\n", pwd);
+	else
+	{
+		pwd = mini_getenv(argv[1]);
+		if (pwd)
+			ft_printf("%s\n", pwd);
+	}
+	if (pwd)
+		d()->last_exit = 0;
+	else
+		d()->last_exit = 1;
 	free(pwd);
 	return (SUCCESS);
 }
@@ -199,14 +212,48 @@ int	mini_unset(int argc, char **argv, char **envp)
 		try_to_find_and_delete_env_node(*argv);
 		argv++;
 	}
+	d()->last_exit = 0;
 	return (SUCCESS);
 }
 
-int	mini_exit(int argc, char **argv, char **envp)
+void	mini_exit(int argc, char **argv, char **envp)
 {
 	(void)argc;
 	(void)argv;
 	(void)envp;
-	printf("I am exit\n");
-	return (SUCCESS);
+	if (argc == 2)
+	{
+		// todo check for numeric argument
+		if (reasonable_number(argv[1]))
+			d()->last_exit = ft_atoi(argv[1]);
+		else
+		{
+			perror("not a reasonable number");
+			return ;
+		}
+	}
+	if (argc > 2)
+	{
+		perror("too many arguments");
+		d()->last_exit = 1;
+		return ;
+	}
+	free_all_and_exit();
+}
+
+static bool	reasonable_number(char *input)
+{
+	size_t	digits;
+
+	digits = 0;
+	if (*input == '-' || *input == '+')
+		input++;
+	while (*input == '0')
+		input++;
+	while (ft_isdigit(*input))
+	{
+		input++;
+		digits++;
+	}
+	return (*input == 0 && digits < 8);
 }

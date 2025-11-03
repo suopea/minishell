@@ -138,6 +138,8 @@ static char	*extract_variable_and_append(char *key, char *whole_str, size_t *pos
 		return (whole_str);
 	if (mini_getenv(name))
 		whole_str = alloc_append(whole_str, mini_getenv(name), ft_strlen(mini_getenv(name)));
+	else if (!ft_strcmp(name, "?"))
+		whole_str = alloc_append(whole_str, ft_itoa(d()->last_exit), ft_strlen(ft_itoa(d()->last_exit)));
 	free(name);
 	if (problem())
 		return (whole_str);

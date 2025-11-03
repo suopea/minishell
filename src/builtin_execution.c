@@ -17,13 +17,11 @@ static int	reset_std_streams(int fd_in, int fd_out);
 
 int	execute_builtin(t_token *token)
 {
-	int	stored_streams[2];
-
-	stored_streams[STDIN] = dup(STDIN);
-	stored_streams[STDOUT] = dup(STDOUT);
+	d()->stored_streams[STDIN] = dup(STDIN);
+	d()->stored_streams[STDOUT] = dup(STDOUT);
 	apply_redirections_to_cmd_at(d()->cmd_index);
 	choose_and_run_builtin(token);
-	reset_std_streams(stored_streams[STDIN], stored_streams[STDOUT]);
+	reset_std_streams(d()->stored_streams[STDIN], d()->stored_streams[STDOUT]);
 	return (SUCCESS);
 }
 
@@ -33,19 +31,19 @@ static int	choose_and_run_builtin(t_token *token)
 
 	cmd = token->argv[0];
 	if (!ft_strcmp(cmd, "echo"))
-		return (mini_echo(token->argc, token->argv, d()->envp));
+		return (mini_echo(token->argc, token->argv, d()->env_array));
 	else if (!ft_strcmp(cmd, "cd"))
-		return (mini_cd(token->argc, token->argv, d()->envp));
+		return (mini_cd(token->argc, token->argv, d()->env_array));
 	else if (!ft_strcmp(cmd, "pwd"))
-		return (mini_pwd(token->argc, token->argv, d()->envp));
+		return (mini_pwd(token->argc, token->argv, d()->env_array));
 	else if (!ft_strcmp(cmd, "env"))
-		return (mini_env(token->argc, token->argv, d()->envp));
+		return (mini_env(token->argc, token->argv, d()->env_array));
 	else if (!ft_strcmp(cmd, "export"))
-		return (mini_export(token->argc, token->argv, d()->envp));
+		return (mini_export(token->argc, token->argv, d()->env_array));
 	else if (!ft_strcmp(cmd, "unset"))
-		return (mini_unset(token->argc, token->argv, d()->envp));
+		return (mini_unset(token->argc, token->argv, d()->env_array));
 	else if (!ft_strcmp(cmd, "exit"))
-		return (mini_exit(token->argc, token->argv, d()->envp));
+		mini_exit(token->argc, token->argv, d()->env_array);
 	return (FAIL);
 }
 
