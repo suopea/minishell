@@ -14,8 +14,8 @@
 
 char	*alloc_append(char *old, char *new, size_t len) // todo error
 {
-	char	*out;
-	size_t	old_len;
+	char *out;
+	size_t old_len;
 
 	if (!len)
 		return (old);
@@ -57,6 +57,13 @@ bool	in_alpha_order(char *a, char *b)
 
 bool	is_valid_key(char *key)
 {
-	(void) key;
+	if (key[0] >= '0' && key[0] <= '9' || key[0] == '\0' || !key)
+		return (NO);
+	while (*key)
+	{
+		if (!isalnum(*key) && *key != '_')
+			return (NO);
+		key++;
+	}
 	return (YES);
 }
