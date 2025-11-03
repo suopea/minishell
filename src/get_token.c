@@ -59,10 +59,12 @@ t_token	*cmd_at_index(int cmd_to_find)
 
 t_token	*get_last_token(void)
 {
-	t_token *token = d()->tokens;
-	while(token && token->next)
+	t_token	*token;
+
+	token = d()->tokens;
+	while (token && token->next)
 		token = token->next;
-	return token;
+	return (token);
 }
 
 t_token	*first_token_of_segment_at(int index_to_find)
@@ -83,7 +85,7 @@ t_token	*first_token_of_segment_at(int index_to_find)
 	return (token->next);
 }
 
-t_env_node *find_variable(char *find_me)
+t_env_node	*find_variable(char *find_me)
 {
 	t_env_node	*node;
 	size_t		key_len;

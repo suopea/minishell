@@ -28,7 +28,7 @@ void	execute_lonely_command(void)
 	else if (pid == 0)
 	{
 		apply_redirections_to_cmd_at(0);
-		let_the_lonely_child_play();	
+		let_the_lonely_child_play();
 	}
 	else
 	{

@@ -21,10 +21,10 @@ for each token that's not a pipe or a heredoc
 
 */
 
-static int	has_unquoted_spaces(char *str);
-static void	split_token(t_token *token, char *str);
+static int		has_unquoted_spaces(char *str);
+static void		split_token(t_token *token, char *str);
 static t_token	*append_word(char *str, t_token *list);
-static void	swap_token_with_list(t_token *delete_me, t_token *add_me);
+static void		swap_token_with_list(t_token *delete_me, t_token *add_me);
 
 int	split_tokens_with_unquoted_spaces(void) // todo error
 {
@@ -110,7 +110,7 @@ static t_token	*append_word(char *str, t_token *list) // todo break down
 
 static t_token	*last_token(t_token *list)
 {
-	while (list && list->next)	
+	while (list && list->next)
 		list = list->next;
 	return (list);
 }
@@ -118,13 +118,13 @@ static t_token	*last_token(t_token *list)
 static void	swap_token_with_list(t_token *delete_me, t_token *add_me)
 {
 	t_token	*prev;
-	t_token *next;
+	t_token	*next;
 
 	if (delete_me == d()->tokens)
 	{
 		delete_token(delete_me);
 		last_token(add_me)->next = d()->tokens;
-		d()->tokens = add_me;	
+		d()->tokens = add_me;
 		return ;
 	}
 	prev = d()->tokens;

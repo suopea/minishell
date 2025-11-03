@@ -14,9 +14,9 @@
 # define MINISHELL_H
 # include "../libft/libft.h"
 # include "error_messages.h"
-# include <readline/readline.h>
-# include <readline/history.h>
 # include <fcntl.h>
+# include <readline/history.h>
+# include <readline/readline.h>
 # include <stdbool.h>
 # include <sys/wait.h>
 
@@ -29,7 +29,7 @@
 # define YES 1
 # define NO 0
 
-typedef enum	e_type
+typedef enum e_type
 {
 	NO_TYPE,
 	INFILE,
@@ -39,9 +39,9 @@ typedef enum	e_type
 	OUTFILE,
 	APPEND,
 	PIPE,
-}	t_type;
+}						t_type;
 
-typedef enum	e_error
+typedef enum e_error
 {
 	MALLOC_FAIL = 1,
 	FORK_FAIL,
@@ -49,137 +49,140 @@ typedef enum	e_error
 	PIPE_FAIL,
 	DUP_FAIL,
 	OPEN_FAIL,
-}	t_error;
+}						t_error;
 
-typedef struct	s_token
+typedef struct s_token
 {
-	struct s_token	*next;
-	t_type			type;
-	int				argc;
-	char			**argv;
-}	t_token;
+	struct s_token		*next;
+	t_type				type;
+	int					argc;
+	char				**argv;
+}						t_token;
 
-typedef struct	s_env_token
+typedef struct s_env_token
 {
 	struct s_env_token	*next;
 	char				*key;
 	char				*value;
-}	t_env_node;
+}						t_env_node;
 
-typedef struct	s_data
+typedef struct s_data
 {
-	t_token			*tokens;	
-	t_env_node		*env_list;
-	char			**env_array;
-	t_error			error;
-	int				cmd_index;
-	int				last_process;
-	int				old_butt;
-	int				pipe[2];
-	int				stored_streams[2];
-	unsigned char	last_exit;
-	char			*readline_line;
-}	t_data;
+	t_token				*tokens;
+	t_env_node			*env_list;
+	char				**env_array;
+	t_error				error;
+	int					cmd_index;
+	int					last_process;
+	int					old_butt;
+	int					pipe[2];
+	int					stored_streams[2];
+	unsigned char		last_exit;
+	char				*readline_line;
+}						t_data;
 
 /* parsing main flow */
 
-int	syntax_is_correct(char *str);
-int	tokenize(char *str);
-int	classify_pipes_and_redirects(t_token *token);
-int	expand_all(void);
-int	split_tokens_with_unquoted_spaces(void);
-int	classify_commands_and_args(t_token *token);
-int	remove_quotes_from_all_tokens(t_token *token);
-int	heredoc(t_token *token);
-int	combine_command_with_args(t_token *token);
+int						syntax_is_correct(char *str);
+int						tokenize(char *str);
+int						classify_pipes_and_redirects(t_token *token);
+int						expand_all(void);
+int						split_tokens_with_unquoted_spaces(void);
+int						classify_commands_and_args(t_token *token);
+int						remove_quotes_from_all_tokens(t_token *token);
+int						heredoc(t_token *token);
+int						combine_command_with_args(t_token *token);
 
 /* builtins */
 
-int		mini_echo(int argc, char **argv, char **envp);
-int		mini_cd(int argc, char **argv, char **envp);
-int		mini_pwd(int argc, char **argv, char **envp);
-int		mini_env(int argc, char **argv, char **envp);
-int		mini_export(int argc, char **argv, char **envp);
-int		mini_unset(int argc, char **argv, char **envp);
-void	mini_exit(int argc, char **argv, char **envp);
-int		is_builtin(char *command);
-int		execute_builtin(t_token *token);
+int						mini_echo(int argc, char **argv, char **envp);
+int						mini_cd(int argc, char **argv, char **envp);
+int						mini_pwd(int argc, char **argv, char **envp);
+int						mini_env(int argc, char **argv, char **envp);
+int						mini_export(int argc, char **argv, char **envp);
+int						mini_unset(int argc, char **argv, char **envp);
+void					mini_exit(int argc, char **argv, char **envp);
+int						is_builtin(char *command);
+int						execute_builtin(t_token *token);
 
 /* execution main flow */
 
-int		execute(void);
-void	execute_lonely_command(void);
-void	make_kids_and_let_them_play(int pipes_to_create);
-int		apply_redirections_to_cmd_at(int index);
+int						execute(void);
+void					execute_lonely_command(void);
+void					make_kids_and_let_them_play(int pipes_to_create);
+int						apply_redirections_to_cmd_at(int index);
 
 /* linked list */
-void	append_token_and_add_text(char *str, size_t *i, size_t len);
-t_token *create_token(int argc);
-t_token	*insert_token(t_token *token, int argc);
-t_token	*append_token(int argc);
-void	delete_token(t_token *token);
-void	clear_all_tokens(void);
-void	clear_array_of_strings(char **array);
-void	free_and_null(void *ptr);
+void					append_token_and_add_text(char *str, size_t *i,
+							size_t len);
+t_token					*create_token(int argc);
+t_token					*insert_token(t_token *token, int argc);
+t_token					*append_token(int argc);
+void					delete_token(t_token *token);
+void					clear_all_tokens(void);
+void					clear_array_of_strings(char **array);
+void					free_and_null(void *ptr);
 
 /* getters */
 
-t_data	*d(void);
-t_data	*get_data(void);
-t_token	*first_token_of_segment_at(int index);
-t_token	*cmd_at_index(int cmd_to_find);
-t_token	*get_last_token(void);
+t_data					*d(void);
+t_data					*get_data(void);
+t_token					*first_token_of_segment_at(int index);
+t_token					*cmd_at_index(int cmd_to_find);
+t_token					*get_last_token(void);
 
 /* path */
 
-char	*figure_out_path(char *command, char **envp);
-char	*get_path_from_env(char *command, char **envp);
-char	*go_through_path_array(char *command, char **path_array);
-char	*try_path(char *dir, char *cmd);
+char					*figure_out_path(char *command, char **envp);
+char					*get_path_from_env(char *command, char **envp);
+char					*go_through_path_array(char *command,
+							char **path_array);
+char					*try_path(char *dir, char *cmd);
 
 /* environment */
 
-int			create_env_linked_list(char **envp);
-int			rebuild_env_array_from_linked_list(t_env_node *env_node, char **env_array);
-int			key_length(char *pair);
-t_env_node	*create_variable(char *pair);
-t_env_node	*find_variable(char *find_me);
-char		*value_of(char *pair);
-char		*mini_getenv(char *key);
-void		try_to_find_and_delete_env_node(char *key);
-void		delete_env_node(t_env_node *delete_me);
+int						create_env_linked_list(char **envp);
+int						rebuild_env_array_from_linked_list(t_env_node *env_node,
+							char **env_array);
+int						key_length(char *pair);
+t_env_node				*create_variable(char *pair);
+t_env_node				*find_variable(char *find_me);
+char					*value_of(char *pair);
+char					*mini_getenv(char *key);
+void					try_to_find_and_delete_env_node(char *key);
+void					delete_env_node(t_env_node *delete_me);
 
 /* errors */
 
-int		no_problem(void);
-int		problem(void);
+int						no_problem(void);
+int						problem(void);
 
 /* files */
 
-void	safer_close(int	*fd);
+void					safer_close(int *fd);
 
 /* strings */
-char	*alloc_append(char *old, char *new, size_t len);
-int		is_blank(char c);
-int		is_operator(char c);
-int		maybe_toggle_quote(char c, char *quote);
-void	remove_quotes(char *str);
-bool	in_alpha_order(char *a, char *b);
-bool	is_valid_key(char *key);
+char					*alloc_append(char *old, char *new, size_t len);
+int						is_blank(char c);
+int						is_operator(char c);
+int						maybe_toggle_quote(char c, char *quote);
+void					remove_quotes(char *str);
+bool					in_alpha_order(char *a, char *b);
+bool					is_valid_key(char *key);
 
 /* expansion */
 
-char	*heredoc_expand(char *word);
+char					*heredoc_expand(char *word);
 
 /* exit */
 
-void	close_pipes(void);
-void	close_and_exit(void);
-void	clear_env_list(t_env_node *node);
-void	free_all_and_exit(void);
+void					close_pipes(void);
+void					close_and_exit(void);
+void					clear_env_list(t_env_node *node);
+void					free_all_and_exit(void);
 
 /* testing */
 
-void	print_tokens(t_token *list, int level);
+void					print_tokens(t_token *list, int level);
 
 #endif

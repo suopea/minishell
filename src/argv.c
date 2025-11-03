@@ -18,7 +18,7 @@ static void	copy_argv(char **old, char **new);
 int	combine_command_with_args(t_token *token)
 {
 	t_token	*command;
-	t_token *delete_me;
+	t_token	*delete_me;
 
 	while (token && no_problem())
 	{
@@ -48,8 +48,8 @@ int	combine_command_with_args(t_token *token)
 
 static void	add_argument_to_command(t_token *arg, t_token *cmd)
 {
-	char **new_argv;
-	
+	char	**new_argv;
+
 	new_argv = NULL;
 	cmd->argc++;
 	new_argv = ft_calloc(cmd->argc + 1, sizeof(char *));
@@ -76,6 +76,6 @@ static void	copy_argv(char **old, char **new)
 	{
 		*new = *old;
 		old++;
-		new++;
+		new ++;
 	}
 }

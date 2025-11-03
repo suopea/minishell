@@ -49,13 +49,10 @@ static int	choose_and_run_builtin(t_token *token)
 
 int	is_builtin(char *command)
 {
-	return (!ft_strcmp(command, "echo")
-			|| !ft_strcmp(command, "cd")
-			|| !ft_strcmp(command, "pwd")
-			|| !ft_strcmp(command, "env")
-			|| !ft_strcmp(command, "export")
-			|| !ft_strcmp(command, "unset")
-			|| !ft_strcmp(command, "exit"));
+	return (!ft_strcmp(command, "echo") || !ft_strcmp(command, "cd")
+		|| !ft_strcmp(command, "pwd") || !ft_strcmp(command, "env")
+		|| !ft_strcmp(command, "export") || !ft_strcmp(command, "unset")
+		|| !ft_strcmp(command, "exit"));
 }
 
 static int	reset_std_streams(int fd_in, int fd_out)

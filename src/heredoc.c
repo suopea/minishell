@@ -63,8 +63,8 @@ int	write_in_file(char *delimiter, int fd)
 
 int	heredoc(t_token *token)
 {
-	int fd;
-	char *file_name;
+	int		fd;
+	char	*file_name;
 
 	while (token)
 	{
@@ -73,7 +73,6 @@ int	heredoc(t_token *token)
 			file_name = gene_heredoc_file_name();
 			if (file_name == NULL)
 				return (FAIL);
-
 			fd = open(file_name, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 			if (fd == -1)
 				return (FAIL);

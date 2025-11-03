@@ -16,13 +16,13 @@ static int	parsing(char *input);
 
 int	main(int argc, char **argv, char **envp)
 {
-	char *input;
+	char	*input;
 
 	(void) argc;
 	(void) argv;
 	d()->env_array = NULL;
 	create_env_linked_list(envp);
-	rebuild_env_array_from_linked_list(d()->env_list, d()->env_array);	
+	rebuild_env_array_from_linked_list(d()->env_list, d()->env_array);
 	d()->last_exit = 0;
 	while (1)
 	{

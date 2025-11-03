@@ -13,7 +13,8 @@
 #include "libft.h"
 #include "minishell.h"
 
-void	append_token_and_add_text(char *str, size_t *i, size_t len) // todo error
+void	append_token_and_add_text(char *str, size_t *i, size_t len)
+		// todo error
 {
 	t_token	*token;
 

@@ -1,3 +1,5 @@
+/* ************************************************************************** */
+/*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   exit.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
@@ -31,7 +33,7 @@ int	problem(void)
 void	close_and_exit(void)
 {
 	close_pipes();
-	exit (1);
+	exit(1);
 }
 
 void	free_all_and_exit(void)
@@ -43,5 +45,5 @@ void	free_all_and_exit(void)
 	clear_env_list(d()->env_list);
 	safer_close(&d()->stored_streams[0]);
 	safer_close(&d()->stored_streams[1]);
-	exit (d()->last_exit);
+	exit(d()->last_exit);
 }

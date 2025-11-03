@@ -74,8 +74,6 @@ static int	open_file(char *filename, int type)
 
 static int	is_a_redirect(t_token *token)
 {
-	return (token->type == INFILE
-			|| token->type == OUTFILE
-			|| token->type == APPEND
-			|| token->type == HEREDOC);
+	return (token->type == INFILE || token->type == OUTFILE
+		|| token->type == APPEND || token->type == HEREDOC);
 }
