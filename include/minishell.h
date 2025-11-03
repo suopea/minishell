@@ -165,6 +165,7 @@ int		is_operator(char c);
 int		maybe_toggle_quote(char c, char *quote);
 void	remove_quotes(char *str);
 bool	in_alpha_order(char *a, char *b);
+bool	is_valid_key(char *key);
 
 /* expansion */
 

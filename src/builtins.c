@@ -64,6 +64,7 @@ int	mini_cd(int argc, char **argv, char **envp)
 	char	*home_dir;
 
 	(void)envp;
+	d()->last_exit = 1;
 	if (argc > 2)
 	{
 		ft_printf("cd: too many arguments\n");
@@ -81,6 +82,7 @@ int	mini_cd(int argc, char **argv, char **envp)
 	}
 	else
 		chdir(argv[1]);
+	d()->last_exit = 0;
 	return (SUCCESS);
 }
 
@@ -93,6 +95,7 @@ int	mini_env(int argc, char **argv, char **envp)
 		ft_printf("%s\n", *envp);
 		envp++;
 	}
+	d()->last_exit = 0;
 	return (SUCCESS);
 }
 
@@ -101,6 +104,7 @@ int	mini_export(int argc, char **argv, char **envp)
 	t_env_node	*node;
 
 	(void)envp;
+	d()->last_exit = 0;
 	if (argc == 1)
 	{
 		print_a_la_export();
@@ -181,9 +185,18 @@ int	mini_pwd(int argc, char **argv, char **envp)
 	(void)argv;
 	(void)envp;
 	pwd = getcwd(NULL, 0);
-	if (!pwd)
-		return (FAIL);
-	ft_printf("%s\n", pwd);
+	if (pwd)
+		ft_printf("%s\n", pwd);
+	else
+	{
+		pwd = mini_getenv(argv[1]);
+		if (pwd)
+			ft_printf("%s\n", pwd);
+	}
+	if (pwd)
+		d()->last_exit = 0;
+	else
+		d()->last_exit = 1;
 	free(pwd);
 	return (SUCCESS);
 }
@@ -199,6 +212,7 @@ int	mini_unset(int argc, char **argv, char **envp)
 		try_to_find_and_delete_env_node(*argv);
 		argv++;
 	}
+	d()->last_exit = 0;
 	return (SUCCESS);
 }
 
@@ -209,6 +223,7 @@ void	mini_exit(int argc, char **argv, char **envp)
 	(void)envp;
 	if (argc == 2)
 	{
+		// todo check for numeric argument
 		if (reasonable_number(argv[1]))
 			d()->last_exit = ft_atoi(argv[1]);
 		else
@@ -220,6 +235,7 @@ void	mini_exit(int argc, char **argv, char **envp)
 	if (argc > 2)
 	{
 		perror("too many arguments");
+		d()->last_exit = 1;
 		return ;
 	}
 	free_all_and_exit();

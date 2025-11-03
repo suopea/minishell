@@ -54,3 +54,9 @@ bool	in_alpha_order(char *a, char *b)
 		return (false);
 	return (true);
 }
+
+bool	is_valid_key(char *key)
+{
+	(void) key;
+	return (YES);
+}
