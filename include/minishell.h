@@ -68,15 +68,16 @@ typedef struct	s_env_token
 
 typedef struct	s_data
 {
-	t_token		*tokens;	
-	t_env_node	*env;
-	t_error		error;
-	char		**argv;
-	char		**envp;
-	int			cmd_index;
-	int			last_process;
-	int			old_butt;
-	int			pipe[2];
+	t_token			*tokens;	
+	t_env_node		*env;
+	t_error			error;
+	char			**argv;
+	char			**envp;
+	int				cmd_index;
+	int				last_process;
+	int				old_butt;
+	int				pipe[2];
+	unsigned char	last_exit;
 }	t_data;
 
 /* parsing main flow */

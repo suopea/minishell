@@ -27,6 +27,7 @@ int	main(int argc, char **argv, char **envp)
 	while (1)
 	{
 		d()->error = 0;
+		d()->last_exit = 0;
 		input = readline("> ");
 		if(input)
 			add_history(input);
@@ -40,11 +41,11 @@ int	main(int argc, char **argv, char **envp)
 		{
 			execute();
 		}
-		if (problem())
-			perror("error");
 		// draw the rest of the fucking owl
 		clear_all_tokens();
 		free(input);
+		if (problem())
+			perror("error");
 	}
 }
 

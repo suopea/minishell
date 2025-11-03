@@ -179,6 +179,7 @@ char	*mini_getenv(char *key)
 {
 	t_env_node	*node;
 
+	
 	node = d()->env;
 	while (node)
 	{
