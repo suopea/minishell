@@ -14,8 +14,8 @@
 
 char	*alloc_append(char *old, char *new, size_t len) // todo error
 {
-	char *out;
-	size_t old_len;
+	char	*out;
+	size_t	old_len;
 
 	if (!len)
 		return (old);
