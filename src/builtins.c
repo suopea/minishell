@@ -16,6 +16,7 @@
 static int			is_all_n(char *str);
 static void			print_a_la_export(void);
 static t_env_node	*node_z(void);
+static bool	reasonable_number(char *input);
 
 int	mini_echo(int argc, char **argv, char **envp)
 {
@@ -208,12 +209,38 @@ void	mini_exit(int argc, char **argv, char **envp)
 	(void)argc;
 	(void)argv;
 	(void)envp;
-	rl_clear_history();
-	free(d()->readline_line);
-	clear_array_of_strings(d()->env_array);
-	clear_all_tokens();
-	clear_env_list(d()->env_list);
-	safer_close(&d()->stored_streams[0]);
-	safer_close(&d()->stored_streams[1]);
-	exit (d()->last_exit);
+	if (argc == 2)
+	{
+		if (reasonable_number(argv[1]))
+			d()->last_exit = ft_atoi(argv[1]);
+		else
+		{
+			perror("not a reasonable number");
+			return ;
+		}
+	}
+	if (argc > 2)
+	{
+		// todo
+		perror("too many arguments");
+		return ;
+	}
+	free_all_and_exit();
+}
+
+static bool	reasonable_number(char *input)
+{
+	size_t	digits;
+
+	digits = 0;
+	if (*input == '-' || *input == '+')
+		input++;
+	while (*input == '0')
+		input++;
+	while (ft_isdigit(*input))
+	{
+		input++;
+		digits++;
+	}
+	return (*input == 0 && digits < 8);
 }

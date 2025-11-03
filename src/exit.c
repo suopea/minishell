@@ -33,3 +33,15 @@ void	close_and_exit(void)
 	close_pipes();
 	exit (1);
 }
+
+void	free_all_and_exit(void)
+{
+	rl_clear_history();
+	free(d()->readline_line);
+	clear_array_of_strings(d()->env_array);
+	clear_all_tokens();
+	clear_env_list(d()->env_list);
+	safer_close(&d()->stored_streams[0]);
+	safer_close(&d()->stored_streams[1]);
+	exit (d()->last_exit);
+}

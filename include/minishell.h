@@ -175,6 +175,7 @@ char	*heredoc_expand(char *word);
 void	close_pipes(void);
 void	close_and_exit(void);
 void	clear_env_list(t_env_node *node);
+void	free_all_and_exit(void);
 
 /* testing */
 
