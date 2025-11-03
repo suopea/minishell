@@ -16,6 +16,7 @@ static size_t	name_length(char *str);
 static char		*extract_variable_and_append(char *in, char *out, size_t *pos);
 static char		*maybe_expand_token(char *word);
 static void		delete_empty_tokens(void);
+static bool		is_one_dollar(char *str);
 
 /*
 
@@ -84,7 +85,7 @@ char	*heredoc_expand(char *word)
 	(void) quoted;
 	while (word[pos + ahead] && no_problem())
 	{
-		if (word[pos + ahead] == '$')
+		if (is_one_dollar(word + pos + ahead))
 		{
 			out = alloc_append(out, word + pos, ahead);
 			pos += ahead;
@@ -110,7 +111,7 @@ static char	*maybe_expand_token(char *word) // todo error
 	while (word[pos + ahead] && no_problem())
 	{
 		maybe_toggle_quote(word[pos + ahead], &quoted);
-		if (quoted != '\'' && word[pos + ahead] == '$')
+		if (quoted != '\'' && is_one_dollar(word + pos + ahead))
 		{
 			out = alloc_append(out, word + pos, ahead);
 			pos += ahead;
@@ -123,6 +124,11 @@ static char	*maybe_expand_token(char *word) // todo error
 	if (no_problem())
 		out = alloc_append(out, word + pos, ahead);
 	return (out);
+}
+
+static bool	is_one_dollar(char *str)
+{
+	return (str[0] == '$' && str[1] && str[1] != '$');
 }
 
 static char	*extract_variable_and_append(char *key, char *whole_str, size_t *position) // todo error

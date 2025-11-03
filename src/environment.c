@@ -183,7 +183,7 @@ char	*mini_getenv(char *key)
 	node = d()->env_list;
 	while (node)
 	{
-		if (!strcmp(key, node->key))
+		if (!ft_strcmp(key, node->key))
 			return (node->value);
 		node = node->next;
 	}
