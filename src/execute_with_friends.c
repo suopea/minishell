@@ -104,7 +104,7 @@ static int	run_the_child_at_index(int index)
 	if (is_builtin(cmd->argv[0]))
 	{
 		execute_builtin(cmd);
-		exit (SUCCESS);
+		exit (d()->last_exit);
 	}
 	cmd_path = figure_out_path(cmd->argv[0], d()->env_array);
 	if (!cmd_path)

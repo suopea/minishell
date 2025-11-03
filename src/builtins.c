@@ -16,7 +16,7 @@
 static int			is_all_n(char *str);
 static void			print_a_la_export(void);
 static t_env_node	*node_z(void);
-static bool	reasonable_number(char *input);
+static bool			reasonable_number(char *input);
 
 int	mini_echo(int argc, char **argv, char **envp)
 {
@@ -24,11 +24,6 @@ int	mini_echo(int argc, char **argv, char **envp)
 
 	(void)argc;
 	(void)envp;
-	if (!argv[1])
-	{
-		ft_printf("\n");
-		return (SUCCESS);
-	}
 	i = 1;
 	while (argv[i] && is_all_n(argv[i]))
 		i++;
@@ -40,8 +35,11 @@ int	mini_echo(int argc, char **argv, char **envp)
 			ft_printf("%s ", argv[i]);
 		i++;
 	}
-	if (!is_all_n(argv[1]))
+	if (argv[1] && !is_all_n(argv[1]))
 		ft_printf("\n");
+	if (!argv[1])
+		ft_printf("\n");
+	d()->last_exit = 0;
 	return (SUCCESS);
 }
 
@@ -221,7 +219,6 @@ void	mini_exit(int argc, char **argv, char **envp)
 	}
 	if (argc > 2)
 	{
-		// todo
 		perror("too many arguments");
 		return ;
 	}
