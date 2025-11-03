@@ -33,5 +33,3 @@ void	close_and_exit(void)
 	close_pipes();
 	exit (1);
 }
-
-

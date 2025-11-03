@@ -88,7 +88,7 @@ t_env_node *find_variable(char *find_me)
 	t_env_node	*node;
 	size_t		key_len;
 
-	node = d()->env;
+	node = d()->env_list;
 	key_len = key_length(find_me);
 	while (node)
 	{

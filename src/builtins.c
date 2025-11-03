@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "minishell.h"
+#include <readline/readline.h>
 
 static int			is_all_n(char *str);
 static void			print_a_la_export(void);
@@ -118,7 +119,7 @@ int	mini_export(int argc, char **argv, char **envp)
 			node->value = strdup(value_of(*argv));
 		argv++;
 	}
-	rebuild_env_array_from_linked_list(d()->env, d()->envp);
+	rebuild_env_array_from_linked_list(d()->env_list, d()->env_array);
 	return (SUCCESS);
 }
 
@@ -137,11 +138,11 @@ static void	print_a_la_export(void)
 	char		empty[1] = "";
 	t_env_node	*look;
 
-	low_current = d()->env->key;
+	low_current = d()->env_list->key;
 	low_previous = empty;
 	while (true)
 	{
-		look = d()->env;
+		look = d()->env_list;
 		low_current = node_z()->key;
 		while (look)
 		{
@@ -162,8 +163,8 @@ static t_env_node	*node_z(void)
 	t_env_node	*node;
 	t_env_node	*biggest;
 
-	node = d()->env;
-	biggest = d()->env;
+	node = d()->env_list;
+	biggest = d()->env_list;
 	while (node)
 	{
 		if (in_alpha_order(biggest->key, node->key))
@@ -202,11 +203,17 @@ int	mini_unset(int argc, char **argv, char **envp)
 	return (SUCCESS);
 }
 
-int	mini_exit(int argc, char **argv, char **envp)
+void	mini_exit(int argc, char **argv, char **envp)
 {
 	(void)argc;
 	(void)argv;
 	(void)envp;
-	printf("I am exit\n");
-	return (SUCCESS);
+	rl_clear_history();
+	free(d()->readline_line);
+	clear_array_of_strings(d()->env_array);
+	clear_all_tokens();
+	clear_env_list(d()->env_list);
+	safer_close(&d()->stored_streams[0]);
+	safer_close(&d()->stored_streams[1]);
+	exit (d()->last_exit);
 }

@@ -96,10 +96,10 @@ static int	run_the_child_at_index(int index)
 		execute_builtin(cmd);
 		exit (SUCCESS);
 	}
-	cmd_path = figure_out_path(cmd->argv[0], d()->envp);
+	cmd_path = figure_out_path(cmd->argv[0], d()->env_array);
 	if (!cmd_path)
 		return (FAIL);
-	execve(cmd_path, cmd->argv, d()->envp);
+	execve(cmd_path, cmd->argv, d()->env_array);
 	return (SUCCESS);
 }
 

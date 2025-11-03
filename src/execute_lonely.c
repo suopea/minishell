@@ -39,8 +39,8 @@ static void	let_the_lonely_child_play(void)
 {
 	char	*command_path;
 
-	command_path = figure_out_path(d()->tokens->argv[0], d()->envp);
-	execve(command_path, d()->tokens->argv, d()->envp);
+	command_path = figure_out_path(d()->tokens->argv[0], d()->env_array);
+	execve(command_path, d()->tokens->argv, d()->env_array);
 }
 
 static void	wait_for_the_lonely_child(pid_t pid)
