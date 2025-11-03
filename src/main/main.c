@@ -23,10 +23,10 @@ int	main(int argc, char **argv, char **envp)
 	d()->env_array = NULL;
 	create_env_linked_list(envp);
 	rebuild_env_array_from_linked_list(d()->env_list, d()->env_array);	
+	d()->last_exit = 0;
 	while (1)
 	{
 		d()->error = 0;
-		d()->last_exit = 0;
 		input = readline("> ");
 		d()->readline_line = input;
 		if (input)
@@ -55,5 +55,4 @@ static int	parsing(char *input)
 		return (SUCCESS);
 	else
 		return (FAIL);
-
 }

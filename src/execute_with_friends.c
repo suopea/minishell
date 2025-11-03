@@ -19,8 +19,8 @@ static void	make_pipe_and_make_the_old_pipe_old(void);
 
 void	make_kids_and_let_them_play(int pipe_count)
 {
-	int	status;
-	int	pid;
+	int		status;
+	pid_t	pid;
 
 	d()->cmd_index = 0;
 	if (pipe(d()->pipe) == -1)
@@ -34,6 +34,7 @@ void	make_kids_and_let_them_play(int pipe_count)
 		if (pid == 0)
 			child_does_child_things(pipe_count);
 		make_pipe_and_make_the_old_pipe_old();
+		d()->last_process = pid;
 		d()->cmd_index++;
 	}
 	close_pipes();

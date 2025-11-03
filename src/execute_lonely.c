@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "minishell.h"
+#include <stdlib.h>
 
 static void	let_the_lonely_child_play(void);
 static void	wait_for_the_lonely_child(pid_t pid);
@@ -48,5 +49,7 @@ static void	wait_for_the_lonely_child(pid_t pid)
 	int	status;
 
 	while (waitpid(pid, &status, 0) == -1)
-	{}
+		continue ;
+	if (WIFEXITED(status))
+		d()->last_exit = WEXITSTATUS(status);
 }
