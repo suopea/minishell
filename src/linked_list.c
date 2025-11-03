@@ -46,13 +46,13 @@ t_token	*append_token(int argc) // todo error
 	new_token = create_token(argc);
 	if (!new_token)
 	{
-		get_data()->error = MALLOC_FAIL;
+		d()->error = MALLOC_FAIL;
 		return (NULL);
 	}
 	t_token *last = get_last_token();
 	if(!last)
 	{
-		get_data()->tokens = new_token;
+		d()->tokens = new_token;
 		return (new_token);
 	}
 	new_token->next = NULL;
@@ -74,10 +74,10 @@ void assert(bool condition)
 
 void	delete_token(t_token *delete_me)
 {
-	t_token *the_tokens = get_data()->tokens;
+	t_token *the_tokens = d()->tokens;
 	t_token *temp;
 	t_token *prev;
-	t_data *data = get_data();
+	t_data *data = d();
 
 	if (the_tokens && the_tokens == delete_me)
 	{
@@ -110,7 +110,7 @@ t_token	*insert_token(t_token *next_to_me, int argc) // todo error
 	new_token = create_token(argc);
 	if (!new_token)
 	{
-		get_data()->error = MALLOC_FAIL;
+		d()->error = MALLOC_FAIL;
 		return (NULL);
 	}
 	new_token->next = next_to_me->next;

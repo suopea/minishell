@@ -6,7 +6,7 @@ void	test(char *str)
 {
 	printf("\033[0;37m|\033[0;0m%s\033[0;37m|\033[0;0m\n", str);
 	tokenize(str);
-	print_tokens(get_data()->tokens, 2);
+	print_tokens(d()->tokens, 2);
 	clear_all_tokens();
 }
 

@@ -5,12 +5,12 @@ void	test(char *str)
 {
 	printf("%s\n", str);
 	tokenize(str);
-	classify_pipes_and_redirects(get_data()->tokens);
+	classify_pipes_and_redirects(d()->tokens);
 	expand_all();
 	split_tokens_with_unquoted_spaces();
-	classify_commands_and_args(get_data()->tokens);
-	remove_quotes_from_all_tokens(get_data()->tokens);
-	print_tokens(get_data()->tokens, 1);
+	classify_commands_and_args(d()->tokens);
+	remove_quotes_from_all_tokens(d()->tokens);
+	print_tokens(d()->tokens, 1);
 	clear_all_tokens();
 }
 
@@ -31,12 +31,12 @@ int	main(void)
 		char *input;
 		input = readline("> ");
 		tokenize(input);
-		classify_pipes_and_redirects(get_data()->tokens);
+		classify_pipes_and_redirects(d()->tokens);
 		expand_all();
 		split_tokens_with_unquoted_spaces();
-		classify_commands_and_args(get_data()->tokens);
-		remove_quotes_from_all_tokens(get_data()->tokens);
-		print_tokens(get_data()->tokens, 1);
+		classify_commands_and_args(d()->tokens);
+		remove_quotes_from_all_tokens(d()->tokens);
+		print_tokens(d()->tokens, 1);
 		clear_all_tokens();
 	}
 }

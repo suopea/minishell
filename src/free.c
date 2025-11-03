@@ -40,7 +40,7 @@ void	clear_array_of_strings(char **array)
 
 void	clear_all_tokens(void)
 {
-	t_token *tokenlist = get_data()->tokens;
+	t_token *tokenlist = d()->tokens;
 	t_token *temp;
 
 	while(tokenlist)
@@ -50,7 +50,7 @@ void	clear_all_tokens(void)
 		tokenlist = tokenlist->next;
 		free_and_null(temp);
 	}
-	t_data *data = get_data();
+	t_data *data = d();
 	data->tokens = NULL;
 }
 

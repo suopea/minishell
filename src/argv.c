@@ -55,7 +55,7 @@ static void	add_argument_to_command(t_token *arg, t_token *cmd)
 	new_argv = ft_calloc(cmd->argc + 1, sizeof(char *));
 	if (!new_argv)
 	{
-		get_data()->error = MALLOC_FAIL;
+		d()->error = MALLOC_FAIL;
 		return ;
 	}
 	copy_argv(cmd->argv, new_argv);
@@ -63,7 +63,7 @@ static void	add_argument_to_command(t_token *arg, t_token *cmd)
 	if (!new_argv[cmd->argc - 1])
 	{
 		clear_array_of_strings(new_argv);
-		get_data()->error = MALLOC_FAIL;
+		d()->error = MALLOC_FAIL;
 		return ;
 	}
 	free(cmd->argv);

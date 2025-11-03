@@ -36,7 +36,7 @@ int	expand_all() // todo error
 {
 	t_token	*token;
 
-	token = get_data()->tokens;
+	token = d()->tokens;
 	while (token && no_problem())
 	{
 		if (token->type != PIPE && token->type != HEREDOC)
@@ -53,13 +53,13 @@ static void	delete_empty_tokens(void)
 {
 	t_token	*token;
 
-	token = get_data()->tokens;
+	token = d()->tokens;
 	while (token)
 	{
 		if (!token->argv[0])
 		{
 			delete_token(token);
-			token = get_data()->tokens;
+			token = d()->tokens;
 		}
 		else
 			token = token->next;
