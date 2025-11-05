@@ -57,6 +57,13 @@ bool	in_alpha_order(char *a, char *b)
 
 bool	is_valid_key(char *key)
 {
-	(void) key;
+	if (!key || key[0] == '\0' || (key[0] >= '0' && key[0] <= '9'))
+		return (NO);
+	while (*key)
+	{
+		if (!isalnum(*key) && *key != '_')
+			return (NO);
+		key++;
+	}
 	return (YES);
 }
