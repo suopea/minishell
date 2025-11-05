@@ -47,6 +47,7 @@ static int	parsing(char *input)
 {
 	if (syntax_is_correct(input)
 		&& tokenize(input)
+		&& more_syntax()
 		&& classify_pipes_and_redirects(d()->tokens)
 		&& expand_all()
 		&& split_tokens_with_unquoted_spaces()

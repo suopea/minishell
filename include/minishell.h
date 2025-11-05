@@ -90,6 +90,7 @@ typedef struct s_data
 
 int						syntax_is_correct(char *str);
 int						tokenize(char *str);
+int						more_syntax(void);
 int						classify_pipes_and_redirects(t_token *token);
 int						expand_all(void);
 int						split_tokens_with_unquoted_spaces(void);
