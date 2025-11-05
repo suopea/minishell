@@ -26,17 +26,18 @@ static bool		is_one_dollar(char *str);
 	- if it's a dollar sign
 		- copy the range between position and lookahead
 		- add lookahead to position, zero lookahead
-		- copy the value of the variable and move position to after the variable name
+		- copy the value of the variable and move position to after the
+			variable name
 	- if it's the end
 		- copy the range between position and lookahead
 
 */
 
-int	expand_all() // todo error
+int	expand_all(void) // todo error
 {
 	t_token	*token;
 
-	token = get_data()->tokens;
+	token = d()->tokens;
 	while (token && no_problem())
 	{
 		if (token->type != PIPE && token->type != HEREDOC)
@@ -53,13 +54,13 @@ static void	delete_empty_tokens(void)
 {
 	t_token	*token;
 
-	token = get_data()->tokens;
+	token = d()->tokens;
 	while (token)
 	{
 		if (!token->argv[0])
 		{
 			delete_token(token);
-			token = get_data()->tokens;
+			token = d()->tokens;
 		}
 		else
 			token = token->next;
@@ -82,7 +83,7 @@ char	*heredoc_expand(char *word)
 	char	*out;
 
 	set_to_zero(&pos, &ahead, &quoted, &out);
-	(void) quoted;
+	(void)quoted;
 	while (word[pos + ahead] && no_problem())
 	{
 		if (is_one_dollar(word + pos + ahead))
@@ -131,7 +132,8 @@ static bool	is_one_dollar(char *str)
 	return (str[0] == '$' && str[1] && str[1] != '$');
 }
 
-static char	*extract_variable_and_append(char *key, char *whole_str, size_t *position) // todo error
+static char	*extract_variable_and_append(char *key, char *whole_str,
+											size_t *position) // todo error
 {
 	char	*name;
 
@@ -143,9 +145,11 @@ static char	*extract_variable_and_append(char *key, char *whole_str, size_t *pos
 	if (problem())
 		return (whole_str);
 	if (mini_getenv(name))
-		whole_str = alloc_append(whole_str, mini_getenv(name), ft_strlen(mini_getenv(name)));
+		whole_str = alloc_append(whole_str, mini_getenv(name),
+				ft_strlen(mini_getenv(name)));
 	else if (!ft_strcmp(name, "?"))
-		whole_str = alloc_append(whole_str, ft_itoa(d()->last_exit), ft_strlen(ft_itoa(d()->last_exit)));
+		whole_str = alloc_append(whole_str, ft_itoa(d()->last_exit),
+				ft_strlen(ft_itoa(d()->last_exit)));
 	free(name);
 	if (problem())
 		return (whole_str);
@@ -158,9 +162,8 @@ static size_t	name_length(char *str)
 	int	len;
 
 	len = 0;
-	while (str[len] != '$' && str[len] != ' '
-		&& str[len] != '\"' && str[len] != '\''
-		&& str[len])
+	while (str[len] != '$' && str[len] != ' ' && str[len] != '\"'
+		&& str[len] != '\'' && str[len])
 		len++;
 	return (len);
 }

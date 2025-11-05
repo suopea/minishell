@@ -16,13 +16,13 @@ static int	parsing(char *input);
 
 int	main(int argc, char **argv, char **envp)
 {
-	char *input;
+	char	*input;
 
 	(void) argc;
 	(void) argv;
 	d()->env_array = NULL;
 	create_env_linked_list(envp);
-	rebuild_env_array_from_linked_list(d()->env_list, d()->env_array);	
+	rebuild_env_array_from_linked_list(d()->env_list, d()->env_array);
 	d()->last_exit = 0;
 	while (1)
 	{
@@ -44,13 +44,13 @@ static int	parsing(char *input)
 {
 	if (syntax_is_correct(input)
 		&& tokenize(input)
-		&& classify_pipes_and_redirects(get_data()->tokens)
+		&& classify_pipes_and_redirects(d()->tokens)
 		&& expand_all()
 		&& split_tokens_with_unquoted_spaces()
-		&& classify_commands_and_args(get_data()->tokens)
-		&& remove_quotes_from_all_tokens(get_data()->tokens)
-		&& combine_command_with_args(get_data()->tokens)
-		&& heredoc(get_data()->tokens)
+		&& classify_commands_and_args(d()->tokens)
+		&& remove_quotes_from_all_tokens(d()->tokens)
+		&& combine_command_with_args(d()->tokens)
+		&& heredoc(d()->tokens)
 	)
 		return (SUCCESS);
 	else

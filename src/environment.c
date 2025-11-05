@@ -12,8 +12,8 @@
 
 #include "minishell.h"
 
-static int	copy_variable_to_node(t_env_node *token, char *pair);
-static size_t env_variable_count(void);
+static int		copy_variable_to_node(t_env_node *token, char *pair);
+static size_t	env_variable_count(void);
 
 int	create_env_linked_list(char **envp)
 {
@@ -29,7 +29,7 @@ int	create_env_linked_list(char **envp)
 			node->next = ft_calloc(1, sizeof(t_env_node));
 			node = node->next;
 		}
-		envp++;	
+		envp++;
 	}
 	return (SUCCESS);
 }
@@ -70,7 +70,7 @@ int	rebuild_env_array_from_linked_list(t_env_node *node, char **array)
 	}
 	*array = NULL;
 	d()->env_array = start;
-	return (SUCCESS);	
+	return (SUCCESS);
 }
 
 void	try_to_find_and_delete_env_node(char *key)
@@ -92,20 +92,22 @@ void	try_to_find_and_delete_env_node(char *key)
 
 void	delete_env_node(t_env_node *delete_me)
 {
-	t_env_node *node = d()->env_list;
-	t_env_node *temp;
-	t_env_node *prev;
-	t_data *data = d();
+	t_env_node	*node;
+	t_env_node	*temp;
+	t_env_node	*prev;
+	t_data		*data;
 
+	node = d()->env_list;
+	data = d();
 	if (node && node == delete_me)
 	{
 		temp = node;
 		data->env_list = node->next;
 		node = NULL;
 	}
-	while(node)
+	while (node)
 	{
-		if(node == delete_me)
+		if (node == delete_me)
 		{
 			temp = node;
 			prev->next = node->next;
@@ -129,7 +131,7 @@ static size_t	env_variable_count(void)
 	while (token)
 	{
 		token = token->next;
-		count++;	
+		count++;
 	}
 	return (count);
 }
@@ -168,7 +170,7 @@ int	key_length(char *pair)
 	return (len);
 }
 
-char *value_of(char *pair)
+char	*value_of(char *pair)
 {
 	if (pair[key_length(pair)])
 		return (pair + key_length(pair) + 1);
@@ -179,7 +181,6 @@ char	*mini_getenv(char *key)
 {
 	t_env_node	*node;
 
-	
 	node = d()->env_list;
 	while (node)
 	{

@@ -5,9 +5,9 @@ void	test(char *str)
 {
 	printf("%s\n", str);
 	tokenize(str);
-	classify_pipes_and_redirects(get_data()->tokens);
+	classify_pipes_and_redirects(d()->tokens);
 	expand_all();
-	print_tokens(get_data()->tokens, 1);
+	print_tokens(d()->tokens, 1);
 	clear_all_tokens();
 }
 
@@ -38,9 +38,9 @@ int	main(void)
 		char *input;
 		input = readline("> ");
 		tokenize(input);
-		classify_pipes_and_redirects(get_data()->tokens);
+		classify_pipes_and_redirects(d()->tokens);
 		expand_all();
-		print_tokens(get_data()->tokens, 1);
+		print_tokens(d()->tokens, 1);
 		clear_all_tokens();
 	}
 }

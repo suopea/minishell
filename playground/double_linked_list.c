@@ -1,5 +1,5 @@
-#include <stdio.h>
 #include <readline/readline.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -8,7 +8,7 @@ typedef struct s_cat
 	char			*name;
 	struct s_cat	*prev;
 	struct s_cat	*next;
-}	t_cat;
+}					t_cat;
 
 t_cat	*find_last(t_cat *cats)
 {
@@ -114,7 +114,7 @@ t_cat	*free_the_last_cat(t_cat *cat)
 	t_cat	*train;
 
 	train = cat;
-	cat->prev->next= NULL;
+	cat->prev->next = NULL;
 	cat = cat->prev;
 	free(train);
 	train = NULL;
@@ -136,7 +136,9 @@ t_cat	*let_the_cat_go(t_cat *cat)
 
 t_cat	*which_cat_is_going(t_cat *cats)
 {
-	char *going = readline("Who's going? ");
+	char	*going;
+
+	going = readline("Who's going? ");
 	if (!find_the_cat(cats, going))
 	{
 		printf("There's no such cat! \n");
@@ -149,8 +151,8 @@ t_cat	*which_cat_is_going(t_cat *cats)
 
 int	main(void)
 {
-	char *the_line;
-	t_cat *cats;
+	char	*the_line;
+	t_cat	*cats;
 
 	cats = NULL;
 	while (1)
@@ -167,5 +169,5 @@ int	main(void)
 }
 
 /*
-* you need to compile with -lreadline
-* */
+ * you need to compile with -lreadline
+ * */

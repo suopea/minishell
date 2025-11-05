@@ -18,12 +18,12 @@
 
 void	clear_array_of_strings(char **array)
 {
-	int i;
+	int	i;
 
 	if (!array)
 		return ;
 	i = 0;
-	while(array[i])
+	while (array[i])
 	{
 		free(array[i]);
 		array[i] = NULL;
@@ -40,17 +40,19 @@ void	clear_array_of_strings(char **array)
 
 void	clear_all_tokens(void)
 {
-	t_token *tokenlist = get_data()->tokens;
-	t_token *temp;
+	t_token	*tokenlist;
+	t_token	*temp;
+	t_data	*data;
 
-	while(tokenlist)
+	tokenlist = d()->tokens;
+	while (tokenlist)
 	{
 		temp = tokenlist;
 		clear_array_of_strings(temp->argv);
 		tokenlist = tokenlist->next;
 		free_and_null(temp);
 	}
-	t_data *data = get_data();
+	data = d();
 	data->tokens = NULL;
 }
 

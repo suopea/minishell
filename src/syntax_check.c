@@ -90,9 +90,9 @@ int	redirect_to_pipe(char *str)
 		toggle_quote(str[i], &quote);
 		if (str[i] == '<' || str[i] == '>')
 		{
-			while(len > 0)
+			while (len > 0)
 			{
-				if(str[len] == '|' && !quote)
+				if (str[len] == '|' && !quote)
 					return (syntax_error(SYNTAX_REDIRECT_TO_PIPE));
 				len--;
 			}
@@ -115,10 +115,10 @@ int	operators_row(char *str)
 		if (*str == '>' || *str == '<')
 		{
 			count++;
-			if (!quote && (count >= 3 || (count >= 2 && isspacee(str[-1])))) 
+			if (!quote && (count >= 3 || (count >= 2 && isspacee(str[-1]))))
 				return (syntax_error(SYNTAX_OPERATORS_ROW));
 		}
-		if((*str == '>' && str[1] == '<') || (*str == '<' && str[1] == '>'))
+		if ((*str == '>' && str[1] == '<') || (*str == '<' && str[1] == '>'))
 			return (syntax_error(SYNTAX_OPERATORS_ROW));
 		else if (*str != '>' && *str != '<' && !isspacee(*str))
 			count = 0;
@@ -183,14 +183,11 @@ int	is_empty(char *str)
 
 int	syntax_is_correct(char *str)
 {
-	if (is_empty(str)
-		|| only_operators(str)
-		|| start_end_with_pipe(str)
+	if (is_empty(str) || only_operators(str) || start_end_with_pipe(str)
 		|| two_pipes(str)
 		|| operators_row(str)
 		// || redirect_to_pipe(str)
-		|| end_redirect(str)
-		|| unclosed_quote(str))
+		|| end_redirect(str) || unclosed_quote(str))
 		return (FAIL);
 	return (SUCCESS);
 }

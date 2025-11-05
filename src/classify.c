@@ -22,7 +22,7 @@ static void	classify_redirect(t_token *token);
 
 int	classify_pipes_and_redirects(t_token *token)
 {
-	t_token *delete_me;
+	t_token	*delete_me;
 
 	while (token)
 	{
@@ -66,7 +66,7 @@ int	classify_commands_and_args(t_token *token)
 
 static void	classify_redirect(t_token *token)
 {
-	char *word;
+	char	*word;
 
 	word = token->argv[0];
 	if (word[0] == '<')
@@ -78,7 +78,7 @@ static void	classify_redirect(t_token *token)
 	}
 	else
 	{
-		if (word[1] == '>')			
+		if (word[1] == '>')
 			token->next->type = APPEND;
 		else
 			token->next->type = OUTFILE;

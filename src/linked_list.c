@@ -12,7 +12,7 @@
 
 #include "minishell.h"
 
-/*	
+/*
 allocate a new token (new node)
 we don't put it into a linked list, only create a token/node
 we don't give any strings to it yet
@@ -20,18 +20,19 @@ allocate argv (but not the strings themselves, only the array of strings)
 create_token will be used by append_token and insert_token
 */
 
-t_token *create_token(int argc)  // todo error
+t_token	*create_token(int argc) // todo error
 {
-	t_token *new_token;
+	t_token	*new_token;
+
 	new_token = malloc(sizeof(t_token));
 	if (!new_token)
 		return (NULL);
 	new_token->type = NO_TYPE;
 	new_token->argc = argc;
-	new_token->argv = calloc(1, sizeof(char*) * (argc + 1));
+	new_token->argv = calloc(1, sizeof(char *) * (argc + 1));
 	if (!new_token->argv)
 	{
-		free (new_token);
+		free(new_token);
 		return (NULL);
 	}
 	new_token->next = NULL;
@@ -42,17 +43,19 @@ t_token *create_token(int argc)  // todo error
 
 t_token	*append_token(int argc) // todo error
 {
-	t_token *new_token;
+	t_token	*new_token;
+	t_token	*last;
+
 	new_token = create_token(argc);
 	if (!new_token)
 	{
-		get_data()->error = MALLOC_FAIL;
+		d()->error = MALLOC_FAIL;
 		return (NULL);
 	}
-	t_token *last = get_last_token();
-	if(!last)
+	last = get_last_token();
+	if (!last)
 	{
-		get_data()->tokens = new_token;
+		d()->tokens = new_token;
 		return (new_token);
 	}
 	new_token->next = NULL;
@@ -64,9 +67,10 @@ t_token	*append_token(int argc) // todo error
  *	- think about what happens if the token to be deleted is
  *		- the only one on the list
  *		- not the only one, but the last one
- *		- not the only one, but the first one (you need to change the pointer in t_data) */
+ *		- not the only one,
+			but the first one (you need to change the pointer in t_data) */
 
-void assert(bool condition)
+void	assert(bool condition)
 {
 	if (!condition)
 		ft_printf("Something bad happened!\n");
@@ -74,20 +78,22 @@ void assert(bool condition)
 
 void	delete_token(t_token *delete_me)
 {
-	t_token *the_tokens = get_data()->tokens;
-	t_token *temp;
-	t_token *prev;
-	t_data *data = get_data();
+	t_token	*the_tokens;
+	t_token	*temp;
+	t_token	*prev;
+	t_data	*data;
 
+	the_tokens = d()->tokens;
+	data = d();
 	if (the_tokens && the_tokens == delete_me)
 	{
 		temp = the_tokens;
 		data->tokens = the_tokens->next;
 		the_tokens = NULL;
 	}
-	while(the_tokens)
+	while (the_tokens)
 	{
-		if(the_tokens == delete_me)
+		if (the_tokens == delete_me)
 		{
 			temp = the_tokens;
 			prev->next = the_tokens->next;
@@ -101,16 +107,17 @@ void	delete_token(t_token *delete_me)
 	free_and_null(temp);
 }
 
-/* create and insert a token in the middle of the list, next to the one given as input*/
+/* create and insert a token in the middle of the list,
+	next to the one given as input*/
 
 t_token	*insert_token(t_token *next_to_me, int argc) // todo error
 {
-	t_token *new_token;
+	t_token	*new_token;
 
 	new_token = create_token(argc);
 	if (!new_token)
 	{
-		get_data()->error = MALLOC_FAIL;
+		d()->error = MALLOC_FAIL;
 		return (NULL);
 	}
 	new_token->next = next_to_me->next;

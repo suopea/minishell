@@ -18,7 +18,7 @@ static void	copy_argv(char **old, char **new);
 int	combine_command_with_args(t_token *token)
 {
 	t_token	*command;
-	t_token *delete_me;
+	t_token	*delete_me;
 
 	while (token && no_problem())
 	{
@@ -48,14 +48,14 @@ int	combine_command_with_args(t_token *token)
 
 static void	add_argument_to_command(t_token *arg, t_token *cmd)
 {
-	char **new_argv;
-	
+	char	**new_argv;
+
 	new_argv = NULL;
 	cmd->argc++;
 	new_argv = ft_calloc(cmd->argc + 1, sizeof(char *));
 	if (!new_argv)
 	{
-		get_data()->error = MALLOC_FAIL;
+		d()->error = MALLOC_FAIL;
 		return ;
 	}
 	copy_argv(cmd->argv, new_argv);
@@ -63,7 +63,7 @@ static void	add_argument_to_command(t_token *arg, t_token *cmd)
 	if (!new_argv[cmd->argc - 1])
 	{
 		clear_array_of_strings(new_argv);
-		get_data()->error = MALLOC_FAIL;
+		d()->error = MALLOC_FAIL;
 		return ;
 	}
 	free(cmd->argv);

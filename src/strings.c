@@ -26,7 +26,7 @@ char	*alloc_append(char *old, char *new, size_t len) // todo error
 	out = ft_calloc(old_len + len + 1, 1);
 	if (!out)
 	{
-		get_data()->error = MALLOC_FAIL;
+		d()->error = MALLOC_FAIL;
 		return (old);
 	}
 	if (old)

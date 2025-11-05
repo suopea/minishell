@@ -8,7 +8,7 @@ int	main(void)
 		char *input;
 		input = readline("> ");
 		tokenize(input);
-		print_tokens(get_data()->tokens, 1);
+		print_tokens(d()->tokens, 1);
 		clear_all_tokens();
 	}
 }

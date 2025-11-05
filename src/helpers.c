@@ -17,9 +17,9 @@ int	is_blank(char c)
 	return (c == ' ' || c == '\t' || c == '\n');
 }
 
-int is_operator(char c)
+int	is_operator(char c)
 {
-	return(!!ft_strchr("<>|", c));
+	return (!!ft_strchr("<>|", c));
 }
 
 int	maybe_toggle_quote(char c, char *quote)
@@ -36,4 +36,3 @@ int	maybe_toggle_quote(char c, char *quote)
 	}
 	return (0);
 }
-
