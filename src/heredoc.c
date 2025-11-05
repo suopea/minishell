@@ -62,6 +62,13 @@ int	write_in_file(char *delimiter, int fd)
 	return (SUCCESS);
 }
 
+static void	replace_old_stdin(int old_stdin)
+{
+	if (dup2(old_stdin, STDIN) == -1)
+		perror("dup2");
+	safer_close(&old_stdin);
+}
+
 int	heredoc(t_token *token)
 {
 	int		fd;
@@ -79,10 +86,16 @@ int	heredoc(t_token *token)
 		{
 			file_name = gene_heredoc_file_name();
 			if (file_name == NULL)
+			{
+				replace_old_stdin(old_stdin);
 				return (FAIL);
+			}
 			fd = open(file_name, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 			if (fd == -1)
+			{
+				replace_old_stdin(old_stdin);
 				return (FAIL);
+			}
 			while (write_in_file(token->argv[0], fd))
 				;
 			close(fd);
@@ -91,13 +104,9 @@ int	heredoc(t_token *token)
 		}
 		token = token->next;
 	}
-	close(old_stdin);
 	if (d()->heredoc_interrupted)
-	{
-		if (dup2(old_stdin, STDIN) == -1)
-			perror("dup2");
-		return (FAIL);
-	}
+		replace_old_stdin(old_stdin);
+	safer_close(&old_stdin);
 	if (no_problem())
 		return (SUCCESS);
 	return (FAIL);
