@@ -48,7 +48,8 @@ int	write_in_file(char *delimiter, int fd)
 		quoted = NO;
 	remove_quotes(delimiter);
 	input = readline("heredoc> ");
-	if (input == NULL || ft_strcmp(input, delimiter) == 0)
+	if (input == NULL || ft_strcmp(input, delimiter) == 0
+		|| d()->heredoc_interrupted)
 	{
 		free_and_null(input);
 		return (FAIL);
@@ -65,8 +66,14 @@ int	heredoc(t_token *token)
 {
 	int		fd;
 	char	*file_name;
+	int		old_stdin;
 
-	while (token)
+	install_heredoc_signal_handler();
+	d()->heredoc_interrupted = false;
+	old_stdin = dup(STDIN);
+	if (old_stdin < 0)
+		return (FAIL);
+	while (token && !d()->heredoc_interrupted)
 	{
 		if (token->type == HEREDOC)
 		{
@@ -83,6 +90,16 @@ int	heredoc(t_token *token)
 			token->argv[0] = file_name;
 		}
 		token = token->next;
+	}
+	if (d()->heredoc_interrupted)
+	{
+		if (dup2(old_stdin, STDIN) == -1)
+		{
+			perror("dup2");
+			close(old_stdin);
+			return (FAIL);
+		}
+		close(old_stdin);
 	}
 	if (no_problem())
 		return (SUCCESS);

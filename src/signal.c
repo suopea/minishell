@@ -15,6 +15,19 @@
 
 static void	interrupt_handler(int signal);
 
+static void	heredoc_signal_handler(int signal)
+{
+	(void)signal;
+	close(STDIN);
+	d()->heredoc_interrupted = true;
+}
+
+void	install_heredoc_signal_handler(void)
+{
+	signal(SIGINT, heredoc_signal_handler);
+	signal(SIGQUIT, SIG_IGN);
+}
+
 void	init_signal_handlers(void)
 {
 	signal(SIGINT, interrupt_handler);

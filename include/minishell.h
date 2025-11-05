@@ -162,6 +162,7 @@ void					delete_env_node(t_env_node *delete_me);
 void					ignore_signals(void);
 void					restore_default_signal_handlers(void);
 void					init_signal_handlers(void);
+void					install_heredoc_signal_handler(void);
 
 /* errors */
 
