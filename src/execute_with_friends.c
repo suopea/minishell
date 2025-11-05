@@ -110,7 +110,7 @@ static int	run_the_child_at_index(int index)
 	if (!cmd_path)
 	{
 		d()->last_exit = 127;
-		perror("command not found");
+		perror(cmd->argv[0]);
 		free_all_and_exit();
 	}
 	execve(cmd_path, cmd->argv, d()->env_array);

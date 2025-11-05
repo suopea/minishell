@@ -44,7 +44,7 @@ static void	let_the_lonely_child_play(void)
 	if (!command_path)
 	{
 		d()->last_exit = 127;
-		perror("command not found");
+		perror(d()->tokens->argv[0]);
 		free_all_and_exit();
 	}
 	execve(command_path, d()->tokens->argv, d()->env_array);
