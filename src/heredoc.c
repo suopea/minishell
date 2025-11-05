@@ -114,6 +114,13 @@ int	heredoc(t_token *token)
 
 void	remove_heredoc_files(t_token *token)
 {
-	(void)token;
-	//remove
+	while (token)
+	{
+		if (token->type == HEREDOC && token->argv[0])
+		{
+			if (unlink(token->argv[0]) == -1)
+				perror("unlink heredoc file failed");
+		}
+		token = token->next;
+	}
 }
