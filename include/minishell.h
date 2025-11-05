@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 10:22:54 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/01 15:48:19 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/05 12:50:35 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,9 @@
 # include <readline/history.h>
 # include <readline/readline.h>
 # include <stdbool.h>
+# include <signal.h>
 # include <sys/wait.h>
+# include <errno.h>
 
 # define SUCCESS 1
 # define FAIL 0
@@ -26,6 +28,7 @@
 # define BUTT 0
 # define STDIN 0
 # define STDOUT 1
+# define STDERR 2
 # define YES 1
 # define NO 0
 
@@ -49,6 +52,7 @@ typedef enum e_error
 	PIPE_FAIL,
 	DUP_FAIL,
 	OPEN_FAIL,
+	INTERRUPTED,
 }						t_error;
 
 typedef struct s_token
@@ -74,6 +78,7 @@ typedef struct s_data
 	t_error				error;
 	int					cmd_index;
 	int					last_process;
+	bool				heredoc_interrupted;
 	int					old_butt;
 	int					pipe[2];
 	int					stored_streams[2];
@@ -85,6 +90,7 @@ typedef struct s_data
 
 int						syntax_is_correct(char *str);
 int						tokenize(char *str);
+int						more_syntax(void);
 int						classify_pipes_and_redirects(t_token *token);
 int						expand_all(void);
 int						split_tokens_with_unquoted_spaces(void);
@@ -152,6 +158,13 @@ char					*mini_getenv(char *key);
 void					try_to_find_and_delete_env_node(char *key);
 void					delete_env_node(t_env_node *delete_me);
 
+/* signals */
+
+void					ignore_signals(void);
+void					restore_default_signal_handlers(void);
+void					init_signal_handlers(void);
+void					install_heredoc_signal_handler(void);
+
 /* errors */
 
 int						no_problem(void);
@@ -160,6 +173,7 @@ int						problem(void);
 /* files */
 
 void					safer_close(int *fd);
+void					remove_heredoc_files(t_token *token);
 
 /* strings */
 char					*alloc_append(char *old, char *new, size_t len);

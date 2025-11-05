@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 14:24:13 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/01 16:08:06 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/05 11:08:21 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,17 +20,20 @@ int	main(int argc, char **argv, char **envp)
 
 	(void) argc;
 	(void) argv;
+	rl_catch_signals = 0;
 	d()->env_array = NULL;
 	create_env_linked_list(envp);
 	rebuild_env_array_from_linked_list(d()->env_list, d()->env_array);
 	d()->last_exit = 0;
 	while (1)
 	{
+		init_signal_handlers();
 		d()->error = 0;
 		input = readline("> ");
 		d()->readline_line = input;
-		if (input)
-			add_history(input);
+		if (!input)
+			free_all_and_exit();
+		add_history(input);
 		if (parsing(input) && d()->tokens)
 			execute();
 		clear_all_tokens();
@@ -44,6 +47,7 @@ static int	parsing(char *input)
 {
 	if (syntax_is_correct(input)
 		&& tokenize(input)
+		&& more_syntax()
 		&& classify_pipes_and_redirects(d()->tokens)
 		&& expand_all()
 		&& split_tokens_with_unquoted_spaces()

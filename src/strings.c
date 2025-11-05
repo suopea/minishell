@@ -61,7 +61,7 @@ bool	is_valid_key(char *key)
 		return (NO);
 	while (*key)
 	{
-		if (!isalnum(*key) && *key != '_')
+		if (!ft_isalnum(*key) && *key != '_')
 			return (NO);
 		key++;
 	}

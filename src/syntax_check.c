@@ -10,9 +10,28 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 #include "minishell.h"
 #include <stdbool.h>
 #include <threads.h>
+
+int	more_syntax(void)
+{
+	t_token	*token;
+
+	token = d()->tokens;
+	while (token)
+	{
+		if (is_operator(token->argv[0][0]) && token->next->argv[0][0] == '|')
+		{
+			ft_putstr_fd("pipe after operator\n", STDERR);
+			return (FAIL);
+		}
+		token = token->next;
+	}
+	return (SUCCESS);
+}
+
 
 int	syntax_error(char *str)
 {

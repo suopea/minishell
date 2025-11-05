@@ -124,6 +124,7 @@ static char	*maybe_expand_token(char *word) // todo error
 	}
 	if (no_problem())
 		out = alloc_append(out, word + pos, ahead);
+	free(word);
 	return (out);
 }
 

@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 10:28:00 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/10/17 10:29:21 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/05 12:43:29 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ void	execute_lonely_command(void)
 	}
 	else if (pid == 0)
 	{
+		restore_default_signal_handlers();
 		apply_redirections_to_cmd_at(0);
 		let_the_lonely_child_play();
 	}
@@ -54,8 +55,20 @@ static void	wait_for_the_lonely_child(pid_t pid)
 {
 	int	status;
 
+	ignore_signals();
 	while (waitpid(pid, &status, 0) == -1)
 		continue ;
 	if (WIFEXITED(status))
 		d()->last_exit = WEXITSTATUS(status);
+	else if (WIFSIGNALED(status))
+	{
+		if (WTERMSIG(status) == SIGQUIT)
+			write(STDERR, "Quit (core dumped)\n", 20);
+		else if (WTERMSIG(status) == SIGINT)
+			write(STDERR, "\n", 1);
+		d()->last_exit = WTERMSIG(status) + 128;
+	}
+	else
+		d()->last_exit = 1;
+	init_signal_handlers();
 }
