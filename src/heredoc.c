@@ -111,3 +111,9 @@ int	heredoc(t_token *token)
 		return (SUCCESS);
 	return (FAIL);
 }
+
+void	remove_heredoc_files(t_token *token)
+{
+	(void)token;
+	//remove
+}

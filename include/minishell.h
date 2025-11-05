@@ -173,6 +173,7 @@ int						problem(void);
 /* files */
 
 void					safer_close(int *fd);
+void					remove_heredoc_files(t_token *token);
 
 /* strings */
 char					*alloc_append(char *old, char *new, size_t len);
