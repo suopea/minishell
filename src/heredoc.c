@@ -94,12 +94,9 @@ int	heredoc(t_token *token)
 	if (d()->heredoc_interrupted)
 	{
 		if (dup2(old_stdin, STDIN) == -1)
-		{
 			perror("dup2");
-			close(old_stdin);
-			return (FAIL);
-		}
 		close(old_stdin);
+		return (FAIL);
 	}
 	if (no_problem())
 		return (SUCCESS);
