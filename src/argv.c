@@ -76,6 +76,6 @@ static void	copy_argv(char **old, char **new)
 	{
 		*new = *old;
 		old++;
-		new ++;
+		new++;
 	}
 }
