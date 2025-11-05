@@ -40,20 +40,18 @@ void	clear_array_of_strings(char **array)
 
 void	clear_all_tokens(void)
 {
-	t_token	*tokenlist;
+	t_token	*token;
 	t_token	*temp;
-	t_data	*data;
 
-	tokenlist = d()->tokens;
-	while (tokenlist)
+	token = d()->tokens;
+	while (token)
 	{
-		temp = tokenlist;
+		temp = token;
 		clear_array_of_strings(temp->argv);
-		tokenlist = tokenlist->next;
+		token = token->next;
 		free_and_null(temp);
 	}
-	data = d();
-	data->tokens = NULL;
+	d()->tokens = NULL;
 }
 
 void	clear_env_list(t_env_node *node)

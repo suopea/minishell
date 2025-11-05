@@ -91,11 +91,11 @@ int	heredoc(t_token *token)
 		}
 		token = token->next;
 	}
+	close(old_stdin);
 	if (d()->heredoc_interrupted)
 	{
 		if (dup2(old_stdin, STDIN) == -1)
 			perror("dup2");
-		close(old_stdin);
 		return (FAIL);
 	}
 	if (no_problem())
