@@ -78,6 +78,7 @@ typedef struct s_data
 	t_error				error;
 	int					cmd_index;
 	int					last_process;
+	bool				heredoc_interrupted;
 	int					old_butt;
 	int					pipe[2];
 	int					stored_streams[2];

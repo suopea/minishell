@@ -50,14 +50,14 @@ int	write_in_file(char *delimiter, int fd)
 	input = readline("heredoc> ");
 	if (input == NULL || ft_strcmp(input, delimiter) == 0)
 	{
-		free(input);
+		free_and_null(input);
 		return (FAIL);
 	}
 	if (!quoted)
 		input = heredoc_expand(input);
 	write(fd, input, ft_strlen(input));
 	write(fd, "\n", 1);
-	free(input);
+	free_and_null(input);
 	return (SUCCESS);
 }
 
@@ -79,7 +79,7 @@ int	heredoc(t_token *token)
 			while (write_in_file(token->argv[0], fd))
 				;
 			close(fd);
-			free(token->argv[0]);
+			free_and_null(token->argv[0]);
 			token->argv[0] = file_name;
 		}
 		token = token->next;
