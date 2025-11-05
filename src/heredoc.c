@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 15:54:29 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/10/02 15:55:08 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/05 10:36:00 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,5 +84,7 @@ int	heredoc(t_token *token)
 		}
 		token = token->next;
 	}
-	return (SUCCESS);
+	if (no_problem())
+		return (SUCCESS);
+	return (FAIL);
 }
