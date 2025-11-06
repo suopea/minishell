@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 15:54:38 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/01 11:07:32 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/06 14:20:48 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,7 +131,7 @@ static char	*maybe_expand_token(char *word) // todo error
 static bool	is_legit_key(char *str)
 {
 	return (str[0] == '$' && str[1] && str[1] != '$'
-			&& str[1] != '\'' && str[1] != '\"');
+			&& str[1] != '\'' && str[1] != '\"' && str[1] != ' ');
 }
 
 static char	*extract_variable_and_append(char *key, char *whole_str,
