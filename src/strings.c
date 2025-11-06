@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/01 11:06:32 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/01 11:07:00 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/06 12:20:51 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,13 +57,26 @@ bool	in_alpha_order(char *a, char *b)
 
 bool	is_valid_key(char *key)
 {
-	if (!key || key[0] == '\0' || (key[0] >= '0' && key[0] <= '9'))
+	if (!key || key[0] == '\0' || (key[0] >= '0' && key[0] <= '9') || *key == '=')
 		return (NO);
-	while (*key)
+	while (*key && *key != '=')
 	{
 		if (!ft_isalnum(*key) && *key != '_')
 			return (NO);
 		key++;
+	}
+	return (YES);
+}
+
+bool	is_a_number(char *str)
+{
+	if (*str == '-' || *str == '+')
+		str++;
+	while (*str)
+	{
+		if (!ft_isdigit(*str))
+			return (NO);
+		str++;
 	}
 	return (YES);
 }

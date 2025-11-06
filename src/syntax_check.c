@@ -10,12 +10,39 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
 #include "minishell.h"
-#include <stdbool.h>
-#include <threads.h>
 
-int	more_syntax(void)
+static int	syntax_error(char *str);
+int			is_space(char c);
+void		toggle_quote(char c, char *quote);
+int			unclosed_quote(char *str);
+int			end_redirect(char *str);
+int			operators_row(char *str);
+int			two_pipes(char *str);
+int			start_end_with_pipe(char *str);
+int			only_operators(char *str);
+int			is_empty(char *str);
+
+int	syntax_is_correct(char *str)
+{
+	if (is_empty(str) || only_operators(str) || start_end_with_pipe(str)
+		|| two_pipes(str)
+		|| operators_row(str)
+		|| end_redirect(str) || unclosed_quote(str))
+		return (FAIL);
+	return (SUCCESS);
+}
+
+static int	syntax_error(char *str)
+{
+	ft_putstr_fd("syntax error: ", STDERR);
+	ft_putstr_fd(str, STDERR);
+	ft_putstr_fd("\n", STDERR);
+	d()->last_exit = 2;
+	return (1);
+}
+
+int	check_redirect_to_pipe(void)
 {
 	t_token	*token;
 
@@ -23,23 +50,13 @@ int	more_syntax(void)
 	while (token)
 	{
 		if (is_operator(token->argv[0][0]) && token->next->argv[0][0] == '|')
-		{
-			ft_putstr_fd("pipe after operator\n", STDERR);
-			return (FAIL);
-		}
+			return (syntax_error(SYNTAX_REDIRECT_TO_PIPE));
 		token = token->next;
 	}
 	return (SUCCESS);
 }
 
-
-int	syntax_error(char *str)
-{
-	ft_printf("syntax error: %s\n\n", str);
-	return (1);
-}
-
-int	isspacee(char c)
+int	is_space(char c)
 {
 	if (c == ' ' || c == '\t')
 		return (1);
@@ -88,36 +105,10 @@ int	end_redirect(char *str)
 	while (*str)
 		str++;
 	str--;
-	while (str > ori && isspacee(*str))
+	while (str > ori && is_space(*str))
 		str--;
 	if (*str == '<' || *str == '>')
 		return (syntax_error(SYNTAX_END_REDIRECT));
-	return (0);
-}
-
-int	redirect_to_pipe(char *str)
-{
-	int		i;
-	char	quote;
-	int		len;
-
-	i = 0;
-	quote = 0;
-	len = ft_strlen(str);
-	while (str[i])
-	{
-		toggle_quote(str[i], &quote);
-		if (str[i] == '<' || str[i] == '>')
-		{
-			while (len > 0)
-			{
-				if (str[len] == '|' && !quote)
-					return (syntax_error(SYNTAX_REDIRECT_TO_PIPE));
-				len--;
-			}
-		}
-		i++;
-	}
 	return (0);
 }
 
@@ -134,12 +125,12 @@ int	operators_row(char *str)
 		if (*str == '>' || *str == '<')
 		{
 			count++;
-			if (!quote && (count >= 3 || (count >= 2 && isspacee(str[-1]))))
+			if (!quote && (count >= 3 || (count >= 2 && is_space(str[-1]))))
 				return (syntax_error(SYNTAX_OPERATORS_ROW));
 		}
 		if ((*str == '>' && str[1] == '<') || (*str == '<' && str[1] == '>'))
 			return (syntax_error(SYNTAX_OPERATORS_ROW));
-		else if (*str != '>' && *str != '<' && !isspacee(*str))
+		else if (*str != '>' && *str != '<' && !is_space(*str))
 			count = 0;
 		str++;
 	}
@@ -200,13 +191,3 @@ int	is_empty(char *str)
 	return (0);
 }
 
-int	syntax_is_correct(char *str)
-{
-	if (is_empty(str) || only_operators(str) || start_end_with_pipe(str)
-		|| two_pipes(str)
-		|| operators_row(str)
-		// || redirect_to_pipe(str)
-		|| end_redirect(str) || unclosed_quote(str))
-		return (FAIL);
-	return (SUCCESS);
-}

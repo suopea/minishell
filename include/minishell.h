@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 10:22:54 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/05 12:50:35 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/06 12:31:09 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,7 +90,7 @@ typedef struct s_data
 
 int						syntax_is_correct(char *str);
 int						tokenize(char *str);
-int						more_syntax(void);
+int						check_redirect_to_pipe(void);
 int						classify_pipes_and_redirects(t_token *token);
 int						expand_all(void);
 int						split_tokens_with_unquoted_spaces(void);
@@ -101,13 +101,13 @@ int						combine_command_with_args(t_token *token);
 
 /* builtins */
 
-int						mini_echo(int argc, char **argv, char **envp);
-int						mini_cd(int argc, char **argv, char **envp);
+int						mini_echo(char **argv);
+int						mini_cd(int argc, char **argv);
 int						mini_pwd(int argc, char **argv, char **envp);
-int						mini_env(int argc, char **argv, char **envp);
-int						mini_export(int argc, char **argv, char **envp);
-int						mini_unset(int argc, char **argv, char **envp);
-void					mini_exit(int argc, char **argv, char **envp);
+int						mini_env(char **envp);
+int						mini_export(int argc, char **argv);
+int						mini_unset(char **argv);
+void					mini_exit(int argc, char **argv);
 int						is_builtin(char *command);
 int						execute_builtin(t_token *token);
 
@@ -169,6 +169,8 @@ void					install_heredoc_signal_handler(void);
 
 int						no_problem(void);
 int						problem(void);
+int						print_error_and_set_exit(
+							char *a, char *b, char *c, int exit);
 
 /* files */
 
@@ -183,6 +185,7 @@ int						maybe_toggle_quote(char c, char *quote);
 void					remove_quotes(char *str);
 bool					in_alpha_order(char *a, char *b);
 bool					is_valid_key(char *key);
+bool					is_a_number(char *str);
 
 /* expansion */
 

@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/31 11:09:36 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/10/31 12:13:45 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/06 12:33:40 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,19 +31,19 @@ static int	choose_and_run_builtin(t_token *token)
 
 	cmd = token->argv[0];
 	if (!ft_strcmp(cmd, "echo"))
-		return (mini_echo(token->argc, token->argv, d()->env_array));
+		return (mini_echo(token->argv));
 	else if (!ft_strcmp(cmd, "cd"))
-		return (mini_cd(token->argc, token->argv, d()->env_array));
+		return (mini_cd(token->argc, token->argv));
 	else if (!ft_strcmp(cmd, "pwd"))
 		return (mini_pwd(token->argc, token->argv, d()->env_array));
 	else if (!ft_strcmp(cmd, "env"))
-		return (mini_env(token->argc, token->argv, d()->env_array));
+		return (mini_env(d()->env_array));
 	else if (!ft_strcmp(cmd, "export"))
-		return (mini_export(token->argc, token->argv, d()->env_array));
+		return (mini_export(token->argc, token->argv));
 	else if (!ft_strcmp(cmd, "unset"))
-		return (mini_unset(token->argc, token->argv, d()->env_array));
+		return (mini_unset(token->argv));
 	else if (!ft_strcmp(cmd, "exit"))
-		mini_exit(token->argc, token->argv, d()->env_array);
+		mini_exit(token->argc, token->argv);
 	return (FAIL);
 }
 

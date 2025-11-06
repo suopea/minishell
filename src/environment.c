@@ -181,6 +181,8 @@ char	*mini_getenv(char *key)
 {
 	t_env_node	*node;
 
+	if (!key)
+		return (NULL);
 	node = d()->env_list;
 	while (node)
 	{
