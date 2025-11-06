@@ -69,11 +69,34 @@ static void	replace_old_stdin(int old_stdin)
 	safer_close(&old_stdin);
 }
 
-int	heredoc(t_token *token)
+int	do_heredoc_thing(t_token *token, int old_stdin)
 {
 	int		fd;
 	char	*file_name;
-	int		old_stdin;
+
+	file_name = gene_heredoc_file_name();
+	if (file_name == NULL)
+	{
+		replace_old_stdin(old_stdin);
+		return (FAIL);
+	}
+	fd = open(file_name, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+	if (fd == -1)
+	{
+		replace_old_stdin(old_stdin);
+		return (FAIL);
+	}
+	while (write_in_file(token->argv[0], fd))
+		;
+	close(fd);
+	free_and_null(token->argv[0]);
+	token->argv[0] = file_name;
+	return (SUCCESS);
+}
+
+int	heredoc(t_token *token)
+{
+	int	old_stdin;
 
 	install_heredoc_signal_handler();
 	d()->heredoc_interrupted = false;
@@ -83,25 +106,7 @@ int	heredoc(t_token *token)
 	while (token && !d()->heredoc_interrupted)
 	{
 		if (token->type == HEREDOC)
-		{
-			file_name = gene_heredoc_file_name();
-			if (file_name == NULL)
-			{
-				replace_old_stdin(old_stdin);
-				return (FAIL);
-			}
-			fd = open(file_name, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-			if (fd == -1)
-			{
-				replace_old_stdin(old_stdin);
-				return (FAIL);
-			}
-			while (write_in_file(token->argv[0], fd))
-				;
-			close(fd);
-			free_and_null(token->argv[0]);
-			token->argv[0] = file_name;
-		}
+			do_heredoc_thing(token, old_stdin);
 		token = token->next;
 	}
 	if (d()->heredoc_interrupted)
@@ -114,6 +119,13 @@ int	heredoc(t_token *token)
 
 void	remove_heredoc_files(t_token *token)
 {
-	(void)token;
-	//remove
+	while (token)
+	{
+		if (token->type == HEREDOC && token->argv[0])
+		{
+			if (unlink(token->argv[0]) == -1)
+				perror("unlink heredoc file failed");
+		}
+		token = token->next;
+	}
 }
