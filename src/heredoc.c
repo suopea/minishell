@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 15:54:29 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/05 10:36:00 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/06 12:46:07 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ static void	replace_old_stdin(int old_stdin)
 	safer_close(&old_stdin);
 }
 
-int	do_heredoc_thing(t_token *token, int old_stdin)
+static int	do_heredoc_thing(t_token *token, int old_stdin)
 {
 	int		fd;
 	char	*file_name;

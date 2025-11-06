@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 11:38:53 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/10/17 11:40:46 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/06 12:46:35 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,7 @@ void	free_all_and_exit(void)
 {
 	rl_clear_history();
 	free(d()->readline_line);
+	remove_heredoc_files(d()->tokens);
 	clear_array_of_strings(d()->env_array);
 	clear_all_tokens();
 	clear_env_list(d()->env_list);

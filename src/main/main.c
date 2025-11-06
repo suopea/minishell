@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 14:24:13 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/05 11:08:21 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/06 12:46:27 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,7 @@ int	main(int argc, char **argv, char **envp)
 		if (parsing(input) && d()->tokens)
 			execute();
 		clear_all_tokens();
+		remove_heredoc_files(d()->tokens);
 		free(input);
 		if (problem())
 			perror("error");
