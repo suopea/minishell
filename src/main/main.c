@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 14:24:13 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/06 14:16:47 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/06 14:59:47 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,11 +20,11 @@ int	main(int argc, char **argv, char **envp)
 
 	(void) argc;
 	(void) argv;
+	(void) envp;
 	rl_catch_signals = 0;
-	d()->env_array = NULL;
+	ft_bzero(d(), sizeof(t_data));
 	create_env_linked_list(envp);
 	rebuild_env_array_from_linked_list(d()->env_list, d()->env_array);
-	d()->last_exit = 0;
 	while (1)
 	{
 		init_signal_handlers();

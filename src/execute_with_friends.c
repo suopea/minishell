@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 10:29:34 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/05 13:02:47 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/06 14:33:31 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,10 +53,7 @@ static void	adult_waits_for_the_last_child(void)
 	{
 		fresh_corpse = waitpid(-1, &status, 0);
 		if (fresh_corpse == -1 && errno != EINTR)
-		{
-			d()->last_exit = 1;
 			return ;
-		}
 		if (fresh_corpse == d()->last_process)
 		{
 			if (WIFEXITED(status))

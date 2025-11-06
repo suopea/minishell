@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 10:22:54 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/06 12:45:13 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/06 15:12:29 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,7 +103,7 @@ int						combine_command_with_args(t_token *token);
 
 int						mini_echo(char **argv);
 int						mini_cd(int argc, char **argv);
-int						mini_pwd(int argc, char **argv, char **envp);
+int						mini_pwd(void);
 int						mini_env(char **envp);
 int						mini_export(int argc, char **argv);
 int						mini_unset(char **argv);
