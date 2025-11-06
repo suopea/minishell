@@ -64,6 +64,8 @@ int	mini_cd(int argc, char **argv)
 
 	if (argc > 2)
 		return (print_error_and_set_exit("cd: too many arguments", NULL, NULL, 1));
+	if (access(argv[1], F_OK) != 0)
+		return (print_error_and_set_exit("cd", argv[1], "No such file or directory", 1));
 	if (!argv[1])
 	{
 		home_dir = mini_getenv("HOME");
