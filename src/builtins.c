@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/31 10:55:13 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/01 16:10:34 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/06 11:59:48 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,13 +113,18 @@ int	mini_export(int argc, char **argv, char **envp)
 	argv++;
 	while (*argv)
 	{
-		node = find_variable(*argv);
-		if (node && value_of(*argv))
-			free_and_null(node->value);
+		if (is_valid_key(*argv))
+		{
+			node = find_variable(*argv);
+			if (node && value_of(*argv))
+				free_and_null(node->value);
+			else
+				node = create_variable(*argv);
+			if (value_of(*argv))
+				node->value = ft_strdup(value_of(*argv));
+		}
 		else
-			node = create_variable(*argv);
-		if (value_of(*argv))
-			node->value = strdup(value_of(*argv));
+			print_error_and_set_exit("export: \'", *argv, "\' not a valid identifier", 1);	
 		argv++;
 	}
 	rebuild_env_array_from_linked_list(d()->env_list, d()->env_array);

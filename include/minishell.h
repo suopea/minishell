@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 10:22:54 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/05 12:50:35 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/06 11:57:34 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -169,6 +169,8 @@ void					install_heredoc_signal_handler(void);
 
 int						no_problem(void);
 int						problem(void);
+int						print_error_and_set_exit(
+							char *a, char *b, char *c, int exit);
 
 /* files */
 
