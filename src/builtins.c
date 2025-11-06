@@ -156,7 +156,10 @@ static void	print_a_la_export(void)
 		}
 		if (low_current == low_previous)
 			break ;
-		ft_printf("declare -x %s=%s\n", low_current, mini_getenv(low_current));
+		if (!mini_getenv(low_current))
+			ft_printf("declare -x %s=\"\"\n", low_current);
+		else
+			ft_printf("declare -x %s=\"%s\"\n", low_current, mini_getenv(low_current));
 		low_previous = low_current;
 	}
 }
