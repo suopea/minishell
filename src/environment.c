@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/01 10:46:34 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/01 16:10:31 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/06 14:58:35 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@ int	create_env_linked_list(char **envp)
 {
 	t_env_node	*node;
 
+	if (!*envp)
+		return (SUCCESS);
 	d()->env_list = ft_calloc(1, sizeof(t_env_node));
 	node = d()->env_list;
 	while (*envp)
@@ -39,10 +41,18 @@ t_env_node	*create_variable(char *pair)
 	t_env_node	*node;
 
 	node = d()->env_list;
-	while (node->next)
+	if (node)
+	{
+		while (node->next)
+			node = node->next;
+		node->next = ft_calloc(1, sizeof(t_env_node));
 		node = node->next;
-	node->next = ft_calloc(1, sizeof(t_env_node));
-	node = node->next;
+	}
+	else
+	{
+		node = ft_calloc(1, sizeof(t_env_node));
+		d()->env_list = node;	
+	}
 	node->key = alloc_append(NULL, pair, key_length(pair));
 	return (node);
 }

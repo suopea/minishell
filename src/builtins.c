@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/31 10:55:13 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/06 12:37:40 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/06 14:45:22 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,7 +95,8 @@ int	mini_export(int argc, char **argv)
 	d()->last_exit = 0;
 	if (argc == 1)
 	{
-		print_a_la_export();
+		if (d()->env_list)
+			print_a_la_export();
 		return (SUCCESS);
 	}
 	argv++;
