@@ -48,7 +48,7 @@ static int	is_all_n(char *str)
 	int	i;
 
 	i = 1;
-	if (str[0] != '-')
+	if (str[0] != '-' || !str[1])
 		return (0);
 	while (str[i])
 	{
