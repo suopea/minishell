@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/31 10:55:13 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/06 14:45:22 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/06 15:23:44 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -174,27 +174,25 @@ static t_env_node	*node_z(void)
 	return (biggest);
 }
 
-int	mini_pwd(int argc, char **argv, char **envp)
+int	mini_pwd(void)
 {
 	char	*pwd;
 
-	(void)argc;
-	(void)argv;
-	(void)envp;
 	pwd = getcwd(NULL, 0);
+	d()->last_exit = 0;
 	if (pwd)
+	{
 		ft_printf("%s\n", pwd);
+		free(pwd);
+	}
 	else
 	{
-		pwd = mini_getenv(argv[1]);
+		pwd = mini_getenv("PWD");
 		if (pwd)
 			ft_printf("%s\n", pwd);
+		else
+			d()->last_exit = 1;
 	}
-	if (pwd)
-		d()->last_exit = 0;
-	else
-		d()->last_exit = 1;
-	free(pwd);
 	return (SUCCESS);
 }
 
