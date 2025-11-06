@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 10:22:54 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/06 11:57:34 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/06 12:31:09 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,13 +101,13 @@ int						combine_command_with_args(t_token *token);
 
 /* builtins */
 
-int						mini_echo(int argc, char **argv, char **envp);
-int						mini_cd(int argc, char **argv, char **envp);
+int						mini_echo(char **argv);
+int						mini_cd(int argc, char **argv);
 int						mini_pwd(int argc, char **argv, char **envp);
-int						mini_env(int argc, char **argv, char **envp);
-int						mini_export(int argc, char **argv, char **envp);
-int						mini_unset(int argc, char **argv, char **envp);
-void					mini_exit(int argc, char **argv, char **envp);
+int						mini_env(char **envp);
+int						mini_export(int argc, char **argv);
+int						mini_unset(char **argv);
+void					mini_exit(int argc, char **argv);
 int						is_builtin(char *command);
 int						execute_builtin(t_token *token);
 
@@ -185,6 +185,7 @@ int						maybe_toggle_quote(char c, char *quote);
 void					remove_quotes(char *str);
 bool					in_alpha_order(char *a, char *b);
 bool					is_valid_key(char *key);
+bool					is_a_number(char *str);
 
 /* expansion */
 

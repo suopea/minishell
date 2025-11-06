@@ -6,10 +6,11 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/31 10:55:13 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/06 11:59:48 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/06 12:37:40 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 #include "minishell.h"
 #include <readline/readline.h>
 
@@ -18,12 +19,10 @@ static void			print_a_la_export(void);
 static t_env_node	*node_z(void);
 static bool			reasonable_number(char *input);
 
-int	mini_echo(int argc, char **argv, char **envp)
+int	mini_echo(char **argv)
 {
 	int	i;
 
-	(void)argc;
-	(void)envp;
 	i = 1;
 	while (argv[i] && is_all_n(argv[i]))
 		i++;
@@ -59,25 +58,17 @@ static int	is_all_n(char *str)
 	return (1);
 }
 
-int	mini_cd(int argc, char **argv, char **envp)
+int	mini_cd(int argc, char **argv)
 {
 	char	*home_dir;
 
-	(void)envp;
-	d()->last_exit = 1;
 	if (argc > 2)
-	{
-		ft_printf("cd: too many arguments\n");
-		return (FAIL);
-	}
+		return (print_error_and_set_exit("cd: too many arguments", NULL, NULL, 1));
 	if (!argv[1])
 	{
 		home_dir = mini_getenv("HOME");
 		if (!home_dir || !home_dir[0])
-		{
-			ft_printf("cd: HOME not set\n");
-			return (FAIL);
-		}
+			return (print_error_and_set_exit("cd: HOME not set", NULL, NULL, 1));
 		chdir(home_dir);
 	}
 	else
@@ -86,10 +77,8 @@ int	mini_cd(int argc, char **argv, char **envp)
 	return (SUCCESS);
 }
 
-int	mini_env(int argc, char **argv, char **envp)
+int	mini_env(char **envp)
 {
-	(void)argc;
-	(void)argv;
 	while (*envp)
 	{
 		ft_printf("%s\n", *envp);
@@ -99,11 +88,10 @@ int	mini_env(int argc, char **argv, char **envp)
 	return (SUCCESS);
 }
 
-int	mini_export(int argc, char **argv, char **envp)
+int	mini_export(int argc, char **argv)
 {
 	t_env_node	*node;
 
-	(void)envp;
 	d()->last_exit = 0;
 	if (argc == 1)
 	{
@@ -124,7 +112,7 @@ int	mini_export(int argc, char **argv, char **envp)
 				node->value = ft_strdup(value_of(*argv));
 		}
 		else
-			print_error_and_set_exit("export: \'", *argv, "\' not a valid identifier", 1);	
+			print_error_and_set_exit("export", *argv, "not a valid identifier", 1);	
 		argv++;
 	}
 	rebuild_env_array_from_linked_list(d()->env_list, d()->env_array);
@@ -209,11 +197,9 @@ int	mini_pwd(int argc, char **argv, char **envp)
 	return (SUCCESS);
 }
 
-int	mini_unset(int argc, char **argv, char **envp)
+int	mini_unset(char **argv)
 {
-	(void)argc;
 	(void)argv;
-	(void)envp;
 	argv++;
 	while (*argv)
 	{
@@ -224,30 +210,29 @@ int	mini_unset(int argc, char **argv, char **envp)
 	return (SUCCESS);
 }
 
-void	mini_exit(int argc, char **argv, char **envp)
+void	mini_exit(int argc, char **argv)
 {
-	(void)argc;
-	(void)argv;
-	(void)envp;
-	if (argc == 2)
+	if (argc > 2)
 	{
-		// todo check for numeric argument
-		if (reasonable_number(argv[1]))
-			d()->last_exit = ft_atoi(argv[1]);
-		else
+		print_error_and_set_exit("too many arguments", NULL, NULL, 2);
+		if (is_a_number(argv[1]))
 		{
-			perror("not a reasonable number");
+			d()->last_exit = 1;
 			return ;
 		}
 	}
-	if (argc > 2)
+	if (argc == 2)
 	{
-		perror("too many arguments");
-		d()->last_exit = 1;
-		return ;
+		if (!is_a_number(argv[1]))
+			print_error_and_set_exit("exit", argv[1], "not a number", 2);
+		else if (reasonable_number(argv[1]))
+			d()->last_exit = ft_atoi(argv[1]);
+		else
+			print_error_and_set_exit("exit", argv[1], "not a reasonable number", 1);
 	}
 	free_all_and_exit();
 }
+
 
 static bool	reasonable_number(char *input)
 {

@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/01 11:06:32 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/06 12:02:07 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/06 12:20:51 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,19 @@ bool	is_valid_key(char *key)
 		if (!ft_isalnum(*key) && *key != '_')
 			return (NO);
 		key++;
+	}
+	return (YES);
+}
+
+bool	is_a_number(char *str)
+{
+	if (*str == '-' || *str == '+')
+		str++;
+	while (*str)
+	{
+		if (!ft_isdigit(*str))
+			return (NO);
+		str++;
 	}
 	return (YES);
 }
