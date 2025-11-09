@@ -20,7 +20,6 @@ int	main(int argc, char **argv, char **envp)
 
 	(void) argc;
 	(void) argv;
-	(void) envp;
 	rl_catch_signals = 0;
 	ft_bzero(d(), sizeof(t_data));
 	create_env_linked_list(envp);
@@ -57,7 +56,10 @@ static int	parsing(char *input)
 		&& combine_command_with_args(d()->tokens)
 		&& heredoc(d()->tokens)
 	)
+	{
+		print_tokens(d()->tokens, 1);
 		return (SUCCESS);
+	}
 	else
 		return (FAIL);
 }

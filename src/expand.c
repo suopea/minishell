@@ -57,7 +57,8 @@ static void	delete_empty_tokens(void)
 	token = d()->tokens;
 	while (token)
 	{
-		if (!token->argv[0])
+		if (!token->argv[0]
+			&& (token->type == COMMAND || token->type == NO_TYPE))
 		{
 			delete_token(token);
 			token = d()->tokens;

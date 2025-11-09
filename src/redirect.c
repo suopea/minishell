@@ -41,6 +41,8 @@ static int	redirect(t_token *token)
 	int	fd;
 	int	dup_result;
 
+	if (!token->argv[0] || token->argv[1])
+		return (print_error_and_set_exit("ambiguous redirect", NULL, NULL, 1));
 	fd = open_file(token->argv[0], token->type);
 	if (fd == -1)
 		return (FAIL);

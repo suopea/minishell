@@ -35,7 +35,7 @@ int	split_tokens_with_unquoted_spaces(void) // todo error
 	while (token && no_problem())
 	{
 		next = token->next;
-		if (has_unquoted_spaces(token->argv[0]))
+		if (token->argv[0] && has_unquoted_spaces(token->argv[0]))
 			split_token(token, token->argv[0]);
 		token = next;
 	}
