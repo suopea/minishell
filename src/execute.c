@@ -59,14 +59,14 @@ static bool	no_permission(t_token *token)
 	while (token)
 	{
 		if ((token->type == OUTFILE || token->type == APPEND)
-			&& access(token->argv[0], W_OK))
+			&& (access(token->argv[0], W_OK) && !access(token->argv[0], F_OK)))
 		{
-			print_error_and_set_exit("execute", token->argv[0], "would like to keep things the way they are", 1);
+			print_error_and_set_exit("redirect", token->argv[0], "would like to keep things the way they are", 1);
 			return (true);
 		}
 		if (token->type == INFILE && access(token->argv[0], R_OK))
 		{
-			print_error_and_set_exit("execute", token->argv[0], "prefers to keep their secrets", 1);
+			print_error_and_set_exit("redirect", token->argv[0], "prefers to keep their secrets", 1);
 			return (true);
 		}
 		token = token->next;
