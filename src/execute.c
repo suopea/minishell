@@ -25,7 +25,7 @@ int	execute(void)
 	pipes_to_create = count_pipes(d()->tokens);
 	if (pipes_to_create == 0)
 	{
-		if (is_builtin(cmd_at_index(0)->argv[0]))
+		if (cmd_at_index(0) && is_builtin(cmd_at_index(0)->argv[0]))
 			execute_builtin(cmd_at_index(0));
 		else
 			execute_lonely_command();

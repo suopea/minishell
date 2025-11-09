@@ -41,7 +41,9 @@ static void	let_the_lonely_child_play(void)
 {
 	char	*command_path;
 
-	command_path = figure_out_path(d()->tokens->argv[0], d()->env_array);
+	if (!cmd_at_index(0))
+		free_all_and_exit();
+	command_path = figure_out_path(cmd_at_index(0)->argv[0], d()->env_array);
 	if (!command_path)
 	{
 		d()->last_exit = 127;
