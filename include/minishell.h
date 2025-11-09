@@ -186,6 +186,8 @@ void					remove_quotes(char *str);
 bool					in_alpha_order(char *a, char *b);
 bool					is_valid_key(char *key);
 bool					is_a_number(char *str);
+int						has_unquoted_spaces(char *str);
+void					clear_just_the_strings(char **array);
 
 /* expansion */
 
@@ -201,5 +203,9 @@ void					free_all_and_exit(void);
 /* testing */
 
 void					print_tokens(t_token *list, int level);
+
+/* others */
+
+int						is_a_redirect(t_token *token);
 
 #endif

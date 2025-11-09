@@ -57,7 +57,6 @@ static int	parsing(char *input)
 		&& heredoc(d()->tokens)
 	)
 	{
-		print_tokens(d()->tokens, 1);
 		return (SUCCESS);
 	}
 	else

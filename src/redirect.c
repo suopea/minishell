@@ -13,7 +13,6 @@
 #include "minishell.h"
 
 static int	redirect(t_token *token);
-static int	is_a_redirect(t_token *token);
 static int	open_file(char *filename, int type);
 
 int	apply_redirections_to_cmd_at(int index)
@@ -74,7 +73,7 @@ static int	open_file(char *filename, int type)
 	return (fd);
 }
 
-static int	is_a_redirect(t_token *token)
+int	is_a_redirect(t_token *token)
 {
 	return (token->type == INFILE || token->type == OUTFILE
 		|| token->type == APPEND || token->type == HEREDOC);

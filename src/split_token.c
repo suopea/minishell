@@ -21,7 +21,6 @@ for each token that's not a pipe or a heredoc
 
 */
 
-static int		has_unquoted_spaces(char *str);
 static void		split_token(t_token *token, char *str);
 static t_token	*append_word(char *str, t_token *list);
 static void		swap_token_with_list(t_token *delete_me, t_token *add_me);
@@ -35,7 +34,8 @@ int	split_tokens_with_unquoted_spaces(void) // todo error
 	while (token && no_problem())
 	{
 		next = token->next;
-		if (token->argv[0] && has_unquoted_spaces(token->argv[0]))
+		if (token->argv && token->argv[0] && token->type == NO_TYPE
+				&& has_unquoted_spaces(token->argv[0]))
 			split_token(token, token->argv[0]);
 		token = next;
 	}
@@ -136,17 +136,3 @@ static void	swap_token_with_list(t_token *delete_me, t_token *add_me)
 	last_token(add_me)->next = next;
 }
 
-static int	has_unquoted_spaces(char *str)
-{
-	char	quote;
-
-	quote = 0;
-	while (*str)
-	{
-		maybe_toggle_quote(*str, &quote);
-		if (!quote && is_blank(*str))
-			return (1);
-		str++;
-	}
-	return (0);
-}
