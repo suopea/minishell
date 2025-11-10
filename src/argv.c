@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/03 10:57:52 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/10/03 11:43:07 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/10 16:25:18 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,36 +14,41 @@
 
 static void	add_argument_to_command(t_token *arg, t_token *cmd);
 static void	copy_argv(char **old, char **new);
+static void	create_argv(t_token *token);
 
-int	combine_command_with_args(t_token *token)
+int	create_argv_for_every_cmd(void)
 {
-	t_token	*command;
-	t_token	*delete_me;
+	int	i;
 
-	while (token && no_problem())
+	i = 0;
+	while (cmd_at_index(i) && no_problem())
 	{
-		if (token->type == COMMAND)
-		{
-			command = token;
-			while (token && token->type != PIPE && no_problem())
-			{
-				if (token->type == ARGUMENT)
-				{
-					add_argument_to_command(token, command);
-					delete_me = token;
-					token = token->next;
-					delete_token(delete_me);
-				}
-				else
-					token = token->next;
-			}
-		}
-		if (token)
-			token = token->next;
+		create_argv(cmd_at_index(i));
+		i++;
 	}
 	if (problem())
 		return (FAIL);
 	return (SUCCESS);
+}
+
+static void	create_argv(t_token *token)
+{
+	t_token	*command;
+	t_token	*delete_me;
+
+	command = token;
+	while (token && token->type != PIPE && no_problem())
+	{
+		if (token->type == ARGUMENT)
+		{
+			add_argument_to_command(token, command);
+			delete_me = token;
+			token = token->next;
+			delete_token(delete_me);
+		}
+		else
+			token = token->next;
+	}
 }
 
 static void	add_argument_to_command(t_token *arg, t_token *cmd)

@@ -10,7 +10,7 @@ void	test(char *str)
 	split_tokens_with_unquoted_spaces();
 	classify_commands_and_args(d()->tokens);
 	remove_quotes_from_all_tokens(d()->tokens);
-	combine_command_with_args(d()->tokens);
+	create_argv_for_every_cmd();
 	print_tokens(d()->tokens, 1);
 	clear_all_tokens();
 }
@@ -34,7 +34,7 @@ int	main(void)
 		split_tokens_with_unquoted_spaces();
 		classify_commands_and_args(d()->tokens);
 		remove_quotes_from_all_tokens(d()->tokens);
-		combine_command_with_args(d()->tokens);
+		create_argv_for_every_cmd();
 		print_tokens(d()->tokens, 1);
 		clear_all_tokens();
 	}

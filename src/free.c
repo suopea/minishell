@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/01 13:39:10 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/01 16:04:33 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/10 15:35:15 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,8 @@ void	clear_just_the_strings(char **array)
 
 /*
 - remove and free all tokens
-- free also all the strings in the argv of each token (using clear_array_of_strings)
+- free also all the strings in the argv of each token 
+	(using clear_array_of_strings)
 */
 
 void	clear_all_tokens(void)
@@ -78,5 +79,18 @@ void	clear_env_list(t_env_node *node)
 		delete_me = node;
 		node = node->next;
 		delete_env_node(delete_me);
+	}
+}
+
+void	remove_heredoc_files(t_token *token)
+{
+	while (token)
+	{
+		if (token->type == HEREDOC && token->argv[0])
+		{
+			if (unlink(token->argv[0]) == -1)
+				perror("unlink heredoc file failed");
+		}
+		token = token->next;
 	}
 }

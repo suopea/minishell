@@ -13,7 +13,7 @@
 #include "libft.h"
 #include "minishell.h"
 
-int	print_error_and_set_exit(char *a, char *b, char *c, int exit)
+int	prexit(char *a, char *b, char *c, int exit)
 {
 	if (exit != -1)
 		d()->last_exit = exit;

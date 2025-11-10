@@ -6,14 +6,13 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/01 10:46:34 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/06 14:58:35 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/10 16:10:58 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
 static int		copy_variable_to_node(t_env_node *token, char *pair);
-static size_t	env_variable_count(void);
 
 int	create_env_linked_list(char **envp)
 {
@@ -51,7 +50,7 @@ t_env_node	*create_variable(char *pair)
 	else
 	{
 		node = ft_calloc(1, sizeof(t_env_node));
-		d()->env_list = node;	
+		d()->env_list = node;
 	}
 	node->key = alloc_append(NULL, pair, key_length(pair));
 	return (node);
@@ -83,69 +82,6 @@ int	rebuild_env_array_from_linked_list(t_env_node *node, char **array)
 	return (SUCCESS);
 }
 
-void	try_to_find_and_delete_env_node(char *key)
-{
-	t_env_node	*node;
-
-	node = d()->env_list;
-	while (node)
-	{
-		if (!strcmp(key, node->key))
-		{
-			delete_env_node(node);
-			rebuild_env_array_from_linked_list(d()->env_list, d()->env_array);
-			return ;
-		}
-		node = node->next;
-	}
-}
-
-void	delete_env_node(t_env_node *delete_me)
-{
-	t_env_node	*node;
-	t_env_node	*temp;
-	t_env_node	*prev;
-	t_data		*data;
-
-	node = d()->env_list;
-	data = d();
-	if (node && node == delete_me)
-	{
-		temp = node;
-		data->env_list = node->next;
-		node = NULL;
-	}
-	while (node)
-	{
-		if (node == delete_me)
-		{
-			temp = node;
-			prev->next = node->next;
-			break ;
-		}
-		prev = node;
-		node = node->next;
-	}
-	free(temp->key);
-	free(temp->value);
-	free_and_null(temp);
-}
-
-static size_t	env_variable_count(void)
-{
-	t_env_node	*token;
-	size_t		count;
-
-	token = d()->env_list;
-	count = 0;
-	while (token)
-	{
-		token = token->next;
-		count++;
-	}
-	return (count);
-}
-
 /*
 	1234 1234567  length
 	USER=ssuopea
@@ -168,23 +104,6 @@ static int	copy_variable_to_node(t_env_node *node, char *pair)
 		return (FAIL);
 	}
 	return (SUCCESS);
-}
-
-int	key_length(char *pair)
-{
-	int	len;
-
-	len = 0;
-	while (pair[len] && pair[len] != '=')
-		len++;
-	return (len);
-}
-
-char	*value_of(char *pair)
-{
-	if (pair[key_length(pair)])
-		return (pair + key_length(pair) + 1);
-	return (NULL);
 }
 
 char	*mini_getenv(char *key)

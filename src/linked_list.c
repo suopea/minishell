@@ -6,11 +6,13 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 14:33:19 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/01 13:53:40 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/10 16:48:13 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+static t_token	*delete_not_first(t_token *node, t_token *delete_me);
 
 /*
 allocate a new token (new node)
@@ -29,7 +31,7 @@ t_token	*create_token(int argc) // todo error
 		return (NULL);
 	new_token->type = NO_TYPE;
 	new_token->argc = argc;
-	new_token->argv = calloc(1, sizeof(char *) * (argc + 1));
+	new_token->argv = ft_calloc(1, sizeof(char *) * (argc + 1));
 	if (!new_token->argv)
 	{
 		free(new_token);
@@ -70,41 +72,42 @@ t_token	*append_token(int argc) // todo error
  *		- not the only one,
 			but the first one (you need to change the pointer in t_data) */
 
-void	assert(bool condition)
-{
-	if (!condition)
-		ft_printf("Something bad happened!\n");
-}
-
 void	delete_token(t_token *delete_me)
 {
-	t_token	*the_tokens;
+	t_token	*token;
 	t_token	*temp;
-	t_token	*prev;
-	t_data	*data;
 
-	the_tokens = d()->tokens;
-	data = d();
-	if (the_tokens && the_tokens == delete_me)
+	token = d()->tokens;
+	if (token && token == delete_me)
 	{
-		temp = the_tokens;
-		data->tokens = the_tokens->next;
-		the_tokens = NULL;
+		temp = token;
+		d()->tokens = token->next;
+		token = NULL;
 	}
-	while (the_tokens)
-	{
-		if (the_tokens == delete_me)
-		{
-			temp = the_tokens;
-			prev->next = the_tokens->next;
-			break ;
-		}
-		prev = the_tokens;
-		the_tokens = the_tokens->next;
-	}
-	assert(temp == delete_me);
+	else
+		temp = delete_not_first(token, delete_me);
 	clear_array_of_strings(temp->argv);
 	free_and_null(temp);
+}
+
+static t_token	*delete_not_first(t_token *node, t_token *delete_me)
+{
+	t_token	*prev;
+	t_token	*temp;
+
+	temp = NULL;
+	while (node)
+	{
+		if (node == delete_me)
+		{
+			temp = node;
+			prev->next = node->next;
+			break ;
+		}
+		prev = node;
+		node = node->next;
+	}
+	return (temp);
 }
 
 /* create and insert a token in the middle of the list,
