@@ -105,7 +105,7 @@ int	heredoc(t_token *token)
 		return (FAIL);
 	while (token && !d()->heredoc_interrupted)
 	{
-		if (token->type == HEREDOC)
+		if (token->type == HEREDOC && token->argv[0])
 			do_heredoc_thing(token, old_stdin);
 		token = token->next;
 	}

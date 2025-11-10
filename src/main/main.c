@@ -20,7 +20,6 @@ int	main(int argc, char **argv, char **envp)
 
 	(void) argc;
 	(void) argv;
-	(void) envp;
 	rl_catch_signals = 0;
 	ft_bzero(d(), sizeof(t_data));
 	create_env_linked_list(envp);
@@ -39,8 +38,6 @@ int	main(int argc, char **argv, char **envp)
 		remove_heredoc_files(d()->tokens);
 		clear_all_tokens();
 		free(input);
-		if (problem())
-			perror("error");
 	}
 }
 
@@ -57,7 +54,9 @@ static int	parsing(char *input)
 		&& combine_command_with_args(d()->tokens)
 		&& heredoc(d()->tokens)
 	)
+	{
 		return (SUCCESS);
+	}
 	else
 		return (FAIL);
 }

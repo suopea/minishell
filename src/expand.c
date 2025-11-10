@@ -17,6 +17,7 @@ static char		*extract_variable_and_append(char *in, char *out, size_t *pos);
 static char		*maybe_expand_token(char *word);
 static void		delete_empty_tokens(void);
 static bool		is_legit_key(char *str);
+static void		check_for_ambiguous_redirects(void);
 
 /*
 
@@ -45,9 +46,26 @@ int	expand_all(void) // todo error
 		token = token->next;
 	}
 	delete_empty_tokens();
+	check_for_ambiguous_redirects();
 	if (problem())
 		return (FAIL);
 	return (SUCCESS);
+}
+
+static void	check_for_ambiguous_redirects(void)
+{
+	t_token	*token;
+
+	token = d()->tokens;
+	while (token)
+	{
+		if (is_a_redirect(token) && token->argv[0]
+			&& has_unquoted_spaces(token->argv[0]))
+		{
+			clear_just_the_strings(token->argv);
+		}
+		token = token->next;
+	}
 }
 
 static void	delete_empty_tokens(void)
@@ -57,7 +75,8 @@ static void	delete_empty_tokens(void)
 	token = d()->tokens;
 	while (token)
 	{
-		if (!token->argv[0])
+		if (!token->argv[0]
+			&& (token->type == COMMAND || token->type == NO_TYPE))
 		{
 			delete_token(token);
 			token = d()->tokens;

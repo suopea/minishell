@@ -39,16 +39,27 @@ void	execute_lonely_command(void)
 
 static void	let_the_lonely_child_play(void)
 {
-	char	*command_path;
+	char	*cmd;
+	char	*cmd_path;
 
-	command_path = figure_out_path(d()->tokens->argv[0], d()->env_array);
-	if (!command_path)
+	if (!cmd_at_index(0) || problem())
+		free_all_and_exit();
+	cmd = cmd_at_index(0)->argv[0];
+	cmd_path = figure_out_path(cmd_at_index(0)->argv[0], d()->env_array);
+	if (!cmd_path)
 	{
-		d()->last_exit = 127;
-		perror(d()->tokens->argv[0]);
+		print_error_and_set_exit("execute", cmd, "command not found", 127);
 		free_all_and_exit();
 	}
-	execve(command_path, d()->tokens->argv, d()->env_array);
+	if (!strcmp(cmd, cmd_path) && is_directory(cmd))
+	{
+		print_error_and_set_exit("execute", cmd, "is a directory", 126);
+		free(cmd_path);
+		free_all_and_exit();
+	}
+	execve(cmd_path, d()->tokens->argv, d()->env_array);
+	perror("execve failed");
+	free_all_and_exit();
 }
 
 static void	wait_for_the_lonely_child(pid_t pid)

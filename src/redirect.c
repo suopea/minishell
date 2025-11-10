@@ -13,7 +13,6 @@
 #include "minishell.h"
 
 static int	redirect(t_token *token);
-static int	is_a_redirect(t_token *token);
 static int	open_file(char *filename, int type);
 
 int	apply_redirections_to_cmd_at(int index)
@@ -41,6 +40,8 @@ static int	redirect(t_token *token)
 	int	fd;
 	int	dup_result;
 
+	if (!token->argv[0] || token->argv[1])
+		return (print_error_and_set_exit("ambiguous redirect", NULL, NULL, 1));
 	fd = open_file(token->argv[0], token->type);
 	if (fd == -1)
 		return (FAIL);
@@ -72,7 +73,7 @@ static int	open_file(char *filename, int type)
 	return (fd);
 }
 
-static int	is_a_redirect(t_token *token)
+int	is_a_redirect(t_token *token)
 {
 	return (token->type == INFILE || token->type == OUTFILE
 		|| token->type == APPEND || token->type == HEREDOC);

@@ -18,7 +18,8 @@ int	remove_quotes_from_all_tokens(t_token *token)
 {
 	while (token)
 	{
-		if (token->type != PIPE && token->type != HEREDOC)
+		if (token->argv && token->argv[0]
+			&& token->type != PIPE && token->type != HEREDOC)
 		{
 			remove_quotes(token->argv[0]);
 		}

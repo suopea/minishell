@@ -64,7 +64,7 @@ int	mini_cd(int argc, char **argv)
 
 	if (argc > 2)
 		return (print_error_and_set_exit("cd: too many arguments", NULL, NULL, 1));
-	if (access(argv[1], F_OK) != 0)
+	if (argv[1] && access(argv[1], F_OK) != 0)
 		return (print_error_and_set_exit("cd", argv[1], "No such file or directory", 1));
 	if (!argv[1])
 	{
@@ -73,6 +73,8 @@ int	mini_cd(int argc, char **argv)
 			return (print_error_and_set_exit("cd: HOME not set", NULL, NULL, 1));
 		chdir(home_dir);
 	}
+	else if (!is_directory(argv[1]))
+		return (print_error_and_set_exit("cd", argv[1], "not a directory", 1));
 	else
 		chdir(argv[1]);
 	d()->last_exit = 0;
@@ -233,7 +235,6 @@ void	mini_exit(int argc, char **argv)
 	}
 	free_all_and_exit();
 }
-
 
 static bool	reasonable_number(char *input)
 {

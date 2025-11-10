@@ -26,5 +26,6 @@ int	print_error_and_set_exit(char *a, char *b, char *c, int exit)
 		ft_putstr_fd(c, STDERR);
 	}
 	ft_putstr_fd(" :(\n", STDERR);
+	d()->error = true;
 	return (FAIL);
 }

@@ -80,3 +80,18 @@ bool	is_a_number(char *str)
 	}
 	return (YES);
 }
+
+int	has_unquoted_spaces(char *str)
+{
+	char	quote;
+
+	quote = 0;
+	while (*str)
+	{
+		maybe_toggle_quote(*str, &quote);
+		if (!quote && is_blank(*str))
+			return (1);
+		str++;
+	}
+	return (0);
+}

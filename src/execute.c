@@ -11,6 +11,8 @@
 /* ************************************************************************** */
 
 #include "minishell.h"
+#include <fcntl.h>
+#include <sys/stat.h>
 
 static bool	no_permission(t_token *token);
 static int	count_pipes(t_token *token);
@@ -25,7 +27,7 @@ int	execute(void)
 	pipes_to_create = count_pipes(d()->tokens);
 	if (pipes_to_create == 0)
 	{
-		if (is_builtin(cmd_at_index(0)->argv[0]))
+		if (cmd_at_index(0) && is_builtin(cmd_at_index(0)->argv[0]))
 			execute_builtin(cmd_at_index(0));
 		else
 			execute_lonely_command();
@@ -58,13 +60,15 @@ static bool	no_permission(t_token *token)
 {
 	while (token)
 	{
-		if ((token->type == OUTFILE || token->type == APPEND)
+		if (token->argv && token->argv[0]
+			&& (token->type == OUTFILE || token->type == APPEND)
 			&& (access(token->argv[0], W_OK) && !access(token->argv[0], F_OK)))
 		{
 			print_error_and_set_exit("redirect", token->argv[0], "would like to keep things the way they are", 1);
 			return (true);
 		}
-		if (token->type == INFILE && access(token->argv[0], R_OK))
+		if (token->argv && token->argv[0]
+			&& token->type == INFILE && access(token->argv[0], R_OK))
 		{
 			print_error_and_set_exit("redirect", token->argv[0], "prefers to keep their secrets", 1);
 			return (true);
@@ -74,3 +78,14 @@ static bool	no_permission(t_token *token)
 	return (false);
 }
 
+int	is_directory(char *name)
+{
+	struct stat	stat_buffer;
+
+	if (!access(name, F_OK) && stat(name, &stat_buffer))
+	{
+		perror("stat failed");
+		return (-1);
+	}
+	return (S_ISDIR(stat_buffer.st_mode));
+}

@@ -33,6 +33,21 @@ void	clear_array_of_strings(char **array)
 	array = NULL;
 }
 
+void	clear_just_the_strings(char **array)
+{
+	int	i;
+
+	if (!array)
+		return ;
+	i = 0;
+	while (array[i])
+	{
+		free(array[i]);
+		array[i] = NULL;
+		i++;
+	}
+}
+
 /*
 - remove and free all tokens
 - free also all the strings in the argv of each token (using clear_array_of_strings)

@@ -126,15 +126,17 @@ static void	run_the_child_at_index(int index)
 	cmd_path = figure_out_path(cmd->argv[0], d()->env_array);
 	if (!cmd_path)
 	{
-		d()->last_exit = 127;
-		perror(cmd->argv[0]);
+		print_error_and_set_exit("execute", cmd->argv[0], "command not found", 127);
+		free_all_and_exit();
+	}
+	if (!strcmp(cmd->argv[0], cmd_path) && is_directory(cmd->argv[0]))
+	{
+		print_error_and_set_exit("execute", cmd->argv[0], "is a directory", 126);
+		free(cmd_path);
 		free_all_and_exit();
 	}
 	execve(cmd_path, cmd->argv, d()->env_array);
-	perror("execve");
-	d()->last_exit = 127;
-	if (errno == EACCES)
-		d()->last_exit = 126;
+	perror("execve failed");
 	free_all_and_exit();
 }
 
