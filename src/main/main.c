@@ -38,8 +38,6 @@ int	main(int argc, char **argv, char **envp)
 		remove_heredoc_files(d()->tokens);
 		clear_all_tokens();
 		free(input);
-		if (problem())
-			perror("error");
 	}
 }
 
