@@ -57,7 +57,7 @@ bool	in_alpha_order(char *a, char *b)
 
 bool	is_valid_key(char *key)
 {
-	if (!key || key[0] == '\0' || (key[0] >= '0' && key[0] <= '9') || *key == '=')
+	if (!key || key[0] == '\0' || ft_isdigit(key[0]) || *key == '=')
 		return (NO);
 	while (*key && *key != '=')
 	{

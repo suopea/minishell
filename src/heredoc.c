@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 15:54:29 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/06 12:46:07 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/10 15:35:18 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,17 +115,4 @@ int	heredoc(t_token *token)
 	if (no_problem())
 		return (SUCCESS);
 	return (FAIL);
-}
-
-void	remove_heredoc_files(t_token *token)
-{
-	while (token)
-	{
-		if (token->type == HEREDOC && token->argv[0])
-		{
-			if (unlink(token->argv[0]) == -1)
-				perror("unlink heredoc file failed");
-		}
-		token = token->next;
-	}
 }

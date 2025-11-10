@@ -48,12 +48,12 @@ static void	let_the_lonely_child_play(void)
 	cmd_path = figure_out_path(cmd_at_index(0)->argv[0], d()->env_array);
 	if (!cmd_path)
 	{
-		print_error_and_set_exit("execute", cmd, "command not found", 127);
+		prexit("execute", cmd, "command not found", 127);
 		free_all_and_exit();
 	}
 	if (!strcmp(cmd, cmd_path) && is_directory(cmd))
 	{
-		print_error_and_set_exit("execute", cmd, "is a directory", 126);
+		prexit("execute", cmd, "is a directory", 126);
 		free(cmd_path);
 		free_all_and_exit();
 	}

@@ -35,7 +35,7 @@ int	split_tokens_with_unquoted_spaces(void) // todo error
 	{
 		next = token->next;
 		if (token->argv && token->argv[0] && token->type == NO_TYPE
-				&& has_unquoted_spaces(token->argv[0]))
+			&& has_unquoted_spaces(token->argv[0]))
 			split_token(token, token->argv[0]);
 		token = next;
 	}
@@ -135,4 +135,3 @@ static void	swap_token_with_list(t_token *delete_me, t_token *add_me)
 	prev->next = add_me;
 	last_token(add_me)->next = next;
 }
-

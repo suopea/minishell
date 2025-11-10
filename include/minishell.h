@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 10:22:54 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/06 15:12:29 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/10 16:46:13 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,14 +90,27 @@ typedef struct s_data
 
 int						syntax_is_correct(char *str);
 int						tokenize(char *str);
-int						check_redirect_to_pipe(void);
 int						classify_pipes_and_redirects(t_token *token);
 int						expand_all(void);
 int						split_tokens_with_unquoted_spaces(void);
 int						classify_commands_and_args(t_token *token);
 int						remove_quotes_from_all_tokens(t_token *token);
 int						heredoc(t_token *token);
-int						combine_command_with_args(t_token *token);
+int						create_argv_for_every_cmd(void);
+
+/* syntax */
+
+int						syntax_error(char *str);
+bool					syntax_fail_1(char *str);
+bool					syntax_fail_2(char *str);
+int						check_redirect_to_pipe(void);
+
+/* expansion */
+
+bool					is_legit_key(char *str);
+void					check_for_ambiguous_redirects(void);
+char					*extract_variable_and_append(
+							char *in, char *out, size_t *pos);
 
 /* builtins */
 
@@ -157,6 +170,7 @@ char					*value_of(char *pair);
 char					*mini_getenv(char *key);
 void					try_to_find_and_delete_env_node(char *key);
 void					delete_env_node(t_env_node *delete_me);
+size_t					env_variable_count(void);
 
 /* signals */
 
@@ -169,7 +183,7 @@ void					install_heredoc_signal_handler(void);
 
 int						no_problem(void);
 int						problem(void);
-int						print_error_and_set_exit(
+int						prexit(
 							char *a, char *b, char *c, int exit);
 
 /* files */

@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/05 15:57:16 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/06 15:58:46 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/10 15:51:21 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,13 +64,15 @@ static bool	no_permission(t_token *token)
 			&& (token->type == OUTFILE || token->type == APPEND)
 			&& (access(token->argv[0], W_OK) && !access(token->argv[0], F_OK)))
 		{
-			print_error_and_set_exit("redirect", token->argv[0], "would like to keep things the way they are", 1);
+			prexit("redirect", token->argv[0],
+				"would like to keep things the way they are", 1);
 			return (true);
 		}
 		if (token->argv && token->argv[0]
 			&& token->type == INFILE && access(token->argv[0], R_OK))
 		{
-			print_error_and_set_exit("redirect", token->argv[0], "prefers to keep their secrets", 1);
+			prexit("redirect", token->argv[0],
+				"prefers to keep their secrets", 1);
 			return (true);
 		}
 		token = token->next;

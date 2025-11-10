@@ -75,12 +75,8 @@ static void	adult_waits_for_the_last_child(void)
 static void	child_does_child_things(int pipe_count)
 {
 	restore_default_signal_handlers();
-	if (pipe_up_the_kid(pipe_count) == FAIL)
-	{
-		close_pipes();
-		exit (d()->error);
-	}
-	if (apply_redirections_to_cmd_at(d()->cmd_index) == FAIL)
+	if (pipe_up_the_kid(pipe_count) == FAIL
+		|| apply_redirections_to_cmd_at(d()->cmd_index) == FAIL)
 	{
 		close_pipes();
 		exit (d()->error);
@@ -90,21 +86,15 @@ static void	child_does_child_things(int pipe_count)
 
 static int	pipe_up_the_kid(int pipe_count)
 {
-	if (d()->cmd_index < pipe_count)
+	if (d()->cmd_index < pipe_count && dup2(d()->pipe[MOUTH], STDOUT) == -1)
 	{
-		if (dup2(d()->pipe[MOUTH], STDOUT) == -1)
-		{
-			d()->error = DUP_FAIL;
-			return (FAIL);
-		}
+		d()->error = DUP_FAIL;
+		return (FAIL);
 	}
-	if (d()->cmd_index > 0)
+	if (d()->cmd_index > 0 && dup2(d()->old_butt, STDIN) == -1)
 	{
-		if (dup2(d()->old_butt, STDIN) == -1)
-		{
-			d()->error = DUP_FAIL;
-			return (FAIL);
-		}
+		d()->error = DUP_FAIL;
+		return (FAIL);
 	}
 	close_pipes();
 	return (SUCCESS);
@@ -126,12 +116,12 @@ static void	run_the_child_at_index(int index)
 	cmd_path = figure_out_path(cmd->argv[0], d()->env_array);
 	if (!cmd_path)
 	{
-		print_error_and_set_exit("execute", cmd->argv[0], "command not found", 127);
+		prexit("execute", cmd->argv[0], "command not found", 127);
 		free_all_and_exit();
 	}
 	if (!strcmp(cmd->argv[0], cmd_path) && is_directory(cmd->argv[0]))
 	{
-		print_error_and_set_exit("execute", cmd->argv[0], "is a directory", 126);
+		prexit("execute", cmd->argv[0], "is a directory", 126);
 		free(cmd_path);
 		free_all_and_exit();
 	}

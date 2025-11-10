@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 10:21:42 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/05 13:01:44 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/10 15:53:01 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,19 +14,7 @@
 #include "minishell.h"
 
 static void	interrupt_handler(int signal);
-
-static void	heredoc_signal_handler(int signal)
-{
-	(void)signal;
-	close(STDIN);
-	d()->heredoc_interrupted = true;
-}
-
-void	install_heredoc_signal_handler(void)
-{
-	signal(SIGINT, heredoc_signal_handler);
-	signal(SIGQUIT, SIG_IGN);
-}
+static void	heredoc_signal_handler(int signal);
 
 void	init_signal_handlers(void)
 {
@@ -34,15 +22,9 @@ void	init_signal_handlers(void)
 	signal(SIGQUIT, SIG_IGN);
 }
 
-void	restore_default_signal_handlers(void)
+void	install_heredoc_signal_handler(void)
 {
-	signal(SIGINT, SIG_DFL);
-	signal(SIGQUIT, SIG_DFL);
-}
-
-void	ignore_signals(void)
-{
-	signal(SIGINT, SIG_IGN);
+	signal(SIGINT, heredoc_signal_handler);
 	signal(SIGQUIT, SIG_IGN);
 }
 
@@ -54,4 +36,11 @@ static void	interrupt_handler(int signal)
 	rl_on_new_line();
 	rl_redisplay();
 	d()->last_exit = 130;
+}
+
+static void	heredoc_signal_handler(int signal)
+{
+	(void)signal;
+	close(STDIN);
+	d()->heredoc_interrupted = true;
 }
