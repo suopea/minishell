@@ -176,6 +176,7 @@ int						print_error_and_set_exit(
 
 void					safer_close(int *fd);
 void					remove_heredoc_files(t_token *token);
+int						is_directory(char *name);
 
 /* strings */
 char					*alloc_append(char *old, char *new, size_t len);

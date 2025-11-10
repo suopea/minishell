@@ -11,6 +11,8 @@
 /* ************************************************************************** */
 
 #include "minishell.h"
+#include <fcntl.h>
+#include <sys/stat.h>
 
 static bool	no_permission(t_token *token);
 static int	count_pipes(t_token *token);
@@ -76,3 +78,14 @@ static bool	no_permission(t_token *token)
 	return (false);
 }
 
+int	is_directory(char *name)
+{
+	struct stat	stat_buffer;
+
+	if (!access(name, F_OK) && stat(name, &stat_buffer))
+	{
+		perror("stat failed");
+		return (-1);
+	}
+	return (S_ISDIR(stat_buffer.st_mode));
+}

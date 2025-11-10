@@ -234,7 +234,6 @@ void	mini_exit(int argc, char **argv)
 	free_all_and_exit();
 }
 
-
 static bool	reasonable_number(char *input)
 {
 	size_t	digits;
