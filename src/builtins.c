@@ -19,6 +19,7 @@ static void			print_a_la_export(void);
 static t_env_node	*node_z(void);
 static bool			reasonable_number(char *input);
 static void			update_env_variable(char *key, char *value);
+int					update_pwd_to(char *target);
 
 int	mini_echo(char **argv)
 {
@@ -59,25 +60,63 @@ static int	is_all_n(char *str)
 	return (1);
 }
 
+int	free_return(char *to_free, int code)
+{
+	free(to_free);
+	return (code);
+}
+
 int	mini_cd(int argc, char **argv)
 {
 	char	*home_dir;
+	char	*cwd;
 
+	cwd = getcwd(NULL, 0);
 	if (argc > 2)
 		return (prexit("cd: too many arguments", NULL, NULL, 1));
-	if (argv[1] && access(argv[1], F_OK) != 0)
-		return (prexit("cd", argv[1], "No such file or directory", 1));
 	if (!argv[1])
 	{
 		home_dir = mini_getenv("HOME");
 		if (!home_dir || !home_dir[0])
 			return (prexit("cd: HOME not set", NULL, NULL, 1));
-		chdir(home_dir);
+		if (update_pwd_to(home_dir) != SUCCESS)
+			free_return(cwd, FAIL);
 	}
 	else if (!is_directory(argv[1]))
 		return (prexit("cd", argv[1], "not a directory", 1));
 	else
-		chdir(argv[1]);
+	{
+		if (update_pwd_to(argv[1]) != SUCCESS)
+			free_return(cwd, FAIL);
+	}
+	return (free_return(cwd, SUCCESS));
+}
+
+int	update_pwd_to(char *target)
+{
+	char	*oldcwd;
+	char	*newcwd;
+
+	oldcwd = getcwd(NULL, 0);
+	if (chdir(target) == -1)
+	{
+		free(oldcwd);
+		return (prexit("cd", target, strerror(errno), 1));
+	}
+	newcwd = getcwd(NULL, 0);
+	if (!newcwd)
+	{
+		free(oldcwd);
+		return (prexit("cd", "error retrieving current directory: getcwd: \
+			cannot access parent directories:", strerror(errno), 1));
+	}
+	if (oldcwd)
+	{
+		update_env_variable("OLDPWD", oldcwd);
+		free(oldcwd);
+	}
+	update_env_variable("PWD", newcwd);
+	free(newcwd);
 	d()->last_exit = 0;
 	return (SUCCESS);
 }
