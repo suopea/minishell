@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/06 11:55:01 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/06 12:25:49 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/12 12:00:19 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,3 +29,14 @@ int	prexit(char *a, char *b, char *c, int exit)
 	d()->error = true;
 	return (FAIL);
 }
+
+int	no_problem(void)
+{
+	return (!d()->error);
+}
+
+int	problem(void)
+{
+	return (d()->error);
+}
+

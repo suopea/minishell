@@ -6,13 +6,13 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/01 11:06:32 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/06 12:20:51 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/12 11:49:03 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-char	*alloc_append(char *old, char *new, size_t len) // todo error
+char	*alloc_append(char *old, char *new, size_t len)
 {
 	char	*out;
 	size_t	old_len;

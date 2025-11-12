@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/03 10:57:52 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/10 16:25:18 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/12 12:20:27 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ static void	add_argument_to_command(t_token *arg, t_token *cmd)
 		return ;
 	}
 	copy_argv(cmd->argv, new_argv);
-	new_argv[cmd->argc - 1] = strdup(arg->argv[0]);
+	new_argv[cmd->argc - 1] = ft_strdup(arg->argv[0]);
 	if (!new_argv[cmd->argc - 1])
 	{
 		clear_array_of_strings(new_argv);

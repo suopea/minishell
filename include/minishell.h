@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 10:22:54 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/12 11:22:07 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/12 12:12:42 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -133,15 +133,10 @@ void					make_kids_and_let_them_play(int pipes_to_create);
 void					adult_waits_for_the_last_child(void);
 
 /* linked list */
-void					append_token_and_add_text(char *str, size_t *i,
-							size_t len);
 t_token					*create_token(int argc);
 t_token					*insert_token(t_token *token, int argc);
 t_token					*append_token(int argc);
 void					delete_token(t_token *token);
-void					clear_all_tokens(void);
-void					clear_array_of_strings(char **array);
-void					free_and_null(void *ptr);
 
 /* getters */
 
@@ -209,12 +204,16 @@ void					clear_just_the_strings(char **array);
 
 char					*heredoc_expand(char *word);
 
-/* exit */
+/* free and exit */
 
 void					close_pipes(void);
 void					close_pipes_and_exit(void);
 void					clear_env_list(t_env_node *node);
 void					free_all_and_exit(void);
+t_token					*clear_these_tokens(t_token *token);
+void					clear_all_tokens(void);
+void					clear_array_of_strings(char **array);
+void					free_and_null(void *ptr);
 
 /* testing */
 
@@ -226,6 +225,6 @@ int						is_a_redirect(t_token *token);
 
 /* just here to make functions shorter */
 
-t_token					*free_and_return_null(t_token *free_me);
+bool					free_and_return_yes(t_token *free_me);
 
 #endif

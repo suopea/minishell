@@ -6,13 +6,14 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 15:40:38 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/10 15:49:34 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/12 11:42:28 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
 static size_t	name_length(char *str);
+static char		*append(char *whole, char *add_me);
 
 void	check_for_ambiguous_redirects(void)
 {
@@ -48,16 +49,20 @@ char	*extract_variable_and_append(char *key, char *whole, size_t *pos)
 	if (problem())
 		return (whole);
 	if (mini_getenv(name))
-		whole = alloc_append(whole, mini_getenv(name),
-				ft_strlen(mini_getenv(name)));
+		whole = append(whole, mini_getenv(name));
 	else if (!ft_strcmp(name, "?"))
-		whole = alloc_append(whole, ft_itoa(d()->last_exit),
-				ft_strlen(ft_itoa(d()->last_exit)));
+		whole = append(whole, ft_itoa(d()->last_exit));
 	free(name);
 	if (problem())
 		return (whole);
 	*pos += 1 + name_length(key);
 	return (whole);
+}
+
+static char *append(char *whole, char *add_me)
+{
+	return (alloc_append(whole, add_me, ft_strlen(add_me)));
+
 }
 
 static size_t	name_length(char *str)

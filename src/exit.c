@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 11:38:53 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/06 12:46:35 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/12 12:00:49 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,16 +18,6 @@ void	close_pipes(void)
 		safer_close(&d()->old_butt);
 	safer_close(&d()->pipe[BUTT]);
 	safer_close(&d()->pipe[MOUTH]);
-}
-
-int	no_problem(void)
-{
-	return (!d()->error);
-}
-
-int	problem(void)
-{
-	return (d()->error);
 }
 
 void	close_pipes_and_exit(void)
@@ -47,4 +37,17 @@ void	free_all_and_exit(void)
 	safer_close(&d()->stored_streams[0]);
 	safer_close(&d()->stored_streams[1]);
 	exit(d()->last_exit);
+}
+
+void	remove_heredoc_files(t_token *token)
+{
+	while (token)
+	{
+		if (token->type == HEREDOC && token->argv[0])
+		{
+			if (unlink(token->argv[0]) == -1)
+				perror("unlink heredoc file failed");
+		}
+		token = token->next;
+	}
 }

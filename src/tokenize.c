@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 17:42:51 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/09/27 14:59:01 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/12 11:36:47 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 
 static void		turn_next_word_into_token(char *str, size_t *i);
 static size_t	word_length(char *str);
+static void		append_token_and_add_text(char *str, size_t *i, size_t len);
 
 int	tokenize(char *str)
 {
@@ -24,6 +25,8 @@ int	tokenize(char *str)
 		return (SUCCESS);
 	while (i < ft_strlen(str) && no_problem())
 		turn_next_word_into_token(str, &i);
+	if (problem())
+		return (FAIL);
 	return (SUCCESS);
 }
 
@@ -68,4 +71,21 @@ static size_t	word_length(char *str)
 		i++;
 	}
 	return (i);
+}
+
+static void	append_token_and_add_text(char *str, size_t *i, size_t len)
+{
+	t_token	*token;
+
+	token = append_token(1);
+	if (problem())
+		return ;
+	token->argv[0] = malloc(len + 1);
+	if (!token->argv[0])
+	{
+		d()->error = MALLOC_FAIL;
+		return ;
+	}
+	ft_strlcpy(token->argv[0], str + *i, len + 1);
+	*i += len;
 }
