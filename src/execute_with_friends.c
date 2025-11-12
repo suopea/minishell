@@ -107,12 +107,9 @@ static void	run_the_child_at_index(int index)
 
 	cmd = cmd_at_index(index);
 	if (!cmd)
-		close_and_exit();
+		close_pipes_and_exit();
 	if (is_builtin(cmd->argv[0]))
-	{
 		execute_builtin(cmd);
-		exit (d()->last_exit);
-	}
 	cmd_path = figure_out_path(cmd->argv[0], d()->env_array);
 	if (!cmd_path)
 	{

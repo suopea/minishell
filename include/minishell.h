@@ -122,7 +122,7 @@ int						mini_export(int argc, char **argv);
 int						mini_unset(char **argv);
 void					mini_exit(int argc, char **argv);
 int						is_builtin(char *command);
-int						execute_builtin(t_token *token);
+void					execute_builtin(t_token *token);
 
 /* execution main flow */
 
@@ -211,7 +211,7 @@ char					*heredoc_expand(char *word);
 /* exit */
 
 void					close_pipes(void);
-void					close_and_exit(void);
+void					close_pipes_and_exit(void);
 void					clear_env_list(t_env_node *node);
 void					free_all_and_exit(void);
 
