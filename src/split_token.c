@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 14:30:44 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/09/27 17:18:58 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/12 11:07:13 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,7 @@ static void	split_token(t_token *split_me, char *str)
 		swap_token_with_list(split_me, new_list);
 }
 
-static t_token	*append_word(char *str, t_token *list) // todo break down
+static t_token	*append_word(char *str, t_token *token)
 {
 	size_t	len;
 	t_token	*new_token;
@@ -92,27 +92,24 @@ static t_token	*append_word(char *str, t_token *list) // todo break down
 		return (NULL);
 	new_token->argv[0] = alloc_append(NULL, str, len);
 	if (!new_token->argv[0])
+		return (free_and_return_null(new_token));
+	if (token)
 	{
-		free(new_token);
-		return (NULL);
-	}
-	if (list)
-	{
-		start = list;
-		while (list->next)
-			list = list->next;
-		list->next = new_token;
+		start = token;
+		while (token->next)
+			token = token->next;
+		token->next = new_token;
 		return (start);
 	}
-	list = new_token;
-	return (list);
+	token = new_token;
+	return (token);
 }
 
-static t_token	*last_token(t_token *list)
+static t_token	*last_token(t_token *token)
 {
-	while (list && list->next)
-		list = list->next;
-	return (list);
+	while (token && token->next)
+		token = token->next;
+	return (token);
 }
 
 static void	swap_token_with_list(t_token *delete_me, t_token *add_me)

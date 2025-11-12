@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 10:22:54 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/10 16:46:13 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/12 11:07:19 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -222,5 +222,9 @@ void					print_tokens(t_token *list, int level);
 /* others */
 
 int						is_a_redirect(t_token *token);
+
+/* just here to make functions shorter */
+
+t_token					*free_and_return_null(t_token *free_me);
 
 #endif
