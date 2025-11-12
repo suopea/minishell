@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 14:30:44 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/09/27 17:18:58 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/12 12:13:10 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ static void		split_token(t_token *token, char *str);
 static t_token	*append_word(char *str, t_token *list);
 static void		swap_token_with_list(t_token *delete_me, t_token *add_me);
 
-int	split_tokens_with_unquoted_spaces(void) // todo error
+int	split_tokens_with_unquoted_spaces(void)
 {
 	t_token	*token;
 	t_token	*next;
@@ -56,17 +56,17 @@ int	split_tokens_with_unquoted_spaces(void) // todo error
 
 static void	split_token(t_token *split_me, char *str)
 {
-	t_token	*new_list;
+	t_token	*temp;
 
-	new_list = NULL;
+	temp = NULL;
 	while (*str)
 	{
 		while (is_blank(*str) && *str)
 			str++;
 		if (!*str)
 			break ;
-		new_list = append_word(str, new_list);
-		if (!new_list)
+		temp = append_word(str, temp);
+		if (!temp)
 		{
 			d()->error = MALLOC_FAIL;
 			return ;
@@ -74,11 +74,11 @@ static void	split_token(t_token *split_me, char *str)
 		while (!is_blank(*str) && *str)
 			str++;
 	}
-	if (new_list)
-		swap_token_with_list(split_me, new_list);
+	if (temp)
+		swap_token_with_list(split_me, temp);
 }
 
-static t_token	*append_word(char *str, t_token *list) // todo break down
+static t_token	*append_word(char *str, t_token *temp)
 {
 	size_t	len;
 	t_token	*new_token;
@@ -89,30 +89,27 @@ static t_token	*append_word(char *str, t_token *list) // todo break down
 		len++;
 	new_token = create_token(1);
 	if (!new_token)
-		return (NULL);
+		return (clear_these_tokens(temp));
 	new_token->argv[0] = alloc_append(NULL, str, len);
-	if (!new_token->argv[0])
+	if (!new_token->argv[0] && free_and_return_yes(new_token))
+		return (clear_these_tokens(temp));
+	if (temp)
 	{
-		free(new_token);
-		return (NULL);
-	}
-	if (list)
-	{
-		start = list;
-		while (list->next)
-			list = list->next;
-		list->next = new_token;
+		start = temp;
+		while (temp->next)
+			temp = temp->next;
+		temp->next = new_token;
 		return (start);
 	}
-	list = new_token;
-	return (list);
+	temp = new_token;
+	return (temp);
 }
 
-static t_token	*last_token(t_token *list)
+static t_token	*last_token(t_token *token)
 {
-	while (list && list->next)
-		list = list->next;
-	return (list);
+	while (token && token->next)
+		token = token->next;
+	return (token);
 }
 
 static void	swap_token_with_list(t_token *delete_me, t_token *add_me)

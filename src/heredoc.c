@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 15:54:29 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/10 15:35:18 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/12 12:27:21 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,10 @@ int	write_in_file(char *delimiter, int fd)
 static void	replace_old_stdin(int old_stdin)
 {
 	if (dup2(old_stdin, STDIN) == -1)
+	{
 		perror("dup2");
+		d()->error = DUP_FAIL;
+	}
 	safer_close(&old_stdin);
 }
 
@@ -87,7 +90,7 @@ static int	do_heredoc_thing(t_token *token, int old_stdin)
 		return (FAIL);
 	}
 	while (write_in_file(token->argv[0], fd))
-		;
+		continue ;
 	close(fd);
 	free_and_null(token->argv[0]);
 	token->argv[0] = file_name;

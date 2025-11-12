@@ -6,18 +6,16 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 10:29:34 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/06 14:33:31 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/12 11:22:56 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
 #include "minishell.h"
 
 static void	child_does_child_things(int pipe_count);
 static int	pipe_up_the_kid(int max_index);
 static void	run_the_child_at_index(int index);
 static void	make_pipe_and_make_the_old_pipe_old(void);
-static void	adult_waits_for_the_last_child(void);
 
 void	make_kids_and_let_them_play(int pipe_count)
 {
@@ -41,35 +39,6 @@ void	make_kids_and_let_them_play(int pipe_count)
 	close_pipes();
 	ignore_signals();
 	adult_waits_for_the_last_child();
-}
-
-static void	adult_waits_for_the_last_child(void)
-{
-	int		status;
-	pid_t	fresh_corpse;
-
-	fresh_corpse = 0;
-	while (errno != ECHILD)
-	{
-		fresh_corpse = waitpid(-1, &status, 0);
-		if (fresh_corpse == -1 && errno != EINTR)
-			return ;
-		if (fresh_corpse == d()->last_process)
-		{
-			if (WIFEXITED(status))
-				d()->last_exit = WEXITSTATUS(status);
-			else if (WIFSIGNALED(status))
-			{
-				if (WTERMSIG(status) == SIGQUIT)
-					ft_putstr_fd("Quit (core dumped)\n", STDERR);
-				if (WTERMSIG(status) == SIGINT)
-					ft_putstr_fd("\n", STDERR);
-				d()->last_exit = 128 + WTERMSIG(status);
-			}
-			else
-				d()->last_exit = 1;
-		}
-	}
 }
 
 static void	child_does_child_things(int pipe_count)
@@ -107,12 +76,9 @@ static void	run_the_child_at_index(int index)
 
 	cmd = cmd_at_index(index);
 	if (!cmd)
-		close_and_exit();
+		close_pipes_and_exit();
 	if (is_builtin(cmd->argv[0]))
-	{
 		execute_builtin(cmd);
-		exit (d()->last_exit);
-	}
 	cmd_path = figure_out_path(cmd->argv[0], d()->env_array);
 	if (!cmd_path)
 	{
