@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 10:22:54 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/12 11:07:19 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/12 11:22:07 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -124,12 +124,13 @@ void					mini_exit(int argc, char **argv);
 int						is_builtin(char *command);
 void					execute_builtin(t_token *token);
 
-/* execution main flow */
+/* execution */
 
 int						execute(void);
 void					execute_lonely_command(void);
-void					make_kids_and_let_them_play(int pipes_to_create);
 int						apply_redirections_to_cmd_at(int index);
+void					make_kids_and_let_them_play(int pipes_to_create);
+void					adult_waits_for_the_last_child(void);
 
 /* linked list */
 void					append_token_and_add_text(char *str, size_t *i,
