@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 10:22:54 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/12 12:12:42 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/14 20:25:18 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -223,6 +223,7 @@ void					print_tokens(t_token *list, int level);
 /* others */
 
 int						is_a_redirect(t_token *token);
+bool					detect_shenanigans(void);
 
 /* just here to make functions shorter */
 

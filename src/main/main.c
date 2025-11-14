@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 14:24:13 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/12 12:25:10 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/14 20:25:28 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,7 @@ static int	parsing(char *input)
 		&& remove_quotes_from_all_tokens(d()->tokens)
 		&& create_argv_for_every_cmd()
 		&& heredoc(d()->tokens)
+		&& detect_shenanigans()
 	)
 	{
 		return (SUCCESS);
