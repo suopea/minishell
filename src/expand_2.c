@@ -49,7 +49,8 @@ char	*extract_variable_and_append(char *key, char *whole, size_t *pos)
 	if (problem())
 		return (whole);
 	if (mini_getenv(name))
-		whole = ft_strjoin(whole, mini_getenv(name));
+		whole = alloc_append(
+				whole, mini_getenv(name), ft_strlen(mini_getenv(name)));
 	else if (!ft_strcmp(name, "?"))
 		whole = append_exit_code(whole);
 	free(name);
@@ -59,7 +60,7 @@ char	*extract_variable_and_append(char *key, char *whole, size_t *pos)
 	return (whole);
 }
 
-static char		*append_exit_code(char *whole)
+static char	*append_exit_code(char *whole)
 {
 	char	*exit_string;
 
@@ -74,8 +75,7 @@ static size_t	name_length(char *str)
 	int	len;
 
 	len = 0;
-	while (str[len] != '$' && str[len] != ' ' && str[len] != '\"'
-		&& str[len] != '\'' && str[len])
+	while (!ft_strchr("$ \"\'|<>=", str[len]))
 		len++;
 	return (len);
 }

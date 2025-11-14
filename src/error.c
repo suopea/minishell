@@ -39,4 +39,3 @@ int	problem(void)
 {
 	return (d()->error);
 }
-
