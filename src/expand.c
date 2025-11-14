@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 15:54:38 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/10 15:50:25 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/12 11:48:58 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ static void		delete_empty_tokens(void);
 		- copy the range between position and lookahead
 */
 
-int	expand_all(void) // todo error
+int	expand_all(void)
 {
 	t_token	*token;
 
@@ -80,7 +80,7 @@ char	*heredoc_expand(char *word)
 	return (out);
 }
 
-static char	*maybe_expand_token(char *word) // todo error
+static char	*maybe_expand_token(char *word)
 {
 	size_t	pos;
 	size_t	ahead;

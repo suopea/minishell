@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 15:40:38 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/10 15:49:34 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/12 11:42:28 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,7 @@ void	check_for_ambiguous_redirects(void)
 			&& has_unquoted_spaces(token->argv[0]))
 		{
 			clear_just_the_strings(token->argv);
+			d()->error = AMBIGUOUS;
 		}
 		token = token->next;
 	}

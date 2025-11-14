@@ -1,32 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   add_token.c                                        :+:      :+:    :+:   */
+/*   function_shorteners.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/21 13:57:04 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/09/21 13:58:34 by ssuopea          ###   ########.fr       */
+/*   Created: 2025/11/12 11:05:34 by ssuopea           #+#    #+#             */
+/*   Updated: 2025/11/12 12:12:47 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
 #include "minishell.h"
 
-void	append_token_and_add_text(char *str, size_t *i, size_t len)
-		// todo error
+bool free_token_and_return_yes(t_token *free_me)
 {
-	t_token	*token;
+	free(free_me);
+	return (YES);
+}
 
-	token = append_token(1);
-	if (d()->error)
-		return ;
-	token->argv[0] = malloc(len + 1);
-	if (!token->argv[0])
-	{
-		d()->error = MALLOC_FAIL;
-		return ;
-	}
-	ft_strlcpy(token->argv[0], str + *i, len + 1);
-	*i += len;
+bool free_string_and_return_yes(char *free_me)
+{
+	free(free_me);
+	return (YES);
 }

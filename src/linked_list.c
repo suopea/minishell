@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 14:33:19 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/10 16:48:13 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/12 11:51:20 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,19 +22,23 @@ allocate argv (but not the strings themselves, only the array of strings)
 create_token will be used by append_token and insert_token
 */
 
-t_token	*create_token(int argc) // todo error
+t_token	*create_token(int argc)
 {
 	t_token	*new_token;
 
 	new_token = malloc(sizeof(t_token));
 	if (!new_token)
+	{
+		d()->error = MALLOC_FAIL;
 		return (NULL);
+	}
 	new_token->type = NO_TYPE;
 	new_token->argc = argc;
 	new_token->argv = ft_calloc(1, sizeof(char *) * (argc + 1));
 	if (!new_token->argv)
 	{
 		free(new_token);
+		d()->error = MALLOC_FAIL;
 		return (NULL);
 	}
 	new_token->next = NULL;
@@ -43,7 +47,7 @@ t_token	*create_token(int argc) // todo error
 
 /* create a token and put it in the end of the linked list */
 
-t_token	*append_token(int argc) // todo error
+t_token	*append_token(int argc)
 {
 	t_token	*new_token;
 	t_token	*last;
@@ -113,7 +117,7 @@ static t_token	*delete_not_first(t_token *node, t_token *delete_me)
 /* create and insert a token in the middle of the list,
 	next to the one given as input*/
 
-t_token	*insert_token(t_token *next_to_me, int argc) // todo error
+t_token	*insert_token(t_token *next_to_me, int argc)
 {
 	t_token	*new_token;
 

@@ -15,14 +15,15 @@
 static int	choose_and_run_builtin(t_token *token);
 static int	reset_std_streams(int fd_in, int fd_out);
 
-int	execute_builtin(t_token *token)
+void	execute_builtin(t_token *token)
 {
 	d()->stored_streams[STDIN] = dup(STDIN);
 	d()->stored_streams[STDOUT] = dup(STDOUT);
-	apply_redirections_to_cmd_at(d()->cmd_index);
-	choose_and_run_builtin(token);
+	if (apply_redirections_to_cmd_at(d()->cmd_index))
+		choose_and_run_builtin(token);
 	reset_std_streams(d()->stored_streams[STDIN], d()->stored_streams[STDOUT]);
-	return (SUCCESS);
+	if (cmd_at_index(1))
+		free_all_and_exit();
 }
 
 static int	choose_and_run_builtin(t_token *token)
