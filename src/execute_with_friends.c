@@ -106,12 +106,12 @@ static void	run_the_child_at_index(int index)
 	char	*cmd_path;
 
 	cmd = cmd_at_index(index);
-	if (!cmd)
-		close_and_exit();
+	if (!cmd || !cmd->argv || !cmd->argv[0])
+		free_all_and_exit();
 	if (is_builtin(cmd->argv[0]))
 	{
 		execute_builtin(cmd);
-		exit (d()->last_exit);
+		free_all_and_exit();
 	}
 	cmd_path = figure_out_path(cmd->argv[0], d()->env_array);
 	if (!cmd_path)

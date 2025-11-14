@@ -38,6 +38,7 @@ void	close_and_exit(void)
 
 void	free_all_and_exit(void)
 {
+	fprintf(stderr, "freeing all\n");
 	rl_clear_history();
 	free(d()->readline_line);
 	remove_heredoc_files(d()->tokens);
@@ -46,5 +47,6 @@ void	free_all_and_exit(void)
 	clear_env_list(d()->env_list);
 	safer_close(&d()->stored_streams[0]);
 	safer_close(&d()->stored_streams[1]);
+	close_pipes();
 	exit(d()->last_exit);
 }
