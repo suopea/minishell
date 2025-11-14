@@ -51,7 +51,7 @@ static void	let_the_lonely_child_play(void)
 		prexit("execute", cmd, "command not found", 127);
 		free_all_and_exit();
 	}
-	if (!strcmp(cmd, cmd_path) && is_directory(cmd))
+	if (!ft_strcmp(cmd, cmd_path) && is_directory(cmd))
 	{
 		prexit("execute", cmd, "is a directory", 126);
 		free(cmd_path);
