@@ -83,7 +83,7 @@ char	*figure_out_path(char *command, char **env)
 	char	*path;
 
 	path = NULL;
-	if (!command)
+	if (!command || !command[0])
 		return (NULL);
 	if (ft_strchr(command, '/'))
 	{
@@ -92,5 +92,7 @@ char	*figure_out_path(char *command, char **env)
 	}
 	else
 		path = get_path_from_env(command, env);
+	if (!path && !access(command, F_OK))
+		path = ft_strdup(command);
 	return (path);
 }

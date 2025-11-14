@@ -71,13 +71,15 @@ t_token	*first_token_of_segment_at(int index_to_find)
 	if (index_to_find == 0)
 		return (token);
 	pipe_count = 0;
-	while (token && pipe_count < index_to_find)
+	while (token && token->next && pipe_count < index_to_find)
 	{
 		token = token->next;
 		if (token->type == PIPE)
 			pipe_count++;
 	}
-	return (token->next);
+	if (token->next)
+		return (token->next);
+	return (NULL);
 }
 
 t_env_node	*find_variable(char *find_me)

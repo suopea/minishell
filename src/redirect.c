@@ -23,7 +23,10 @@ int	apply_redirections_to_cmd_at(int index)
 	while (token && token->type != PIPE && no_problem())
 	{
 		if (is_a_redirect(token))
-			redirect(token);
+		{
+			if (!redirect(token))
+				d()->error = YES;
+		}
 		token = token->next;
 	}
 	if (no_problem())

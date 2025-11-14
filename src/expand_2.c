@@ -13,7 +13,7 @@
 #include "minishell.h"
 
 static size_t	name_length(char *str);
-static char		*append(char *whole, char *add_me);
+static char		*append_exit_code(char *whole);
 
 void	check_for_ambiguous_redirects(void)
 {
@@ -26,6 +26,7 @@ void	check_for_ambiguous_redirects(void)
 			&& has_unquoted_spaces(token->argv[0]))
 		{
 			clear_just_the_strings(token->argv);
+			d()->error = AMBIGUOUS;
 		}
 		token = token->next;
 	}
@@ -33,8 +34,7 @@ void	check_for_ambiguous_redirects(void)
 
 bool	is_legit_key(char *str)
 {
-	return (str[0] == '$' && str[1] && str[1] != '$'
-		&& str[1] != '\'' && str[1] != '\"' && str[1] != ' ');
+	return (str[0] == '$' && str[1] && !ft_strchr("\'\" $", str[1]));
 }
 
 char	*extract_variable_and_append(char *key, char *whole, size_t *pos)
@@ -49,9 +49,10 @@ char	*extract_variable_and_append(char *key, char *whole, size_t *pos)
 	if (problem())
 		return (whole);
 	if (mini_getenv(name))
-		whole = append(whole, mini_getenv(name));
+		whole = alloc_append(
+				whole, mini_getenv(name), ft_strlen(mini_getenv(name)));
 	else if (!ft_strcmp(name, "?"))
-		whole = append(whole, ft_itoa(d()->last_exit));
+		whole = append_exit_code(whole);
 	free(name);
 	if (problem())
 		return (whole);
@@ -59,10 +60,14 @@ char	*extract_variable_and_append(char *key, char *whole, size_t *pos)
 	return (whole);
 }
 
-static char *append(char *whole, char *add_me)
+static char	*append_exit_code(char *whole)
 {
-	return (alloc_append(whole, add_me, ft_strlen(add_me)));
+	char	*exit_string;
 
+	exit_string = ft_itoa(d()->last_exit);
+	whole = alloc_append(whole, exit_string, ft_strlen(exit_string));
+	free(exit_string);
+	return (whole);
 }
 
 static size_t	name_length(char *str)
@@ -70,8 +75,7 @@ static size_t	name_length(char *str)
 	int	len;
 
 	len = 0;
-	while (str[len] != '$' && str[len] != ' ' && str[len] != '\"'
-		&& str[len] != '\'' && str[len])
+	while (!ft_strchr("$ \"\'|<>=", str[len]))
 		len++;
 	return (len);
 }

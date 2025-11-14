@@ -43,4 +43,5 @@ static void	heredoc_signal_handler(int signal)
 	(void)signal;
 	close(STDIN);
 	d()->heredoc_interrupted = true;
+	d()->last_exit = 130;
 }

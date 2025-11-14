@@ -41,10 +41,8 @@ int	heredoc(t_token *token)
 	{
 		return (FAIL);
 	}
-	// safer_close(&old_stdin);
 	if (no_problem())
 		return (SUCCESS);
-
 	return (FAIL);
 }
 
@@ -68,6 +66,7 @@ static int	do_heredoc_thing(t_token *token)
 	token->argv[0] = file_name;
 	return (SUCCESS);
 }
+
 static char	*gene_heredoc_file_name(void)
 {
 	static int	count = 0;
@@ -91,10 +90,12 @@ static char	*gene_heredoc_file_name(void)
 		return (NULL);
 	return (file_name);
 }
+
 /* 
 as long as this returns non-zero, we continue taking user input
 to stop taking input, return zero
 */
+
 static int	write_in_file(char *delimiter, int fd)
 {
 	char	*input;
@@ -116,7 +117,7 @@ static int	write_in_file(char *delimiter, int fd)
 	if (problem())
 		return (!free_string_and_return_yes(input));
 	ft_putendl_fd(input, fd);
-	return(free_string_and_return_yes(input));
+	return (free_string_and_return_yes(input));
 }
 
 static int	replace_old_stdin(int old_stdin)

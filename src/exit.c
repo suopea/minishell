@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 11:38:53 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/12 12:00:49 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/14 21:27:24 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ void	free_all_and_exit(void)
 	clear_env_list(d()->env_list);
 	safer_close(&d()->stored_streams[0]);
 	safer_close(&d()->stored_streams[1]);
+	close_pipes();
 	exit(d()->last_exit);
 }
 
@@ -45,8 +46,9 @@ void	remove_heredoc_files(t_token *token)
 	{
 		if (token->type == HEREDOC && token->argv[0])
 		{
-			if (unlink(token->argv[0]) == -1)
+			if (!access(token->argv[0], F_OK) && unlink(token->argv[0]) == -1)
 				perror("unlink heredoc file failed");
+
 		}
 		token = token->next;
 	}

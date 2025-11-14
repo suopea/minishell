@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/31 11:09:36 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/06 15:23:50 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/14 21:21:59 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,11 +19,13 @@ void	execute_builtin(t_token *token)
 {
 	d()->stored_streams[STDIN] = dup(STDIN);
 	d()->stored_streams[STDOUT] = dup(STDOUT);
-	apply_redirections_to_cmd_at(d()->cmd_index);
-	choose_and_run_builtin(token);
-	reset_std_streams(d()->stored_streams[STDIN], d()->stored_streams[STDOUT]);
+	if (apply_redirections_to_cmd_at(d()->cmd_index))
+		choose_and_run_builtin(token);
 	if (cmd_at_index(1))
+	{
 		free_all_and_exit();
+	}
+	reset_std_streams(d()->stored_streams[STDIN], d()->stored_streams[STDOUT]);
 }
 
 static int	choose_and_run_builtin(t_token *token)
