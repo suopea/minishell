@@ -83,7 +83,7 @@ char	*figure_out_path(char *command, char **env)
 	char	*path;
 
 	path = NULL;
-	if (!command)
+	if (!command || !command[0])
 		return (NULL);
 	if (ft_strchr(command, '/'))
 	{
