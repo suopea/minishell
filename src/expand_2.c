@@ -32,8 +32,7 @@ void	check_for_ambiguous_redirects(void)
 
 bool	is_legit_key(char *str)
 {
-	return (str[0] == '$' && str[1] && str[1] != '$'
-		&& str[1] != '\'' && str[1] != '\"' && str[1] != ' ');
+	return (str[0] == '$' && str[1] && !ft_strchr("\'\" $", str[1]));
 }
 
 char	*extract_variable_and_append(char *key, char *whole, size_t *pos)
