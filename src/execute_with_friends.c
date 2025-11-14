@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 10:29:34 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/12 11:22:56 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/14 21:10:26 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,7 @@ static void	run_the_child_at_index(int index)
 		prexit("execute", cmd->argv[0], "command not found", 127);
 		free_all_and_exit();
 	}
-	if (!strcmp(cmd->argv[0], cmd_path) && is_directory(cmd->argv[0]))
+	if (!ft_strcmp(cmd->argv[0], cmd_path) && is_directory(cmd->argv[0]))
 	{
 		prexit("execute", cmd->argv[0], "is a directory", 126);
 		free(cmd_path);
