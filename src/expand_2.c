@@ -13,6 +13,7 @@
 #include "minishell.h"
 
 static size_t	name_length(char *str);
+static char		*append_exit_code(char *whole);
 
 void	check_for_ambiguous_redirects(void)
 {
@@ -47,15 +48,23 @@ char	*extract_variable_and_append(char *key, char *whole, size_t *pos)
 	if (problem())
 		return (whole);
 	if (mini_getenv(name))
-		whole = alloc_append(whole, mini_getenv(name),
-				ft_strlen(mini_getenv(name)));
+		whole = ft_strjoin(whole, mini_getenv(name));
 	else if (!ft_strcmp(name, "?"))
-		whole = alloc_append(whole, ft_itoa(d()->last_exit),
-				ft_strlen(ft_itoa(d()->last_exit)));
+		whole = append_exit_code(whole);
 	free(name);
 	if (problem())
 		return (whole);
 	*pos += 1 + name_length(key);
+	return (whole);
+}
+
+static char		*append_exit_code(char *whole)
+{
+	char	*exit_string;
+
+	exit_string = ft_itoa(d()->last_exit);
+	whole = alloc_append(whole, exit_string, ft_strlen(exit_string));
+	free(exit_string);
 	return (whole);
 }
 
