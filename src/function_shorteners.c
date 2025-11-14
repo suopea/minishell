@@ -12,7 +12,13 @@
 
 #include "minishell.h"
 
-bool free_and_return_yes(t_token *free_me)
+bool free_token_and_return_yes(t_token *free_me)
+{
+	free(free_me);
+	return (YES);
+}
+
+bool free_string_and_return_yes(char *free_me)
 {
 	free(free_me);
 	return (YES);

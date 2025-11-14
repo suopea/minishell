@@ -225,6 +225,7 @@ int						is_a_redirect(t_token *token);
 
 /* just here to make functions shorter */
 
-bool					free_and_return_yes(t_token *free_me);
+bool					free_token_and_return_yes(t_token *free_me);
+bool					free_string_and_return_yes(char *free_me);
 
 #endif

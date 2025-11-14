@@ -91,7 +91,7 @@ static t_token	*append_word(char *str, t_token *temp)
 	if (!new_token)
 		return (clear_these_tokens(temp));
 	new_token->argv[0] = alloc_append(NULL, str, len);
-	if (!new_token->argv[0] && free_and_return_yes(new_token))
+	if (!new_token->argv[0] && free_token_and_return_yes(new_token))
 		return (clear_these_tokens(temp));
 	if (temp)
 	{
