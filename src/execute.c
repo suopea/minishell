@@ -65,13 +65,15 @@ static bool	no_permission(t_token *token)
 			&& (access(token->argv[0], W_OK) && !access(token->argv[0], F_OK)))
 			return (!prexit("redirect", token->argv[0],
 					"would like to keep things the way they are", 1));
-		if (token->argv && token->argv[0] && token->type == INFILE
-			&& access(token->argv[0], R_OK) && !access(token->argv[0], F_OK))
-			return (!prexit("redirect", token->argv[0],
-					"prefers to keep their secrets", 1));
-		else if (is_a_redirect(token) && access(token->argv[0], F_OK))
-			return (!prexit("redirect", token->argv[0],
-					"seems to be missing", 1));
+		if (token->argv && token->argv[0] && token->type == INFILE)
+		{
+			if (access(token->argv[0], R_OK) && !access(token->argv[0], F_OK))
+				return (!prexit("redirect", token->argv[0],
+						"prefers to keep their secrets", 1));
+			if (is_a_redirect(token) && access(token->argv[0], F_OK))
+				return (!prexit("redirect", token->argv[0],
+						"seems to be missing", 1));
+		}
 		token = token->next;
 	}
 	return (false);
