@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "minishell.h"
-#include <stdlib.h>
 
 static void	let_the_lonely_child_play(void);
 static void	wait_for_the_lonely_child(pid_t pid);

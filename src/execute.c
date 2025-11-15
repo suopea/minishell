@@ -11,8 +11,6 @@
 /* ************************************************************************** */
 
 #include "minishell.h"
-#include <fcntl.h>
-#include <sys/stat.h>
 
 static bool	no_permission(t_token *token);
 static int	count_pipes(t_token *token);

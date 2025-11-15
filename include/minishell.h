@@ -21,6 +21,7 @@
 # include <signal.h>
 # include <sys/wait.h>
 # include <errno.h>
+# include <sys/stat.h>
 
 # define SUCCESS 1
 # define FAIL 0

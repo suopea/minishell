@@ -11,8 +11,6 @@
 /* ************************************************************************** */
 
 #include "minishell.h"
-#include <fcntl.h>
-#include <stdio.h>
 
 static int	do_heredoc_thing(t_token *token);
 static char	*gene_heredoc_file_name(void);
