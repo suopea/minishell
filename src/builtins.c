@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/31 10:55:13 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/15 13:33:06 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/15 13:49:19 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,12 +26,18 @@ int	mini_cd(int argc, char **argv)
 	{
 		home_dir = mini_getenv("HOME");
 		if (!home_dir || !home_dir[0])
+		{
+			free(cwd);
 			return (prexit("cd: HOME not set", NULL, NULL, 1));
+		}
 		if (update_pwd_to(home_dir) != SUCCESS)
 			return (free_return(cwd, FAIL));
 	}
 	else if (!is_directory(argv[1]))
+	{
+		free(cwd);
 		return (prexit("cd", argv[1], "not a directory", 1));
+	}
 	else if (update_pwd_to(argv[1]) != SUCCESS)
 		return (free_return(cwd, FAIL));
 	return (free_return(cwd, SUCCESS));
