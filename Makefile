@@ -3,9 +3,47 @@ FLAGS	:= -Wextra -Wall -Werror
 CC		:= cc
 INCLUDE	:= -I include -I libft
 
-SRC		:= $(wildcard src/*.c)
+SRC		:= src/adult_waits.c \
+			src/argv.c \
+			src/builtin_execution.c\
+			src/builtins_echo.c \
+			src/builtins_exit.c \
+			src/builtins_export.c \
+			src/builtins.c \
+			src/classify.c \
+			src/env_delete.c \
+			src/env_helpers.c \
+			src/environment.c \
+			src/error.c \
+			src/execute_lonely.c \
+			src/execute_with_friends.c \
+			src/execute.c \
+			src/exit.c \
+			src/expand_2.c \
+			src/expand.c \
+			src/free.c \
+			src/function_shorteners.c \
+			src/get_token.c \
+			src/helpers.c \
+			src/heredoc.c \
+			src/linked_list.c \
+			src/path.c \
+			src/redirect.c \
+			src/remove_quote.c \
+			src/safer_alternatives.c \
+			src/shenanigans.c \
+			src/signal_ignore_and_restore.c \
+			src/signal.c \
+			src/split_token.c \
+			src/strings.c \
+			src/syntax_1.c \
+			src/syntax_2.c \
+			src/syntax_check.c \
+			src/tokenize.c 
+		
 MAIN	:= src/main/main.c
-HEADERS := $(wildcard include/*.h)
+HEADERS := include/error_messages.h \
+			include/minishell.h
 OBJ		:= ${SRC:src/%.c=obj/%.o}
 LIBFT	:= libft/libft.a
 TEST	:= argv
