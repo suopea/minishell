@@ -12,9 +12,6 @@
 
 #include "minishell.h"
 
-int			is_space(char c);
-void		toggle_quote(char c, char *quote);
-
 int	syntax_is_correct(char *str)
 {
 	if (syntax_fail_1(str) || syntax_fail_2(str))
