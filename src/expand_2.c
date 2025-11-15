@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 15:40:38 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/12 11:42:28 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/15 13:53:17 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ static size_t	name_length(char *str)
 	int	len;
 
 	len = 0;
-	while (!ft_strchr("$ \"\'|<>=", str[len]))
+	while (!ft_strchr("$ \"\'|<>", str[len]))
 		len++;
 	return (len);
 }

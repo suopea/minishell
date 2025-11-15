@@ -14,7 +14,7 @@
 
 static int	do_heredoc_thing(t_token *token);
 static char	*gene_heredoc_file_name(void);
-static int	write_in_file(char *delimiter, int fd);
+static int	write_in_file(char *delimiter, int fd, int quoted);
 static int	replace_old_stdin(int old_stdin);
 
 int	heredoc(t_token *token)
@@ -48,14 +48,19 @@ static int	do_heredoc_thing(t_token *token)
 {
 	int		fd;
 	char	*file_name;
+	int		quoted;
 
+	quoted = NO;
+	if (ft_strchr(token->argv[0], '\'') || ft_strchr(token->argv[0], '\"'))
+		quoted = YES;
+	remove_quotes(token->argv[0]);
 	file_name = gene_heredoc_file_name();
 	if (!file_name)
 		return (FAIL);
 	fd = open(file_name, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 	if (fd == -1)
 		return (free_string_and_return_yes(file_name));
-	while (write_in_file(token->argv[0], fd) && no_problem())
+	while (write_in_file(token->argv[0], fd, quoted) && no_problem())
 		continue ;
 	close(fd);
 	if (problem())
@@ -94,17 +99,11 @@ as long as this returns non-zero, we continue taking user input
 to stop taking input, return zero
 */
 
-static int	write_in_file(char *delimiter, int fd)
+static int	write_in_file(char *delimiter, int fd, int quoted)
 {
 	char	*input;
-	int		quoted;
 
 	input = NULL;
-	if (ft_strchr(delimiter, '\'') || ft_strchr(delimiter, '\"'))
-		quoted = YES;
-	else
-		quoted = NO;
-	remove_quotes(delimiter);
 	input = readline("heredoc > ");
 	if (!input)
 		return (0);
