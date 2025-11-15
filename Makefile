@@ -39,17 +39,14 @@ SRC		:= src/adult_waits.c \
 			src/syntax_1.c \
 			src/syntax_2.c \
 			src/syntax_check.c \
-			src/tokenize.c 
+			src/tokenize.c
 		
 MAIN	:= src/main/main.c
-HEADERS := include/error_messages.h \
-			include/minishell.h
+HEADERS := include/error_messages.h include/minishell.h
 OBJ		:= ${SRC:src/%.c=obj/%.o}
 LIBFT	:= libft/libft.a
-TEST	:= argv
 
 all: $(NAME)
-	./minishell
 
 $(NAME): $(OBJ) $(MAIN) $(LIBFT)
 	$(CC) $(OBJ) $(MAIN) $(INCLUDE) -lreadline $(LIBFT) -o $(NAME)
@@ -70,18 +67,6 @@ d: $(MAIN) $(SRC) $(LIBFT)
 debug: $(MAIN) $(SRC) $(LIBFT)
 	$(CC) $^ $(INCLUDE) -lreadline -g -o debug
 	gdb -tui debug
-
-syntax: tests/syntax_test.c $(SRC) $(LIBFT)
-	$(CC) $^ $(INCLUDE) -g -o $@
-	./syntax
-
-test: tests/$(TEST)_test.c $(SRC) $(LIBFT)
-	$(CC) $^ $(INCLUDE) -g -lreadline -o unit_test
-	./unit_test
-
-gtest: tests/$(TEST)_test.c $(SRC) $(LIBFT)
-	$(CC) $^ $(INCLUDE) -g -lreadline -o unit_test
-	gdb -tui unit_test
 
 #  -------------------------------------------------- CLEAN
 
