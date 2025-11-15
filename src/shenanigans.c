@@ -29,7 +29,7 @@ bool	detect_shenanigans(void)
 			ft_putendl_fd("I have a bad feeling about this...", STDOUT);
 		else if (!ft_strcmp(cmd_at_index(i)->argv[0], "rm")
 			&& (has_double_dot(cmd_at_index(i)->argv)
-			|| !paths_are_safe_to_rm(cmd_at_index(i)->argv)))
+				|| !paths_are_safe_to_rm(cmd_at_index(i)->argv)))
 		{
 			ft_putendl_fd("\nI'm sorry Dave. \n\
 I'm afraid I can't do that.\n", STDOUT);
@@ -54,8 +54,8 @@ static bool	paths_are_safe_to_rm(char **argv)
 
 static bool	path_is_sus(char *str)
 {
-	int	i;
-	char *cwd;
+	int		i;
+	char	*cwd;
 
 	i = 0;
 	cwd = getcwd(NULL, 0);
@@ -74,7 +74,7 @@ static bool	path_is_sus(char *str)
 
 static bool	has_double_dot(char **argv)
 {
-	int i;
+	int	i;
 
 	while (*argv)
 	{
