@@ -63,7 +63,7 @@ static bool	path_is_sus(char *str)
 		free_all_and_exit();
 	while (cwd[i] && str[i] && cwd[i] == str[i])
 		i++;
-	if (!str[i])
+	if (!str[i] && (!cwd[i] || cwd[i] == '/' || (i > 0 && cwd[i - 1] == '/')))
 	{
 		free(cwd);
 		return (YES);
