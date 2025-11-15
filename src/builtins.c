@@ -19,9 +19,9 @@ int	mini_cd(int argc, char **argv)
 	char	*home_dir;
 	char	*cwd;
 
-	cwd = getcwd(NULL, 0);
 	if (argc > 2)
 		return (prexit("cd: too many arguments", NULL, NULL, 1));
+	cwd = getcwd(NULL, 0);
 	if (!argv[1])
 	{
 		home_dir = mini_getenv("HOME");
