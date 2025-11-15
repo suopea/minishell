@@ -20,6 +20,7 @@ static t_env_node	*node_z(void);
 static bool			reasonable_number(char *input);
 static void			update_env_variable(char *key, char *value);
 int					update_pwd_to(char *target);
+static void	print_one_line_a_la_export(char *key);
 
 int	mini_echo(char **argv)
 {
@@ -198,12 +199,17 @@ static void	print_a_la_export(void)
 		}
 		if (lowest == low_previous)
 			break ;
-		if (!mini_getenv(lowest))
-			ft_printf("declare -x %s=\"\"\n", lowest);
-		else
-			ft_printf("declare -x %s=\"%s\"\n", lowest, mini_getenv(lowest));
+		print_one_line_a_la_export(lowest);
 		low_previous = lowest;
 	}
+}
+
+static void	print_one_line_a_la_export(char *key)
+{
+	if (!mini_getenv(key))
+		ft_printf("declare -x %s=\"\"\n", key);
+	else
+		ft_printf("declare -x %s=\"%s\"\n", key, mini_getenv(key));
 }
 
 static t_env_node	*node_z(void)
