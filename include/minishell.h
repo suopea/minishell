@@ -6,7 +6,7 @@
 /*   By: ssuopea <ssuopea@student.hive.fi>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/21 10:22:54 by ssuopea           #+#    #+#             */
-/*   Updated: 2025/11/14 20:25:18 by ssuopea          ###   ########.fr       */
+/*   Updated: 2025/11/15 13:32:31 by ssuopea          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -168,6 +168,7 @@ char					*mini_getenv(char *key);
 void					try_to_find_and_delete_env_node(char *key);
 void					delete_env_node(t_env_node *delete_me);
 size_t					env_variable_count(void);
+void					update_env_variable(char *key, char *value);
 
 /* signals */
 
@@ -229,5 +230,6 @@ bool					detect_shenanigans(void);
 
 bool					free_token_and_return_yes(t_token *free_me);
 bool					free_string_and_return_yes(char *free_me);
+int						free_return(char *to_free, int code);
 
 #endif

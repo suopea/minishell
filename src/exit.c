@@ -48,7 +48,6 @@ void	remove_heredoc_files(t_token *token)
 		{
 			if (!access(token->argv[0], F_OK) && unlink(token->argv[0]) == -1)
 				perror("unlink heredoc file failed");
-
 		}
 		token = token->next;
 	}

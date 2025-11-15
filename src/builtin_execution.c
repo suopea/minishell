@@ -22,9 +22,7 @@ void	execute_builtin(t_token *token)
 	if (apply_redirections_to_cmd_at(d()->cmd_index))
 		choose_and_run_builtin(token);
 	if (cmd_at_index(1))
-	{
 		free_all_and_exit();
-	}
 	reset_std_streams(d()->stored_streams[STDIN], d()->stored_streams[STDOUT]);
 }
 
